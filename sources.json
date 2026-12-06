@@ -42,6 +42,16 @@
       "enabled": true
     },
     {
+      "id": "suvag",
+      "name": "Poliklinika SUVAG",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://www.suvag.hr/category/nekategorizirano/",
+      "feed": "https://www.suvag.hr/feed/",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "videatur",
       "name": "Udruga (na)gluhih osoba Videatur",
       "category": "Udruge",
@@ -218,6 +228,16 @@
       "region": "hr",
       "site": "https://www.dubrovniknet.hr/",
       "feed": "https://www.dubrovniknet.hr/?s=gluh&feed=rss2",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "in-portal",
+      "name": "IN portal - portal osoba s invaliditetom",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/",
       "filter": "strict",
       "enabled": true
     },
