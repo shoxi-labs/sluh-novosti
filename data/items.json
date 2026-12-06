@@ -60,6 +60,18 @@
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
+  "id": "ff88ae113c28af6b",
+  "title": "Obilježena 105. obljetnica Hrvatskog saveza gluhih i nagluhih",
+  "link": "https://in-portal.hr/obiljezena-105-obljetnica-hrvatskog-saveza-gluhih-i-nagluhih/",
+  "date": "2026-12-01T07:00:00+00:00",
+  "excerpt": "Hrvatski savez gluhih i nagluhih obilježio je 30. studenoga u Zagrebu 105 godina djelovanja. Tijekom više od jednog stoljeća Savez se …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
+ },
+ {
   "id": "e1dfd85be4dc8f94",
   "title": "Festival UpsetArt",
   "link": "https://centar-sraskaj-zg.skole.hr/festival-upsetart/",
@@ -118,6 +130,18 @@
   "category": "Europa",
   "region": "eu",
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "2479c71bce9825f5",
+  "title": "RIJEKA Održan sportski dan za djecu s oštećenjem sluha",
+  "link": "https://in-portal.hr/rijeka-odrzan-sportski-dan-za-djecu-s-ostecenjem-sluha/",
+  "date": "2026-11-26T06:40:32+00:00",
+  "excerpt": "Razgovor i druženje s uspješnim hrvatskim deflimpijcima dodatno su motivirali djecu za bavljenje deflimpijskim sportom Poslušaj članak …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
   "id": "82fdf71df25a6772",
@@ -240,6 +264,18 @@
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
+  "id": "7ad723972ca6b1d9",
+  "title": "Počela provedba projekta InSite za pristupačniju kulturnu baštinu",
+  "link": "https://in-portal.hr/pocela-provedba-projekta-insite-za-pristupacniju-kulturnu-bastinu/",
+  "date": "2026-11-17T07:15:00+00:00",
+  "excerpt": "U sklopu projekta na pet lokacija bit će postavljene informativne ploče s QR kodovima putem kojih će posjetitelji moći pristupiti videima …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
+ },
+ {
   "id": "12827b71e2901e45",
   "title": "Obavijest o objavi Javnog poziva – nagrada udomiteljima za 2026. godinu",
   "link": "https://centar-sraskaj-zg.skole.hr/obavijest-o-objavi-javnog-poziva-nagrada-udomiteljima-za-2026-godinu/",
@@ -288,18 +324,6 @@
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
  },
  {
-  "id": "2dd98b55e5b45f71",
-  "title": "Počela provedba projekta InSite za pristupačniju kulturnu baštinu",
-  "link": "https://dodir.hr/pocela-provedba-projekta-insite-za-pristupacniju-kulturnu-bastinu/",
-  "date": "2026-11-13T11:45:38+00:00",
-  "excerpt": "Tvrđava kulture Šibenik započela je provedbu projekta InSite – Developing INclusiveness in cultural heritage SITEs and organizations. …",
-  "source": "Savez Dodir",
-  "source_id": "dodir",
-  "category": "Udruge",
-  "region": "hr",
-  "first_seen": "2026-12-05T17:31:03.771759+00:00"
- },
- {
   "id": "62b9ba196f821864",
   "title": "EFHOH advocates for a Digital Networks Act that makes relay services accessible in Europe",
   "link": "https://efhoh.org/2026/11/efhoh-advocates-for-a-digital-networks-act-that-makes-relay-services-accessible-in-europe/",
@@ -322,6 +346,30 @@
   "category": "Obrazovanje",
   "region": "hr",
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "76154bfa50e66bf2",
+  "title": "Vujčić i Vuljanić državni prvaci u šahu za gluhe",
+  "link": "https://in-portal.hr/vujcic-i-vuljanic-drzavni-prvaci-u-sahu-za-gluhe/",
+  "date": "2026-11-12T07:15:00+00:00",
+  "excerpt": "Državno prvenstvo ponudilo je pregršt vrhunskih poteza i dobrih partija što je dokaz da se šah gluhih u Hrvatskoj sve bolje razvija Osijek …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
+ },
+ {
+  "id": "f57ebe59ac2b8904",
+  "title": "Zašto dug sastanak može biti iscrpljujuć za nagluhe osobe?",
+  "link": "https://in-portal.hr/zasto-dug-sastanak-moze-biti-iscrpljujuc-za-nagluhe-osobe/",
+  "date": "2026-11-11T13:32:00+00:00",
+  "excerpt": "Jeste li se ikada zapitali koliko se mozak nagluhe osobe umori tijekom sastanka ili predavanja, dok se trudi pratiti svaku izgovorenu …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
   "id": "c110be66c94b47eb",
@@ -396,6 +444,42 @@
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
+  "id": "1fbae07919bca41e",
+  "title": "SANJA FALIŠEVAC Ne putujemo samo da bi naše oči gledale",
+  "link": "https://in-portal.hr/sanja-falisevac-ne-putujemo-samo-da-bi-nase-oci-gledale/",
+  "date": "2026-11-09T07:00:00+00:00",
+  "excerpt": "Gluhoslijepa kiparica Sanja Fališevac voli putovati, ali joj je važno i da njezina putovanja imaju dublji smisao i cilj. Kad putuje …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
+ },
+ {
+  "id": "9f25d3bd399a12c0",
+  "title": "„Zdravlje bez barijera“ za osobe oštećenog sluha",
+  "link": "https://in-portal.hr/zdravlje-bez-barijera-za-osobe-ostecenog-sluha/",
+  "date": "2026-11-09T06:40:11+00:00",
+  "excerpt": "Poseban naglasak stavljen je na osobe koje se zbog komunikacijskih barijera suočavaju s otežanim pristupom informacijama, zdravstvenim i …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
+ },
+ {
+  "id": "4d9405df62bb0f98",
+  "title": "Sjajan uspjeh hrvatskih sportaša na EP u plivanju za gluhe",
+  "link": "https://in-portal.hr/sjajan-uspjeh-hrvatskih-sportasa-na-ep-u-plivanju-za-gluhe/",
+  "date": "2026-11-05T06:20:02+00:00",
+  "excerpt": "Nikola Zdrilić je, natječući se u disciplini 200 m mješovito, stigao do zlatne medalje i naslova europskog prvaka Poslušaj članak Već je …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
+ },
+ {
   "id": "20f0c077ab1b44a4",
   "title": "Nikola Zdrilić europski prvak!",
   "link": "https://www.deflimpijski.hr/nikola-zdrilic-europski-prvak/",
@@ -418,6 +502,18 @@
   "category": "Sport",
   "region": "hr",
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
+ },
+ {
+  "id": "3518251e1a36474e",
+  "title": "UGINZŽ obilježio pet godina rada",
+  "link": "https://in-portal.hr/uginzz-obiljezio-pet-godina-rada/",
+  "date": "2026-10-30T06:00:51+00:00",
+  "excerpt": "Od osnutka do danas UGINZŽ provodi različite edukativne, kulturne i društvene aktivnosti kojima nastoji povezati gluhe i nagluhe osobe …",
+  "source": "IN portal (pretraga)",
+  "source_id": "in-portal-pretraga",
+  "category": "Mediji",
+  "region": "hr",
+  "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
   "id": "967af920980c835f",
