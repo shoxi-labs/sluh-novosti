@@ -47,7 +47,7 @@
       "category": "Prava i institucije",
       "region": "hr",
       "site": "https://www.suvag.hr/",
-      "feed": "https://www.suvag.hr/category/nekategorizirano/feed/",
+      "feed": "https://www.suvag.hr/?feed=rss2",
       "filter": true,
       "enabled": true
     },
