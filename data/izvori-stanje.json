@@ -1,8 +1,1 @@
-{
- "suvag": {
-  "error": "HTTP Error 404: Not Found",
-  "fail_since": "2026-12-06T18:08+00:00",
-  "name": "Poliklinika SUVAG",
-  "site": "https://www.suvag.hr/"
- }
-}
+{}
