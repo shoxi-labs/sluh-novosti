@@ -46,8 +46,8 @@
       "name": "Poliklinika SUVAG",
       "category": "Prava i institucije",
       "region": "hr",
-      "site": "https://www.suvag.hr/category/nekategorizirano/",
-      "feed": "https://www.suvag.hr/feed/",
+      "site": "https://www.suvag.hr/",
+      "feed": "https://www.suvag.hr/category/nekategorizirano/feed/",
       "filter": true,
       "enabled": true
     },
@@ -238,6 +238,16 @@
       "region": "hr",
       "site": "https://in-portal.hr/",
       "feed": "https://in-portal.hr/feed/",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "in-portal-pretraga",
+      "name": "IN portal (pretraga)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=gluh",
       "filter": "strict",
       "enabled": true
     },
