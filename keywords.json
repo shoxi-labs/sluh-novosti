@@ -1,7 +1,7 @@
 {
-  "_napomena": "Regularni izrazi (bez obzira na velika i mala slova). Vijest prolazi ako naslov ili tekst sadrži barem jedan izraz iz 'include', a nijedan iz 'exclude'. \\b = početak riječi. 'strict' se koristi za novinske portale (bez općenite riječi 'sluh', da ne prolaze izrazi poput 'imati sluha za').",
+  "_napomena": "Regularni izrazi (bez obzira na velika i mala slova). Vijest prolazi ako naslov ili tekst sadrži barem jedan izraz iz 'include', a nijedan iz 'exclude'. \\b = početak riječi. Iza 'gluh' ne smije doći 'ak', 'ač' ni 'ić' - to su prezimena (Gluhak, Gluhaković, Gluhačević, Gluhić). 'strict' se koristi za novinske portale (bez općenite riječi 'sluh', da ne prolaze izrazi poput 'imati sluha za').",
   "include": [
-    "\\bgluh",
+    "\\bgluh(?!a[kč]|ić)",
     "\\bnagluh",
     "gluhoslijep",
     "oštećenj\\w* sluh",
@@ -35,7 +35,7 @@
     "ni gluh"
   ],
   "strict": [
-    "\\bgluh",
+    "\\bgluh(?!a[kč]|ić)",
     "\\bnagluh",
     "gluhoslijep",
     "oštećen\\w* sluh",
