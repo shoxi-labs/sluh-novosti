@@ -35,6 +35,7 @@ WEB3FORMS_KEY = "ee25ac18-e898-4596-97db-908cd84966c2"
 
 # Obavijesti (Web Push) - vidi push/README.md. Prazno = gumb za obavijesti se ne prikazuje.
 PUSH_WORKER_URL = "https://sluh-novosti.shoxilabs-dev.workers.dev"      # npr. "https://sluh-novosti.korisnik.workers.dev"
+KNOWN = ROOT / "data" / "izvori-poznati.json"  # izvori koji su već bar jednom pročitani
 HEALTH = ROOT / "data" / "izvori-stanje.json"  # od kada koji izvor ne radi (za check_sources.py)
 NEW_ITEMS = ROOT / ".new-items.json"  # nove vijesti ovog osvježavanja, za push/send.py
 
@@ -210,7 +211,11 @@ def main() -> int:
         return any(p.search(text) for p in words) and not any(p.search(text) for p in exclude)
 
     items: dict[str, dict] = {i["id"]: i for i in load_json(DATA, [])}
-    known_sources = {i["source_id"] for i in items.values()}
+    # Obavijest se ne šalje za vijesti novododanog izvora (inače bi stiglo puno starih vijesti odjednom).
+    # "Poznat" je izvor koji je već bar jednom pročitan - ne samo onaj koji već ima vijest na portalu,
+    # jer novinski portali rijetko pišu o sluhu pa bi njihova prva vijest uvijek ostala bez obavijesti.
+    known_list = load_json(KNOWN, None)
+    known_sources = set(known_list) if known_list is not None else {s["id"] for s in sources}
     fresh: list[dict] = []
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=MAX_AGE_DAYS)
@@ -286,6 +291,8 @@ def main() -> int:
     fresh.sort(key=lambda i: i["date"], reverse=True)
     NEW_ITEMS.write_text(json.dumps(fresh, ensure_ascii=False), encoding="utf-8")
     write_health(status, sources, now)
+    known = sorted(known_sources | {st["id"] for st in status if st["ok"]})
+    KNOWN.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"Ukupno vijesti: {len(unique)}, novih za obavijest: {len(fresh)}")
     return 0 if any(s["ok"] for s in status) else 1
 
