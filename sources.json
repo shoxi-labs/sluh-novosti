@@ -72,6 +72,16 @@
       "enabled": true
     },
     {
+      "id": "filmsvima",
+      "name": "Film svima - titlovi i pristupačnost filmova",
+      "category": "Kultura",
+      "region": "hr",
+      "site": "https://filmsvima.com/novosti/",
+      "feed": "https://filmsvima.com/feed/",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "deflimpijski",
       "name": "Hrvatski deflimpijski odbor",
       "category": "Sport",
