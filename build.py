@@ -365,7 +365,7 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{SITE_TITLE} - {SITE_SUBTITLE}</title>
-<meta name="description" content="{SITE_SUBTITLE}. Sažeci vijesti udruga, institucija i medija s poveznicama na izvor.">
+<meta name="description" content="{SITE_SUBTITLE}. Agregator vijesti o sluhu: sažeci vijesti udruga, institucija i medija s poveznicama na izvor.">
 <link rel="alternate" type="application/rss+xml" title="{SITE_TITLE}" href="feed.xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -512,7 +512,7 @@ html {{ scroll-behavior:smooth; }}
 </div>
 </header>
 <section class="intro" aria-label="O portalu">
-<p><b>Samo vijesti o sluhu</b> - o gluhima, nagluhima, gluhoslijepima, osobama s umjetnom pužnicom ili slušnim aparatom i o znakovnom jeziku.
+<p><b>Vijesti s drugih stranica, na jednom mjestu</b> - samo o sluhu: o gluhima, nagluhima, gluhoslijepima, osobama s umjetnom pužnicom ili slušnim aparatom i o znakovnom jeziku. Cijeli tekst je uvijek na stranici izvora.
 Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaka 2 sata.</p>
 <details>
 <summary>Kako portal radi</summary>
