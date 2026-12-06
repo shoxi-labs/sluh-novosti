@@ -524,9 +524,6 @@ Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. 
 i stranice bez popisa objava (RSS). Facebook ne dopušta automatsko preuzimanje objava, ni s javnih stranica udruga.
 Ako vaša udruga objavljuje samo na Facebooku, objavite vijesti i na web stranici (može i besplatnoj, npr. WordPress.com ili Blogger)
 i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati.</li>
-<li><b>Kako ne propustiti objave udruga na Facebooku:</b> na stranici udruge dodirnite <b>Pratim</b> → <b>Omiljeno</b>,
-a objave tih stranica gledajte u izborniku (☰) → <b>Feedovi</b> → <b>Omiljeno</b> (po redu, bez reklama).
-Za obavijest o svakoj objavi: <b>Pratim</b> → <b>Obavijesti</b> → <b>Sve objave</b>.</li>
 <li><b>Obavijesti:</b> dodirnite <b>Obavijesti</b> i dopustite ih u pregledniku. Na iPhoneu i iPadu obavijesti rade samo kad stranicu prvo dodate na početni zaslon (<b>Dijeli</b> → <b>Dodaj na početni zaslon</b>) i otvorite je s te ikone.</li>
 <li>Ako želite da vaš izvor dodamo ili uklonimo, <a href="#kontakt">javite se</a>.</li>
 </ul>
