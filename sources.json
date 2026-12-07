@@ -127,17 +127,8 @@
       "category": "Udruge",
       "region": "hr",
       "site": "https://www.uoosbbz.hr/",
-      "feed": "https://www.uoosbbz.hr/feed/",
-      "filter": false,
-      "enabled": true
-    },
-    {
-      "id": "ugn-nasice",
-      "name": "Udruga gluhih i nagluhih osoba Našice",
-      "category": "Udruge",
-      "region": "hr",
-      "site": "https://www.ugnon.hr/",
-      "feed": "https://www.ugnon.hr/feed/",
+      "feed": "",
+      "html_links": "PROBA_NISTA",
       "filter": false,
       "enabled": true
     },
