@@ -485,7 +485,7 @@ article a:hover, article a:focus {{ text-decoration:underline; }}
 article p {{ margin:.2rem 0; }}
 .meta {{ color:var(--muted); font-size:.9rem; }}
 .cat {{ display:inline-block; padding:0 .5rem; border-radius:4px; background:var(--chip); font-weight:600; }}
-footer {{ margin-top:2.5rem; color:var(--muted); font-size:.92rem; }}
+footer {{ margin-top:2.5rem; padding-top:1.2rem; border-top:2px solid var(--line); color:var(--muted); font-size:.92rem; }}
 footer a {{ color:var(--accent); }}
 html {{ scroll-behavior:smooth; }}
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior:auto; }} }}
@@ -507,7 +507,7 @@ html {{ scroll-behavior:smooth; }}
   background:var(--accent); color:var(--bg); cursor:pointer; }}
 .contact .note {{ margin:0; font-size:.85rem; }}
 .contact .hp {{ display:none; }}
-.src-title {{ scroll-margin-top:1rem;  margin:1.6rem 0 .6rem; font-size:1rem; color:var(--fg); }}
+.src-title {{ scroll-margin-top:1rem; margin:1.8rem 0 .6rem; padding-top:1.4rem; border-top:2px solid var(--line); font-size:1.1rem; color:var(--fg); }}
 .sources {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:.4rem 2rem; }}
 .src-group h3 {{ margin:.6rem 0 .3rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }}
 .src-group ul {{ margin:0; padding-left:1.1rem; }}
