@@ -1,1 +1,74 @@
-{}
+{
+ "deflimpijski": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Hrvatski deflimpijski odbor",
+  "site": "https://www.deflimpijski.hr/"
+ },
+ "dlan": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
+ "dodir": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Savez Dodir",
+  "site": "https://dodir.hr/"
+ },
+ "hsgn": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih",
+  "site": "https://hsgn.hr/"
+ },
+ "hzsr": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Hrvatski zavod za socijalni rad",
+  "site": "https://socskrb.hr/novosti/"
+ },
+ "in-portal": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "IN portal - portal osoba s invaliditetom",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-dodatak": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "IN portal (inkluzivni dodatak)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-pretraga": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "IN portal (pretraga)",
+  "site": "https://in-portal.hr/"
+ },
+ "posi": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Pravobraniteljica za osobe s invaliditetom",
+  "site": "https://posi.hr/"
+ },
+ "posi-pretraga": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Pravobraniteljica za osobe s invaliditetom (inkluzivni dodatak)",
+  "site": "https://posi.hr/"
+ },
+ "videatur": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Udruga (na)gluhih osoba Videatur",
+  "site": "https://videaturusluge.eu/"
+ },
+ "zazeli": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-07T07:53+00:00",
+  "name": "Udruga Zaželi",
+  "site": "https://zazeli.hr/"
+ }
+}
