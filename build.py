@@ -177,7 +177,7 @@ def discover_feeds(site: str) -> list[str]:
 HTML_DATE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b")
 
 
-def parse_html_list(raw: bytes, page_url: str, link_re: str) -> list[dict]:
+def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = False) -> list[dict]:
     """Za stranice bez RSS-a: vijesti su poveznice čija adresa odgovara izrazu link_re.
     Datum se traži u tekstu oko poveznice (npr. 05.12.2026.). Krhko - ako stranica promijeni izgled,
     izvor javi grešku (prazan popis) i check_sources.py otvori zapis."""
@@ -188,7 +188,8 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str) -> list[dict]:
     anchors = list(re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', text, re.I | re.S))
     for k, m in enumerate(anchors):
         link = urljoin(page_url, html.unescape(m.group(1)))
-        title = strip_html(m.group(2))
+        dm = HTML_DATE.search(strip_html(m.group(2)))  # datum zna biti i unutar poveznice
+        title = re.sub(r"\s+", " ", HTML_DATE.sub(" ", strip_html(m.group(2)))).strip(" -|·")
         start = anchors[k - 1].end() if k else max(0, m.start() - 400)
         if pat.search(link) and len(title) < 15:  # npr. "Pročitaj više" - naslov je u obližnjem <h2>/<h3>
             hs = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", text[start:m.end() + 300], re.I | re.S)
@@ -197,7 +198,9 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str) -> list[dict]:
             continue
         seen.add(link)
         end = anchors[k + 1].start() if k + 1 < len(anchors) else m.end() + 400
-        dm = HTML_DATE.search(strip_html(text[start:end]))
+        dm = dm or HTML_DATE.search(strip_html(text[start:end]))
+        if need_date and not dm:  # npr. izbornik stranice - poveznice bez datuma nisu vijesti
+            continue
         date = f"{dm.group(3)}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}T12:00:00+00:00" if dm else ""
         out.append({"title": title, "link": link, "date": date, "summary": "", "origin": ""})
     return out
@@ -207,7 +210,7 @@ def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
-        entries = parse_html_list(raw, src["site"], src["html_links"])
+        entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))

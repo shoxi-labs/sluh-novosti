@@ -81,10 +81,11 @@
       "region": "hr",
       "site": "https://zagreb.hr/gradske-vijesti/17",
       "feed": "",
-      "html_links": "zagreb\\.hr/[^?#]+/\\d{4,}/?$",
+      "html_links": "zagreb\\.hr/[^?#]+/\\d{5,}/?$",
       "filter": "strict",
       "enabled": true,
-      "debug": true
+      "debug": true,
+      "html_need_date": true
     },
     {
       "id": "suvag",
