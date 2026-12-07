@@ -188,8 +188,10 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
     anchors = list(re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', text, re.I | re.S))
     for k, m in enumerate(anchors):
         link = urljoin(page_url, html.unescape(m.group(1)))
-        dm = HTML_DATE.search(strip_html(m.group(2)))  # datum zna biti i unutar poveznice
-        title = re.sub(r"\s+", " ", HTML_DATE.sub(" ", strip_html(m.group(2)))).strip(" -|·")
+        inner = strip_html(m.group(2))
+        dm = HTML_DATE.search(inner)  # datum zna biti i unutar poveznice - naslov je tekst prije njega
+        title = inner[:dm.start()] if dm and dm.start() >= 15 else HTML_DATE.sub(" ", inner)
+        title = re.sub(r"\s+", " ", title).strip(" -|·")
         start = anchors[k - 1].end() if k else max(0, m.start() - 400)
         if pat.search(link) and len(title) < 15:  # npr. "Pročitaj više" - naslov je u obližnjem <h2>/<h3>
             hs = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", text[start:m.end() + 300], re.I | re.S)
@@ -214,8 +216,8 @@ def read_source(src: dict) -> list[dict]:
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
-        for e in (entries if src.get("debug") else entries[:3]):
-            log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}" + (f" | {e['link']}" if src.get("debug") else ""))
+        for e in entries[:3]:
+            log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
         return entries
     try:
         return parse_feed(fetch(src["feed"]))

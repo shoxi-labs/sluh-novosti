@@ -84,7 +84,6 @@
       "html_links": "zagreb\\.hr/[^?#]+/\\d{5,}/?$",
       "filter": "strict",
       "enabled": true,
-      "debug": true,
       "html_need_date": true
     },
     {
