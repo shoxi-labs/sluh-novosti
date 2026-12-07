@@ -126,10 +126,8 @@
       "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
       "category": "Udruge",
       "region": "hr",
-      "feed": "",
-      "site": "https://www.uoosbbz.hr/",
-      "html_links": "uoosbbz\\.hr/novosti-udruge/vijesti/[^?#/]+",
-      "html_fetch_text": true,
+      "site": "http://uoosbbz.hr/novosti-udruge/",
+      "feed": "http://uoosbbz.hr/novosti-udruge/rss",
       "exclude_keywords": ["natječaj", "javni poziv", "sretan", "čestitk"],
       "filter": false,
       "enabled": true
