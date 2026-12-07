@@ -534,6 +534,18 @@ html {{ scroll-behavior:smooth; }}
 @media (min-width: 1000px) {{ .to-sources {{ display:flex; justify-content:space-between; margin-top:.8rem; }} }}
 .contact-box {{ scroll-margin-top:1rem; max-width:40rem; margin:2.2rem 0 1.8rem; padding:1.2rem 1.3rem 1.3rem;
   background:var(--chip); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; }}
+.guide summary {{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:44px; }}
+.guide summary::-webkit-details-marker {{ display:none; }}
+.guide summary::after {{ content:"Prikaži ▾"; flex:none; font-size:.9rem; font-weight:600; color:var(--accent); }}
+.guide[open] summary::after {{ content:"Sakrij ▴"; }}
+.guide summary h2 {{ margin:0; }}
+.guide[open] summary {{ margin-bottom:.6rem; }}
+.guide p, .guide li {{ color:var(--fg); }}
+.guide ol {{ padding-left:1.3rem; }}
+.guide li {{ margin:.4rem 0; }}
+.guide ul {{ margin:.4rem 0; padding-left:1.2rem; }}
+.guide code {{ font-size:.9em; padding:0 .25rem; border-radius:4px; background:var(--bg); overflow-wrap:anywhere; }}
+.guide .note {{ margin:.6rem 0 0; font-size:.88rem; color:var(--muted); }}
 .contact-box h2 {{ margin:0 0 .3rem; font-size:1.25rem; color:var(--fg); }}
 .contact-box > p {{ margin:0 0 .9rem; color:var(--fg); }}
 .contact {{ display:grid; gap:.8rem; }}
@@ -601,7 +613,7 @@ Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. 
 <li><b>Što portal ne može pratiti:</b> objave na Facebooku i Instagramu, poruke u WhatsApp i Viber grupama, e-mail novosti
 i stranice bez popisa objava (RSS). Facebook ne dopušta automatsko preuzimanje objava, ni s javnih stranica udruga.
 Ako vaša udruga objavljuje samo na Facebooku, objavite vijesti i na web stranici (može i besplatnoj, npr. WordPress.com ili Blogger)
-i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati.</li>
+i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-upute">Upute za udruge&nbsp;↓</a></li>
 <li><b>Obavijesti:</b> dodirnite <b>Obavijesti</b> i dopustite ih u pregledniku. Na iPhoneu i iPadu obavijesti rade samo kad stranicu prvo dodate na početni zaslon (<b>Dijeli</b> → <b>Dodaj na početni zaslon</b>) i otvorite je s te ikone.</li>
 <li>Ako želite da vaš izvor dodamo ili uklonimo, <a href="#kontakt">javite se</a>.</li>
 </ul>
@@ -631,6 +643,27 @@ Ako želite da vaš izvor uklonimo ili dodamo, <a href="#kontakt">javite se</a>.
 S nekih portala (Telegram, ICV, DubrovnikNet) uzimamo i rezultate njihove tražilice, pa se vide i stariji članci.</p>
 <h2 class="src-title" id="izvori">Izvori</h2>
 <div class="sources">{src_list}</div>
+<details class="contact-box guide" id="rss-upute">
+<summary><h2>📡 Za udruge: kako da vaše vijesti budu ovdje</h2></summary>
+<p>Portal vijesti preuzima automatski, preko <b>RSS-a</b>: to je popis najnovijih objava koji vaša web stranica sama izrađuje.
+Ništa ne morate slati - kad objavite vijest na svojoj stranici, ovdje se pojavi za najviše 2 sata.</p>
+<ol>
+<li><b>Objavljujte vijesti na svojoj web stranici</b> (ne samo na Facebooku), u dijelu Novosti, Vijesti ili Blog.</li>
+<li><b>Provjerite imate li RSS.</b> Većina sustava za web stranice ga ima sama od sebe:
+<ul>
+<li><b>WordPress</b> (i WordPress.com): adresa stranice + <code>/feed/</code>, npr. <code>https://vasaudruga.hr/feed/</code></li>
+<li><b>Blogger</b>: adresa + <code>/feeds/posts/default</code></li>
+<li><b>Wix</b>: ako imate Wix Blog, adresa + <code>/blog-feed.xml</code></li>
+<li><b>Squarespace</b>: adresa stranice s vijestima + <code>?format=rss</code></li>
+<li><b>Joomla</b>: adresa stranice s vijestima + <code>?format=feed&amp;type=rss</code></li>
+<li><b>Drupal</b>: adresa + <code>/rss.xml</code></li>
+</ul>
+Ako se na toj adresi otvori tekst s naslovima vaših vijesti (često izgleda „tehnički”), RSS radi.</li>
+<li><b>Javite nam adresu stranice</b> preko obrasca ispod. Ako RSS ne radi ili ne znate koji sustav imate, svejedno nam javite - pogledat ćemo i stranicu bez RSS-a.</li>
+</ol>
+<p class="note">Nemate web stranicu? Besplatno je možete otvoriti, npr. na WordPress.com ili Bloggeru - obje imaju RSS.
+Ako vaša stranica piše i o drugim temama, prenosimo samo vijesti o sluhu i gluhoći. Prikazujemo samo naslov i kratak sažetak s poveznicom na vašu stranicu, pa posjetitelji čitaju cijelu vijest kod vas.</p>
+</details>
 <section class="contact-box" id="kontakt" aria-labelledby="kontakt-naslov">
 <h2 id="kontakt-naslov">✉️ Javite se</h2>
 <p>Želite li da vaš izvor dodamo ili uklonimo, ili ste uočili grešku? Napišite nam.</p>
@@ -752,6 +785,11 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
       }}).catch(function () {{ say('Uključivanje obavijesti nije uspjelo. Pokušajte ponovno kasnije.'); }});
     }});
   }}
+
+  /* Poveznica na upute otvara skriveni dio */
+  var openHash = function () {{ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; }};
+  window.addEventListener('hashchange', openHash); openHash();
+  document.querySelectorAll('a[href="#rss-upute"]').forEach(function (a) {{ a.addEventListener('click', function () {{ document.getElementById('rss-upute').open = true; }}); }});
 
   /* Filter i traženje */
   var buttons = document.querySelectorAll('nav button');
