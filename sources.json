@@ -344,28 +344,6 @@
       "feed": "https://deaflympics.com/feed/",
       "filter": false,
       "enabled": false
-    },
-    {
-      "id": "proba-medel-press",
-      "name": "PROBA MED-EL",
-      "category": "Europa",
-      "region": "eu",
-      "site": "https://www.medel.com/press-room",
-      "feed": "",
-      "html_links": "medel\\.com/press-room/[^?#]+",
-      "filter": "strict",
-      "enabled": true
-    },
-    {
-      "id": "proba-medel-blog",
-      "name": "PROBA MED-EL",
-      "category": "Europa",
-      "region": "eu",
-      "site": "https://www.medel.com/blog",
-      "feed": "",
-      "html_links": "medel\\.com/blog/[^?#]+",
-      "filter": "strict",
-      "enabled": true
     }
   ]
 }
