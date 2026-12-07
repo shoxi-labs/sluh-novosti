@@ -344,6 +344,27 @@
       "feed": "https://deaflympics.com/feed/",
       "filter": false,
       "enabled": false
+    },
+    {
+      "id": "proba-medel-rss",
+      "name": "PROBA MED-EL",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://www.medel.com/",
+      "feed": "https://www.medel.com/rss",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "proba-medel-html",
+      "name": "PROBA MED-EL",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://www.medel.com/",
+      "feed": "",
+      "html_links": "NEMA_OVOGA^",
+      "filter": "strict",
+      "enabled": true
     }
   ]
 }
