@@ -1,5 +1,5 @@
 {
-  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet.",
+  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom).",
   "sources": [
     {
       "id": "dodir",
@@ -49,7 +49,8 @@
       "site": "https://posi.hr/",
       "feed": "https://posi.hr/feed/?s=inkluzivni+dodatak",
       "filter": true,
-      "enabled": true
+      "enabled": true,
+      "display": "Pravobraniteljica za osobe s invaliditetom"
     },
     {
       "id": "mrosp",
@@ -241,7 +242,8 @@
       "site": "https://www.telegram.hr/",
       "feed": "https://www.telegram.hr/feed/?s=gluh",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "display": "Telegram.hr"
     },
     {
       "id": "icv-pretraga",
@@ -251,7 +253,8 @@
       "site": "https://www.icv.hr/",
       "feed": "https://www.icv.hr/?s=gluh&feed=rss2",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "display": "ICV - Informativni centar Virovitica"
     },
     {
       "id": "dubrovniknet-pretraga",
@@ -261,7 +264,8 @@
       "site": "https://www.dubrovniknet.hr/",
       "feed": "https://www.dubrovniknet.hr/?s=gluh&feed=rss2",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "display": "DubrovnikNet"
     },
     {
       "id": "in-portal",
@@ -281,7 +285,8 @@
       "site": "https://in-portal.hr/",
       "feed": "https://in-portal.hr/feed/?s=gluh",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
     },
     {
       "id": "in-portal-dodatak",
@@ -291,7 +296,8 @@
       "site": "https://in-portal.hr/",
       "feed": "https://in-portal.hr/feed/?s=inkluzivni+dodatak",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
     },
     {
       "id": "efhoh",

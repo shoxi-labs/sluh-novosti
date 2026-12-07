@@ -249,6 +249,10 @@ def main() -> int:
         return any(p.search(text) for p in words) and not any(p.search(text) for p in exclude)
 
     items: dict[str, dict] = {i["id"]: i for i in load_json(DATA, [])}
+    # ime izvora uz vijest: "display" spaja više načina čitanja istog izvora (npr. tražilice) pod jednim imenom
+    shown_name = {s["id"]: s.get("display", s["name"]) for s in sources}
+    for it in items.values():
+        it["source"] = shown_name.get(it["source_id"], it["source"])
     # Obavijest se ne šalje za vijesti novododanog izvora (inače bi stiglo puno starih vijesti odjednom).
     # "Poznat" je izvor koji je već bar jednom pročitan - ne samo onaj koji već ima vijest na portalu,
     # jer novinski portali rijetko pišu o sluhu pa bi njihova prva vijest uvijek ostala bez obavijesti.
@@ -274,7 +278,7 @@ def main() -> int:
             if src.get("filter") and not relevant(f"{e['title']} {summary}", src["filter"]):
                 continue
             title = e["title"]
-            source_name = src["name"]
+            source_name = src.get("display", src["name"])
             iid = item_id(e["link"], title)
             d = parse_date(e["date"]) or (parse_date(items[iid]["date"]) if iid in items else None) or now
             if d < cutoff:
@@ -390,11 +394,12 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
         )
     src_cats = [c for c in CATEGORY_ORDER if any(s["category"] == c for s in sources)]
     src_cats += sorted({s["category"] for s in sources} - set(src_cats))
+    def src_items(c: str) -> str:  # svaki izvor jednom, iako ga čitamo na više načina
+        names = dict.fromkeys(s.get("display", s["name"]) for s in sources if s["category"] == c)
+        site = {n: next(s["site"] for s in sources if s.get("display", s["name"]) == n) for n in names}
+        return "".join(f'<li><a href="{e(site[n])}" rel="noopener">{e(n)}</a></li>' for n in names)
     src_list = "".join(
-        f'<div class="src-group"><h3>{e(c)}</h3><ul>'
-        + "".join(f'<li><a href="{e(s["site"])}" rel="noopener">{e(s["name"])}</a></li>'
-                  for s in sources if s["category"] == c)
-        + "</ul></div>"
+        f'<div class="src-group"><h3>{e(c)}</h3><ul>' + src_items(c) + "</ul></div>"
         for c in src_cats)
     updated = now.astimezone(timezone(timedelta(hours=1))).strftime("%d. %m. %Y. u %H:%M")
     return f"""<!DOCTYPE html>
