@@ -126,9 +126,11 @@
       "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
       "category": "Udruge",
       "region": "hr",
-      "site": "https://www.uoosbbz.hr/",
       "feed": "",
-      "html_links": "PROBA_NISTA",
+      "site": "https://www.uoosbbz.hr/",
+      "html_links": "uoosbbz\\.hr/novosti-udruge/vijesti/[^?#/]+",
+      "html_need_date": true,
+      "exclude_keywords": ["natječaj", "javni poziv", "sretan", "čestitk"],
       "filter": false,
       "enabled": true
     },
