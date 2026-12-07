@@ -212,7 +212,8 @@ def article_text(raw: bytes) -> str:
     """Samo tekst članka (bez izbornika i podnožja) - za provjeru ključnih riječi."""
     page = raw.decode("utf-8", "replace")
     m = (re.search(r'<article\b.*?</article>', page, re.S | re.I)
-         or re.search(r'<div[^>]+class="[^"]*entry-content.*?</div>', page, re.S | re.I))
+         or re.search(r'<main\b.*?</main>', page, re.S | re.I)
+         or re.search(r'<div[^>]+class="[^"]*(?:entry-content|post-content|elementor-widget-theme-post-content)[^"]*".*?</div>\s*</div>', page, re.S | re.I))
     return strip_html(m.group(0)) if m else ""
 
 
@@ -227,7 +228,11 @@ def read_source(src: dict) -> list[dict]:
         if src.get("html_fetch_text"):  # stranica daje samo naslove - za filter pročitaj i tekst vijesti
             for e in entries:
                 try:
-                    e["body"] = article_text(fetch(e["link"]))
+                    raw_page = fetch(e["link"])
+                    e["body"] = article_text(raw_page)
+                    if e is entries[0]:
+                        tags = sorted(set(re.findall(r'<(article|main|section)\b|class="([^"]*content[^"]*)"', raw_page.decode("utf-8", "replace"))))[:15]
+                        log(f"[{src['id']}] tekst prve vijesti: {len(e['body'])} znakova: {e['body'][:200]!r}; oznake: {tags}")
                 except Exception as exc:
                     log(f"[{src['id']}] tekst vijesti nije pročitan: {e['link']} ({exc})")
         for e in entries[:3]:
