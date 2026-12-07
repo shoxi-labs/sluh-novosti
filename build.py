@@ -228,11 +228,7 @@ def read_source(src: dict) -> list[dict]:
         if src.get("html_fetch_text"):  # stranica daje samo naslove - za filter pročitaj i tekst vijesti
             for e in entries:
                 try:
-                    raw_page = fetch(e["link"])
-                    e["body"] = article_text(raw_page)
-                    if e is entries[0]:
-                        tags = sorted(set(re.findall(r'<(article|main|section)\b|class="([^"]*content[^"]*)"', raw_page.decode("utf-8", "replace"))))[:15]
-                        log(f"[{src['id']}] tekst prve vijesti: {len(e['body'])} znakova: {e['body'][:200]!r}; oznake: {tags}")
+                    e["body"] = article_text(fetch(e["link"]))
                 except Exception as exc:
                     log(f"[{src['id']}] tekst vijesti nije pročitan: {e['link']} ({exc})")
         for e in entries[:3]:
