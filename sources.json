@@ -1,5 +1,5 @@
 {
-  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom). extra_keywords = dodatni izrazi za filtar samo tog izvora (npr. gradske naknade).",
+  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom). extra_keywords = dodatni izrazi za filtar samo tog izvora (npr. gradske naknade). exclude_keywords = vijesti tog izvora koje se preskaču (po naslovu).",
   "sources": [
     {
       "id": "dodir",
@@ -95,11 +95,20 @@
       "name": "Poliklinika SUVAG",
       "category": "Prava i institucije",
       "region": "hr",
-      "site": "https://www.suvag.hr/category/nekategorizirano/",
+      "site": "https://www.suvag.hr/category/nekategorizirano",
       "feed": "",
-      "filter": true,
+      "filter": false,
       "enabled": true,
-      "html_links": "NEMA_OVOGA^"
+      "html_links": "suvag\\.hr/objave/[^?#/]+",
+      "exclude_keywords": [
+        "natječaj",
+        "radni odnos",
+        "javn\\w* nabav",
+        "ponud",
+        "registr\\w* stanovnika",
+        "vrućin",
+        "cjenik"
+      ]
     },
     {
       "id": "videatur",
