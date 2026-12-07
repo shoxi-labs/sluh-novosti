@@ -69,7 +69,7 @@
       "site": "https://hzsr.hr/",
       "feed": "https://hzsr.hr/feed/",
       "filter": "strict",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "suvag",
