@@ -594,7 +594,7 @@ Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaka 2 sata.</p>
 <ul>
 <li><b>Izvori:</b> vijesti se skupljaju automatski sa stranica udruga, institucija i medija. Od izvora koji pišu i o drugim temama uzimamo samo vijesti o sluhu.
 Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. <a href="#izvori">Popis svih izvora&nbsp;↓</a></li>
-<li><b>Inkluzivni dodatak:</b> vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji.</li>
+<li><b>Inkluzivni dodatak:</b> vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji. Od Grada Zagreba prenosimo i vijesti o gradskoj naknadi korisnicima doplatka za pomoć i njegu i osobne invalidnine.</li>
 <li><b>Starost vijesti:</b> udruge koje rijetko objavljuju mogu imati i najnoviju vijest staru nekoliko mjeseci.</li>
 <li><b>Što portal ne može pratiti:</b> objave na Facebooku i Instagramu, poruke u WhatsApp i Viber grupama, e-mail novosti
 i stranice bez popisa objava (RSS). Facebook ne dopušta automatsko preuzimanje objava, ni s javnih stranica udruga.
