@@ -488,6 +488,12 @@ html {{ scroll-behavior:smooth; }}
 @media (min-width: 1000px) {{ .to-sources {{ display:flex; justify-content:space-between; margin-top:.8rem; }} }}
 .contact-box {{ scroll-margin-top:1rem; max-width:40rem; margin:2.2rem 0 1.8rem; padding:1.2rem 1.3rem 1.3rem;
   background:var(--chip); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; }}
+.info-box summary {{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:44px; }}
+.info-box summary::-webkit-details-marker {{ display:none; }}
+.info-box summary::after {{ content:"Prikaži ▾"; flex:none; font-size:.9rem; font-weight:600; color:var(--accent); }}
+.info-box[open] summary::after {{ content:"Sakrij ▴"; }}
+.info-box summary h2 {{ margin:0; }}
+.info-box[open] summary {{ margin-bottom:.6rem; }}
 .info-box ul {{ margin:.2rem 0 .8rem; padding-left:1.2rem; }}
 .info-box li {{ margin:.35rem 0; }}
 .info-box a {{ color:var(--accent); font-weight:600; }}
@@ -589,8 +595,8 @@ Ako želite da vaš izvor uklonimo ili dodamo, <a href="#kontakt">javite se</a>.
 <p><b>Mediji:</b> novinski portali objavljuju RSS samo za svoje najnovije članke (zadnjih nekoliko sati do dan-dva), pa se ovdje pojavljuju
 članci o sluhu objavljeni otkad ih pratimo. Takvi članci izlaze rijetko, pa ova kategorija raste polako.
 S nekih portala (Telegram, ICV, DubrovnikNet) uzimamo i rezultate njihove tražilice, pa se vide i stariji članci.</p>
-<section class="contact-box info-box" id="inkluzivni-dodatak" aria-labelledby="id-naslov">
-<h2 id="id-naslov">💶 Korisno: inkluzivni dodatak</h2>
+<details class="contact-box info-box" id="inkluzivni-dodatak">
+<summary><h2>💶 Korisno: inkluzivni dodatak</h2></summary>
 <p>Inkluzivni dodatak je novčana naknada za osobe s invaliditetom, pa tako i za mnoge gluhe i nagluhe osobe.
 Iznos ovisi o razini potpore, koja se utvrđuje vještačenjem. Zahtjev se podnosi <b>Hrvatskom zavodu za socijalni rad</b>, u područnom uredu prema prebivalištu.</p>
 <p>Točni uvjeti, razine i iznosi su na službenim stranicama:</p>
@@ -600,7 +606,7 @@ Iznos ovisi o razini potpore, koja se utvrđuje vještačenjem. Zahtjev se podno
 <li><a href="https://posi.hr/cpp/tko-ima-pravo-na-inkluzivni-dodatak-i-kako-se-ostvaruje/" rel="noopener">Pravobraniteljica za osobe s invaliditetom: Tko ima pravo i kako se ostvaruje?</a></li>
 </ul>
 <p class="note">Vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji.</p>
-</section>
+</details>
 <h2 class="src-title" id="izvori">Izvori</h2>
 <div class="sources">{src_list}</div>
 <section class="contact-box" id="kontakt" aria-labelledby="kontakt-naslov">
@@ -724,6 +730,11 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
       }}).catch(function () {{ say('Uključivanje obavijesti nije uspjelo. Pokušajte ponovno kasnije.'); }});
     }});
   }}
+
+  /* Poveznica na "Inkluzivni dodatak" otvara skriveni okvir */
+  var openBox = function () {{ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; }};
+  window.addEventListener('hashchange', openBox); openBox();
+  document.querySelectorAll('a[href="#inkluzivni-dodatak"]').forEach(function (a) {{ a.addEventListener('click', function () {{ document.getElementById('inkluzivni-dodatak').open = true; }}); }});
 
   /* Filter i traženje */
   var buttons = document.querySelectorAll('nav button');

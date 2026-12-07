@@ -68,9 +68,10 @@
       "category": "Prava i institucije",
       "region": "hr",
       "site": "https://socskrb.hr/novosti/",
-      "feed": "https://socskrb.hr/feed/",
+      "feed": "",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "html_links": "socskrb\\.hr/novosti/(?!page/)[^/?#]+/?$"
     },
     {
       "id": "suvag",
