@@ -15,6 +15,7 @@ import html
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -59,10 +60,36 @@ def log(msg: str) -> None:
     print(msg, file=sys.stderr)
 
 
+def _aia_context(host: str):
+    """Poslužitelj ne šalje međucertifikat (npr. zagreb.hr). Kao i preglednik: preuzmi ga s adrese
+    zapisane u certifikatu (AIA "CA Issuers") i dodaj ga - provjera certifikata ostaje uključena."""
+    import ssl
+    leaf = ssl.PEM_cert_to_DER_cert(ssl.get_server_certificate((host, 443), timeout=TIMEOUT))
+    m = re.search(rb"http://[\x21-\x7e]+?\.(?:crt|cer|der)", leaf)
+    if not m:
+        raise ValueError("certifikat nema adresu međucertifikata")
+    with urllib.request.urlopen(m.group(0).decode(), timeout=TIMEOUT) as r:
+        issuer = r.read()
+    ctx = ssl.create_default_context()
+    if issuer.lstrip().startswith(b"-----BEGIN"):
+        ctx.load_verify_locations(cadata=issuer.decode())
+    else:
+        ctx.load_verify_locations(cadata=issuer)
+    return ctx
+
+
 def fetch(url: str) -> bytes:
+    import ssl
+    from urllib.parse import urlparse
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
                                                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return r.read()
+    except urllib.error.URLError as exc:
+        if not isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise
+    with urllib.request.urlopen(req, timeout=TIMEOUT, context=_aia_context(urlparse(url).hostname)) as r:
         return r.read()
 
 
