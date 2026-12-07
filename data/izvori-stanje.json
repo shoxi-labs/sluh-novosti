@@ -1,14 +1,8 @@
 {
- "proba-medel-html": {
+ "proba-medel-blog": {
   "error": "feed je prazan (nema nijedne objave)",
-  "fail_since": "2026-12-07T08:50+00:00",
+  "fail_since": "2026-12-07T08:51+00:00",
   "name": "PROBA MED-EL",
-  "site": "https://www.medel.com/"
- },
- "proba-medel-rss": {
-  "error": "HTTP Error 404: Not Found",
-  "fail_since": "2026-12-07T08:50+00:00",
-  "name": "PROBA MED-EL",
-  "site": "https://www.medel.com/"
+  "site": "https://www.medel.com/blog"
  }
 }
