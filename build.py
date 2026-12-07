@@ -215,7 +215,7 @@ def read_source(src: dict) -> list[dict]:
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
-            log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
+            log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:140]))
         for e in entries[:3]:
             log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
         return entries
