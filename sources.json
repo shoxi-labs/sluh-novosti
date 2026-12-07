@@ -57,19 +57,20 @@
       "category": "Prava i institucije",
       "region": "hr",
       "site": "https://mrosp.gov.hr/vijesti/8",
-      "feed": "https://mrosp.gov.hr/rss.aspx?ID=8",
+      "feed": "",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "html_links": "mrosp\\.gov\\.hr/vijesti/[^/?#]+/\\d+"
     },
     {
       "id": "hzsr",
       "name": "Hrvatski zavod za socijalni rad",
       "category": "Prava i institucije",
       "region": "hr",
-      "site": "https://hzsr.hr/",
-      "feed": "https://hzsr.hr/feed/",
+      "site": "https://socskrb.hr/novosti/",
+      "feed": "https://socskrb.hr/feed/",
       "filter": "strict",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "suvag",
