@@ -83,7 +83,8 @@
       "feed": "",
       "html_links": "zagreb\\.hr/[^?#]+/\\d{4,}/?$",
       "filter": "strict",
-      "enabled": true
+      "enabled": true,
+      "debug": true
     },
     {
       "id": "suvag",

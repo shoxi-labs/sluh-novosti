@@ -211,8 +211,8 @@ def read_source(src: dict) -> list[dict]:
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
-        for e in entries[:3]:
-            log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
+        for e in (entries if src.get("debug") else entries[:3]):
+            log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}" + (f" | {e['link']}" if src.get("debug") else ""))
         return entries
     try:
         return parse_feed(fetch(src["feed"]))
