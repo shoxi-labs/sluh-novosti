@@ -234,8 +234,9 @@ def read_source(src: dict) -> list[dict]:
                     if src["id"] == "uoos-bjelovar" and e is entries[0]:  # PROBA
                         txt = strip_html(raw_page.decode("utf-8", "replace"))
                         log(f"[{src['id']}] PROBA tijelo {len(e['body'])}: {e['body'][:400]!r}")
-                        for m in list(re.finditer(r"20\d\d", txt))[:12]:
-                            log(f"[{src['id']}] PROBA datum: {txt[max(0, m.start() - 60):m.end() + 20]!r}")
+                        k = txt.rfind(e["title"][:30])
+                        log(f"[{src['id']}] PROBA naslov na {k}/{len(txt)}: {txt[k:k + 700]!r}")
+                        log(f"[{src['id']}] PROBA oznake: {sorted(set(re.findall(r'class=\"([^\"]{3,40})\"', raw_page.decode('utf-8', 'replace'))))[:60]}")
                     if not e["date"]:  # datum nije uz poveznicu - potraži ga na stranici vijesti
                         dm = HTML_DATE.search(e["body"]) or HTML_DATE.search(strip_html(raw_page.decode("utf-8", "replace")))
                         if dm:
