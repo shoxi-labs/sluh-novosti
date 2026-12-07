@@ -276,8 +276,8 @@ def main() -> int:
     strict = [re.compile(p, re.I) for p in kw.get("strict", kw["include"])]
     exclude = [re.compile(p, re.I) for p in kw.get("exclude", [])]
 
-    def relevant(text: str, mode) -> bool:
-        words = strict if mode == "strict" else include
+    def relevant(text: str, mode, extra=()) -> bool:
+        words = (strict if mode == "strict" else include) + [re.compile(p, re.I) for p in extra]
         return any(p.search(text) for p in words) and not any(p.search(text) for p in exclude)
 
     items: dict[str, dict] = {i["id"]: i for i in load_json(DATA, [])}
@@ -307,7 +307,7 @@ def main() -> int:
             if not e["title"] or not e["link"] or JUNK_TITLE.search(e["title"]):
                 continue
             summary = strip_html(e["summary"])
-            if src.get("filter") and not relevant(f"{e['title']} {summary}", src["filter"]):
+            if src.get("filter") and not relevant(f"{e['title']} {summary}", src["filter"], src.get("extra_keywords", ())):
                 continue
             title = e["title"]
             source_name = src.get("display", src["name"])
