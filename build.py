@@ -147,8 +147,39 @@ def discover_feeds(site: str) -> list[str]:
     return found
 
 
+HTML_DATE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b")
+
+
+def parse_html_list(raw: bytes, page_url: str, link_re: str) -> list[dict]:
+    """Za stranice bez RSS-a: vijesti su poveznice čija adresa odgovara izrazu link_re.
+    Datum se traži u tekstu oko poveznice (npr. 05.12.2026.). Krhko - ako stranica promijeni izgled,
+    izvor javi grešku (prazan popis) i check_sources.py otvori zapis."""
+    from urllib.parse import urljoin
+    text = raw.decode("utf-8", "replace")
+    pat = re.compile(link_re)
+    out, seen = [], set()
+    anchors = list(re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', text, re.I | re.S))
+    for k, m in enumerate(anchors):
+        link = urljoin(page_url, html.unescape(m.group(1)))
+        title = strip_html(m.group(2))
+        if not pat.search(link) or len(title) < 15 or link in seen:
+            continue
+        seen.add(link)
+        start = anchors[k - 1].end() if k else max(0, m.start() - 400)
+        end = anchors[k + 1].start() if k + 1 < len(anchors) else m.end() + 400
+        dm = HTML_DATE.search(strip_html(text[start:end]))
+        date = f"{dm.group(3)}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}T12:00:00+00:00" if dm else ""
+        out.append({"title": title, "link": link, "date": date, "summary": "", "origin": ""})
+    return out
+
+
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
+    if src.get("html_links"):  # stranica bez RSS-a
+        entries = parse_html_list(fetch(src["site"]), src["site"], src["html_links"])
+        for e in entries[:3]:
+            log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
+        return entries
     try:
         return parse_feed(fetch(src["feed"]))
     except Exception as first_error:
@@ -235,12 +266,12 @@ def main() -> int:
             summary = strip_html(e["summary"])
             if src.get("filter") and not relevant(f"{e['title']} {summary}", src["filter"]):
                 continue
-            d = parse_date(e["date"]) or now
-            if d < cutoff:
-                continue
             title = e["title"]
             source_name = src["name"]
             iid = item_id(e["link"], title)
+            d = parse_date(e["date"]) or (parse_date(items[iid]["date"]) if iid in items else None) or now
+            if d < cutoff:
+                continue
             is_new = iid not in items
             items[iid] = {
                 "id": iid,
