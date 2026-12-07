@@ -122,6 +122,26 @@
       "enabled": true
     },
     {
+      "id": "uoos-bjelovar",
+      "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://www.uoosbbz.hr/",
+      "feed": "https://www.uoosbbz.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "ugn-nasice",
+      "name": "Udruga gluhih i nagluhih osoba Našice",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://www.ugnon.hr/",
+      "feed": "https://www.ugnon.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "zazeli",
       "name": "Udruga Zaželi",
       "category": "Udruge",

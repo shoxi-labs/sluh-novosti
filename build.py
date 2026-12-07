@@ -628,7 +628,7 @@ Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. 
 <li><b>Što portal ne može pratiti:</b> objave na Facebooku i Instagramu, poruke u WhatsApp i Viber grupama, e-mail novosti
 i stranice bez popisa objava (RSS). Facebook ne dopušta automatsko preuzimanje objava, ni s javnih stranica udruga.
 Ako vaša udruga objavljuje samo na Facebooku, objavite vijesti i na web stranici (može i besplatnoj, npr. WordPress.com ili Blogger)
-i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-upute">Upute za udruge&nbsp;↓</a></li>
+i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-upute">Upute kako se uključiti&nbsp;↓</a></li>
 <li><b>Obavijesti:</b> dodirnite <b>Obavijesti</b> i dopustite ih u pregledniku. Na iPhoneu i iPadu obavijesti rade samo kad stranicu prvo dodate na početni zaslon (<b>Dijeli</b> → <b>Dodaj na početni zaslon</b>) i otvorite je s te ikone.</li>
 <li>Ako želite da vaš izvor dodamo ili uklonimo, <a href="#kontakt">javite se</a>.</li>
 </ul>
@@ -659,7 +659,7 @@ S nekih portala (Telegram, ICV, DubrovnikNet) uzimamo i rezultate njihove traži
 <h2 class="src-title" id="izvori">Izvori</h2>
 <div class="sources">{src_list}</div>
 <details class="contact-box guide" id="rss-upute">
-<summary><h2>📡 Za udruge: kako da vaše vijesti budu ovdje</h2></summary>
+<summary><h2>📡 Za udruge i sve zainteresirane: kako da vaše vijesti budu ovdje</h2></summary>
 <p>Portal vijesti preuzima automatski, preko <b>RSS-a</b>: to je popis najnovijih objava koji vaša web stranica sama izrađuje.
 Ništa ne morate slati - kad objavite vijest na svojoj stranici, ovdje se pojavi za najviše 2 sata.</p>
 <ol>
