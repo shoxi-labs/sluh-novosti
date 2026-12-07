@@ -96,9 +96,10 @@
       "category": "Prava i institucije",
       "region": "hr",
       "site": "https://www.suvag.hr/category/nekategorizirano/",
-      "feed": "https://www.suvag.hr/feed/",
+      "feed": "",
       "filter": true,
-      "enabled": false
+      "enabled": true,
+      "html_links": "NEMA_OVOGA^"
     },
     {
       "id": "videatur",
