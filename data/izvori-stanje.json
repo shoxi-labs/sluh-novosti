@@ -1,1 +1,14 @@
-{}
+{
+ "ugn-nasice": {
+  "error": "<urlopen error [Errno -2] Name or service not known>",
+  "fail_since": "2026-12-07T10:00+00:00",
+  "name": "Udruga gluhih i nagluhih osoba Našice",
+  "site": "https://www.ugnon.hr/"
+ },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 404: Not Found",
+  "fail_since": "2026-12-07T10:00+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "https://www.uoosbbz.hr/"
+ }
+}
