@@ -59,15 +59,15 @@
       "site": "https://mrosp.gov.hr/",
       "feed": "https://mrosp.gov.hr/rss",
       "filter": "strict",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "hzsr",
       "name": "Hrvatski zavod za socijalni rad",
       "category": "Prava i institucije",
       "region": "hr",
-      "site": "https://www.hzsr.hr/",
-      "feed": "https://www.hzsr.hr/feed/",
+      "site": "https://hzsr.hr/",
+      "feed": "https://hzsr.hr/feed/",
       "filter": "strict",
       "enabled": true
     },
