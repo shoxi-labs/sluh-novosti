@@ -1,1 +1,8 @@
-{}
+{
+ "mrosp": {
+  "error": "HTTP Error 404: Not Found",
+  "fail_since": "2026-12-07T06:37+00:00",
+  "name": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
+  "site": "https://mrosp.gov.hr/vijesti/8"
+ }
+}
