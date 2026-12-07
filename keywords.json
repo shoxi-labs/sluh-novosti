@@ -1,5 +1,5 @@
 {
-  "_napomena": "Regularni izrazi (bez obzira na velika i mala slova). Vijest prolazi ako naslov ili tekst sadrži barem jedan izraz iz 'include', a nijedan iz 'exclude'. \\b = početak riječi. Iza 'gluh' ne smije doći 'ak', 'ač' ni 'ić' - to su prezimena (Gluhak, Gluhaković, Gluhačević, Gluhić). 'strict' se koristi za novinske portale (bez općenite riječi 'sluh', da ne prolaze izrazi poput 'imati sluha za').",
+  "_napomena": "Regularni izrazi (bez obzira na velika i mala slova). Vijest prolazi ako naslov ili tekst sadrži barem jedan izraz iz 'include', a nijedan iz 'exclude'. \\b = početak riječi. Iza 'gluh' ne smije doći 'ak', 'ač' ni 'ić' - to su prezimena (Gluhak, Gluhaković, Gluhačević, Gluhić). 'strict' se koristi za novinske portale (bez općenite riječi 'sluh', da ne prolaze izrazi poput 'imati sluha za'). 'inkluzivn... dodat...' je namjerna iznimka: inkluzivni dodatak se tiče i gluhih i nagluhih.",
   "include": [
     "\\bgluh(?!a[kč]|ić)",
     "\\bnagluh",
@@ -20,7 +20,8 @@
     "hard of hearing",
     "hearing",
     "cochlear",
-    "sign language"
+    "sign language",
+    "inkluzivn\\w* dodat"
   ],
   "exclude": [
     "sluh za (glazbu|muziku)",
@@ -46,6 +47,7 @@
     "znakovn\\w* jezi",
     "\\bHZJ\\b",
     "tinitus",
-    "deflimpij"
+    "deflimpij",
+    "inkluzivn\\w* dodat"
   ]
 }

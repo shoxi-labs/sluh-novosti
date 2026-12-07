@@ -42,6 +42,36 @@
       "enabled": true
     },
     {
+      "id": "posi-pretraga",
+      "name": "Pravobraniteljica za osobe s invaliditetom (inkluzivni dodatak)",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://posi.hr/",
+      "feed": "https://posi.hr/feed/?s=inkluzivni+dodatak",
+      "filter": true,
+      "enabled": true
+    },
+    {
+      "id": "mrosp",
+      "name": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://mrosp.gov.hr/",
+      "feed": "https://mrosp.gov.hr/rss",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "hzsr",
+      "name": "Hrvatski zavod za socijalni rad",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://www.hzsr.hr/",
+      "feed": "https://www.hzsr.hr/feed/",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "suvag",
       "name": "Poliklinika SUVAG",
       "category": "Prava i institucije",
@@ -248,6 +278,16 @@
       "region": "hr",
       "site": "https://in-portal.hr/",
       "feed": "https://in-portal.hr/feed/?s=gluh",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "in-portal-dodatak",
+      "name": "IN portal (inkluzivni dodatak)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=inkluzivni+dodatak",
       "filter": "strict",
       "enabled": true
     },
