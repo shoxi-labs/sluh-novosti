@@ -346,23 +346,24 @@
       "enabled": false
     },
     {
-      "id": "proba-medel-rss",
+      "id": "proba-medel-press",
       "name": "PROBA MED-EL",
       "category": "Europa",
       "region": "eu",
-      "site": "https://www.medel.com/",
-      "feed": "https://www.medel.com/rss",
+      "site": "https://www.medel.com/press-room",
+      "feed": "",
+      "html_links": "medel\\.com/press-room/[^?#]+",
       "filter": "strict",
       "enabled": true
     },
     {
-      "id": "proba-medel-html",
+      "id": "proba-medel-blog",
       "name": "PROBA MED-EL",
       "category": "Europa",
       "region": "eu",
-      "site": "https://www.medel.com/",
+      "site": "https://www.medel.com/blog",
       "feed": "",
-      "html_links": "NEMA_OVOGA^",
+      "html_links": "medel\\.com/blog/[^?#]+",
       "filter": "strict",
       "enabled": true
     }
