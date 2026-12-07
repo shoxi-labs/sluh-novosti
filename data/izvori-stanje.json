@@ -3,12 +3,6 @@
   "error": "<urlopen error [Errno -2] Name or service not known>",
   "fail_since": "2026-12-07T06:33+00:00",
   "name": "Hrvatski zavod za socijalni rad",
-  "site": "https://www.hzsr.hr/"
- },
- "mrosp": {
-  "error": "HTTP Error 404: Not Found",
-  "fail_since": "2026-12-07T06:33+00:00",
-  "name": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
-  "site": "https://mrosp.gov.hr/"
+  "site": "https://hzsr.hr/"
  }
 }
