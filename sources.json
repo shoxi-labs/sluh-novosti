@@ -97,8 +97,9 @@
       "region": "hr",
       "site": "https://www.suvag.hr/category/nekategorizirano",
       "feed": "",
-      "filter": false,
+      "filter": true,
       "enabled": true,
+      "html_fetch_text": true,
       "html_links": "suvag\\.hr/objave/[^?#/]+",
       "exclude_keywords": [
         "natječaj",

@@ -208,6 +208,14 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
     return out
 
 
+def article_text(raw: bytes) -> str:
+    """Samo tekst članka (bez izbornika i podnožja) - za provjeru ključnih riječi."""
+    page = raw.decode("utf-8", "replace")
+    m = (re.search(r'<article\b.*?</article>', page, re.S | re.I)
+         or re.search(r'<div[^>]+class="[^"]*entry-content.*?</div>', page, re.S | re.I))
+    return strip_html(m.group(0)) if m else ""
+
+
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
     if src.get("html_links"):  # stranica bez RSS-a
@@ -216,6 +224,12 @@ def read_source(src: dict) -> list[dict]:
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
+        if src.get("html_fetch_text"):  # stranica daje samo naslove - za filter pročitaj i tekst vijesti
+            for e in entries:
+                try:
+                    e["body"] = article_text(fetch(e["link"]))
+                except Exception as exc:
+                    log(f"[{src['id']}] tekst vijesti nije pročitan: {e['link']} ({exc})")
         for e in entries[:3]:
             log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
         return entries
@@ -309,7 +323,7 @@ def main() -> int:
             summary = strip_html(e["summary"])
             if any(re.search(p, e["title"], re.I) for p in src.get("exclude_keywords", ())):
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
-            if src.get("filter") and not relevant(f"{e['title']} {summary}", src["filter"], src.get("extra_keywords", ())):
+            if src.get("filter") and not relevant(f"{e['title']} {summary} {e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):
                 continue
             title = e["title"]
             source_name = src.get("display", src["name"])
