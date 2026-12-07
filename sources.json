@@ -56,10 +56,10 @@
       "name": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
       "category": "Prava i institucije",
       "region": "hr",
-      "site": "https://mrosp.gov.hr/",
-      "feed": "https://mrosp.gov.hr/rss",
+      "site": "https://mrosp.gov.hr/vijesti/8",
+      "feed": "https://mrosp.gov.hr/rss.aspx?ID=8",
       "filter": "strict",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "hzsr",
