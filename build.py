@@ -226,11 +226,18 @@ def read_source(src: dict) -> list[dict]:
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
         if src.get("html_fetch_text"):  # stranica daje samo naslove - za filter pročitaj i tekst vijesti
+            entries = entries[:15]  # samo najnovije - ne otvarati cijelu arhivu svaki put
             for e in entries:
                 try:
-                    e["body"] = article_text(fetch(e["link"]))
+                    raw_page = fetch(e["link"])
+                    e["body"] = article_text(raw_page)
+                    if not e["date"]:  # datum nije uz poveznicu - potraži ga na stranici vijesti
+                        dm = HTML_DATE.search(e["body"]) or HTML_DATE.search(strip_html(raw_page.decode("utf-8", "replace")))
+                        if dm:
+                            e["date"] = f"{dm.group(3)}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}T12:00:00+00:00"
                 except Exception as exc:
                     log(f"[{src['id']}] tekst vijesti nije pročitan: {e['link']} ({exc})")
+            entries = [e for e in entries if e["date"]]  # bez datuma ne znamo je li vijest nova
         for e in entries[:3]:
             log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
         return entries

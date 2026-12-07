@@ -129,7 +129,7 @@
       "feed": "",
       "site": "https://www.uoosbbz.hr/",
       "html_links": "uoosbbz\\.hr/novosti-udruge/vijesti/[^?#/]+",
-      "html_need_date": true,
+      "html_fetch_text": true,
       "exclude_keywords": ["natječaj", "javni poziv", "sretan", "čestitk"],
       "filter": false,
       "enabled": true
