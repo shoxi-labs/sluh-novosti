@@ -231,6 +231,11 @@ def read_source(src: dict) -> list[dict]:
                 try:
                     raw_page = fetch(e["link"])
                     e["body"] = article_text(raw_page)
+                    if src["id"] == "uoos-bjelovar" and e is entries[0]:  # PROBA
+                        txt = strip_html(raw_page.decode("utf-8", "replace"))
+                        log(f"[{src['id']}] PROBA tijelo {len(e['body'])}: {e['body'][:400]!r}")
+                        for m in list(re.finditer(r"20\d\d", txt))[:12]:
+                            log(f"[{src['id']}] PROBA datum: {txt[max(0, m.start() - 60):m.end() + 20]!r}")
                     if not e["date"]:  # datum nije uz poveznicu - potraži ga na stranici vijesti
                         dm = HTML_DATE.search(e["body"]) or HTML_DATE.search(strip_html(raw_page.decode("utf-8", "replace")))
                         if dm:
