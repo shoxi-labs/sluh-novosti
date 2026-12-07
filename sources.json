@@ -81,7 +81,7 @@
       "region": "hr",
       "site": "https://zagreb.hr/gradske-vijesti/17",
       "feed": "",
-      "html_links": "zagreb\\.hr/[^/?#]+/\\d+/?$",
+      "html_links": "zagreb\\.hr/[^?#]+/\\d{4,}/?$",
       "filter": "strict",
       "enabled": true
     },
