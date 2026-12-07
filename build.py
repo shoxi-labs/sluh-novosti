@@ -162,10 +162,13 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str) -> list[dict]:
     for k, m in enumerate(anchors):
         link = urljoin(page_url, html.unescape(m.group(1)))
         title = strip_html(m.group(2))
+        start = anchors[k - 1].end() if k else max(0, m.start() - 400)
+        if pat.search(link) and len(title) < 15:  # npr. "Pročitaj više" - naslov je u obližnjem <h2>/<h3>
+            hs = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", text[start:m.end() + 300], re.I | re.S)
+            title = strip_html(hs[-1]) if hs else title
         if not pat.search(link) or len(title) < 15 or link in seen:
             continue
         seen.add(link)
-        start = anchors[k - 1].end() if k else max(0, m.start() - 400)
         end = anchors[k + 1].start() if k + 1 < len(anchors) else m.end() + 400
         dm = HTML_DATE.search(strip_html(text[start:end]))
         date = f"{dm.group(3)}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}T12:00:00+00:00" if dm else ""
@@ -181,6 +184,9 @@ def read_source(src: dict) -> list[dict]:
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
+            t = raw.decode("utf-8", "replace"); k = t.find("/novosti/m")
+            if k > 0:
+                log(f"[{src['id']}] isječak: " + re.sub(r"\s+", " ", t[k - 600:k + 600]))
         for e in entries[:3]:
             log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
         return entries
@@ -492,16 +498,6 @@ html {{ scroll-behavior:smooth; }}
 @media (min-width: 1000px) {{ .to-sources {{ display:flex; justify-content:space-between; margin-top:.8rem; }} }}
 .contact-box {{ scroll-margin-top:1rem; max-width:40rem; margin:2.2rem 0 1.8rem; padding:1.2rem 1.3rem 1.3rem;
   background:var(--chip); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; }}
-.info-box summary {{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:44px; }}
-.info-box summary::-webkit-details-marker {{ display:none; }}
-.info-box summary::after {{ content:"Prikaži ▾"; flex:none; font-size:.9rem; font-weight:600; color:var(--accent); }}
-.info-box[open] summary::after {{ content:"Sakrij ▴"; }}
-.info-box summary h2 {{ margin:0; }}
-.info-box[open] summary {{ margin-bottom:.6rem; }}
-.info-box ul {{ margin:.2rem 0 .8rem; padding-left:1.2rem; }}
-.info-box li {{ margin:.35rem 0; }}
-.info-box a {{ color:var(--accent); font-weight:600; }}
-.info-box .note {{ margin:0; font-size:.88rem; color:var(--muted); }}
 .contact-box h2 {{ margin:0 0 .3rem; font-size:1.25rem; color:var(--fg); }}
 .contact-box > p {{ margin:0 0 .9rem; color:var(--fg); }}
 .contact {{ display:grid; gap:.8rem; }}
@@ -564,8 +560,7 @@ Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaka 2 sata.</p>
 <ul>
 <li><b>Izvori:</b> vijesti se skupljaju automatski sa stranica udruga, institucija i medija. Od izvora koji pišu i o drugim temama uzimamo samo vijesti o sluhu.
 Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. <a href="#izvori">Popis svih izvora&nbsp;↓</a></li>
-<li><b>Iznimka - inkluzivni dodatak:</b> prenosimo i vijesti o inkluzivnom dodatku, iako ne spominju sluh, jer ga primaju i mnoge gluhe i nagluhe osobe.
-<a href="#inkluzivni-dodatak">Korisne poveznice&nbsp;↓</a></li>
+<li><b>Inkluzivni dodatak:</b> vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji.</li>
 <li><b>Starost vijesti:</b> udruge koje rijetko objavljuju mogu imati i najnoviju vijest staru nekoliko mjeseci.</li>
 <li><b>Što portal ne može pratiti:</b> objave na Facebooku i Instagramu, poruke u WhatsApp i Viber grupama, e-mail novosti
 i stranice bez popisa objava (RSS). Facebook ne dopušta automatsko preuzimanje objava, ni s javnih stranica udruga.
@@ -587,8 +582,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati.</li>
 <div class="layout">
 <aside><h2>Kategorije</h2><nav aria-label="Kategorije">{chips}</nav>
 <a class="to-sources" href="#izvori">Izvori <span aria-hidden="true">↓</span></a>
-<a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a>
-<a class="to-sources" href="#inkluzivni-dodatak">Inkluzivni dodatak <span aria-hidden="true">↓</span></a></aside>
+<a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
 <main>
 {"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p>
 </main>
@@ -599,18 +593,6 @@ Ako želite da vaš izvor uklonimo ili dodamo, <a href="#kontakt">javite se</a>.
 <p><b>Mediji:</b> novinski portali objavljuju RSS samo za svoje najnovije članke (zadnjih nekoliko sati do dan-dva), pa se ovdje pojavljuju
 članci o sluhu objavljeni otkad ih pratimo. Takvi članci izlaze rijetko, pa ova kategorija raste polako.
 S nekih portala (Telegram, ICV, DubrovnikNet) uzimamo i rezultate njihove tražilice, pa se vide i stariji članci.</p>
-<details class="contact-box info-box" id="inkluzivni-dodatak">
-<summary><h2>💶 Korisno: inkluzivni dodatak</h2></summary>
-<p>Inkluzivni dodatak je novčana naknada za osobe s invaliditetom, pa tako i za mnoge gluhe i nagluhe osobe.
-Iznos ovisi o razini potpore, koja se utvrđuje vještačenjem. Zahtjev se podnosi <b>Hrvatskom zavodu za socijalni rad</b>, u područnom uredu prema prebivalištu.</p>
-<p>Točni uvjeti, razine i iznosi su na službenim stranicama:</p>
-<ul>
-<li><a href="https://gov.hr/hr/pravo-na-inkluzivni-dodatak/2559" rel="noopener">e-Građani: Pravo na inkluzivni dodatak</a></li>
-<li><a href="https://mrosp.gov.hr/istaknute-teme/obitelj-i-socijalna-politika/socijalna-politika-11977/naknade-i-usluge-u-sustavu-socijalne-skrbi/inkluzivni-dodatak/13290" rel="noopener">Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike: Inkluzivni dodatak</a> (razine potpore po vrsti oštećenja)</li>
-<li><a href="https://posi.hr/cpp/tko-ima-pravo-na-inkluzivni-dodatak-i-kako-se-ostvaruje/" rel="noopener">Pravobraniteljica za osobe s invaliditetom: Tko ima pravo i kako se ostvaruje?</a></li>
-</ul>
-<p class="note">Vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji.</p>
-</details>
 <h2 class="src-title" id="izvori">Izvori</h2>
 <div class="sources">{src_list}</div>
 <section class="contact-box" id="kontakt" aria-labelledby="kontakt-naslov">
@@ -734,11 +716,6 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
       }}).catch(function () {{ say('Uključivanje obavijesti nije uspjelo. Pokušajte ponovno kasnije.'); }});
     }});
   }}
-
-  /* Poveznica na "Inkluzivni dodatak" otvara skriveni okvir */
-  var openBox = function () {{ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; }};
-  window.addEventListener('hashchange', openBox); openBox();
-  document.querySelectorAll('a[href="#inkluzivni-dodatak"]').forEach(function (a) {{ a.addEventListener('click', function () {{ document.getElementById('inkluzivni-dodatak').open = true; }}); }});
 
   /* Filter i traženje */
   var buttons = document.querySelectorAll('nav button');
