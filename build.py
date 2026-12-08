@@ -223,8 +223,7 @@ def read_source(src: dict) -> list[dict]:
         for u in ("https://o-nama.hrt.hr/rss-i-mobilne-aplikacije/rss-328191",):
             try:
                 h = fetch(u).decode("utf-8", "replace")
-                log(f"[hrt] PROBA {u}: {len(h)} zn; rss/xml: {sorted(set(re.findall(r'[^\"\'\s<>]*(?:rss|feed|sitemap|\.xml)[^\"\'\s<>]*', h, re.I)))[:30]}")
-                log(f"[hrt] PROBA tekst: {strip_html(h)[:3000]!r}")
+                log(f"[hrt] PROBA {u}: {len(h)} zn; rss/xml: {sorted(set(re.findall(r'https://feed\.hrt\.hr/[\w/-]+\.xml', h)))}")
             except Exception as exc:
                 log(f"[hrt] PROBA {u}: {exc}")
     if src.get("html_links"):  # stranica bez RSS-a
