@@ -1,8 +1,1 @@
-{
- "hrt": {
-  "error": "HTTP Error 404: Not Found",
-  "fail_since": "2026-12-08T12:05+00:00",
-  "name": "HRT Vijesti",
-  "site": "https://vijesti.hrt.hr/"
- }
-}
+{}
