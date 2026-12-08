@@ -273,6 +273,16 @@
       "enabled": true
     },
     {
+      "id": "hrt",
+      "name": "HRT Vijesti",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://vijesti.hrt.hr/",
+      "feed": "https://vijesti.hrt.hr/rss",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "telegram-pretraga",
       "name": "Telegram.hr (pretraga)",
       "category": "Mediji",
