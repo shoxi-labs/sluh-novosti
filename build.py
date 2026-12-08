@@ -219,13 +219,6 @@ def article_text(raw: bytes) -> str:
 
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
-    if src["id"] == "hrt":  # PROBA
-        for u in ("https://o-nama.hrt.hr/rss-i-mobilne-aplikacije/rss-328191",):
-            try:
-                h = fetch(u).decode("utf-8", "replace")
-                log(f"[hrt] PROBA {u}: {len(h)} zn; rss/xml: {sorted(set(re.findall(r'https://feed\.hrt\.hr/[\w/-]+\.xml', h)))}")
-            except Exception as exc:
-                log(f"[hrt] PROBA {u}: {exc}")
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
