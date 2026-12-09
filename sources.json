@@ -32,6 +32,16 @@
       "enabled": true
     },
     {
+      "id": "slava-raskaj-rijeka",
+      "name": "Centar Slava Raškaj Rijeka",
+      "category": "Obrazovanje",
+      "region": "hr",
+      "site": "http://www.slava-raskaj-rijeka.hr/",
+      "feed": "http://www.slava-raskaj-rijeka.hr/feed/",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "posi",
       "name": "Pravobraniteljica za osobe s invaliditetom",
       "category": "Prava i institucije",
