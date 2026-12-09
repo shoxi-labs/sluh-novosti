@@ -1,10 +1,4 @@
 {
- "yt-deflimpijski": {
-  "error": "feed je prazan (nema nijedne objave)",
-  "fail_since": "2026-12-09T23:05+00:00",
-  "name": "Hrvatski sportski savez gluhih - YouTube",
-  "site": "https://www.youtube.com/@hrvatskisportskisavezgluhi2263"
- },
  "zagreb": {
   "error": "<urlopen error [Errno 111] Connection refused>",
   "fail_since": "2026-12-09T23:01+00:00",
