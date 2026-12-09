@@ -296,7 +296,39 @@ def write_health(status: list[dict], sources: list[dict], now: datetime) -> None
     HEALTH.write_text(json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def proba() -> None:  # PROBA - privremeno
+    pages = ["https://hsgn.hr/", "https://dodir.hr/", "https://www.deflimpijski.hr/", "https://zveza-gns.si/",
+             "https://wfdeaf.org/", "https://www.hpo.hr/", "https://www.edso.eu/", "https://deaflympics.com/"]
+    for u in pages:
+        try:
+            h = fetch(u).decode("utf-8", "replace")
+            yt = sorted(set(re.findall(r'https?://(?:www\.)?youtube\.com/(?:@[\w.-]+|channel/[\w-]+|c/[\w.-]+|user/[\w.-]+)', h)))
+            fd = sorted(set(re.findall(r'[^"\'\s<>]*(?:/feed/?|rss|\.xml)[^"\'\s<>]*', h, re.I)))[:12]
+            log(f"[proba] {u}: {len(h)} zn | youtube: {yt} | feed: {fd}")
+        except Exception as exc:
+            log(f"[proba] {u}: {exc}")
+    for u in ["https://zveza-gns.si/feed/", "https://wfdeaf.org/feed/", "https://wfdeaf.org/news/feed/",
+              "https://www.hpo.hr/feed/", "https://www.edso.eu/feed/", "https://deaflympics.com/feed/",
+              "https://wfdeaf.org/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
+              "https://www.edso.eu/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
+              "https://www.hpo.hr/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
+              "https://deaflympics.com/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt"]:
+        try:
+            b = fetch(u)
+            try:
+                es = parse_feed(b)
+                log(f"[proba] {u}: RSS {len(es)} | {es[0]['date'][:10] if es else ''} {es[0]['title'][:60] if es else ''}")
+            except Exception:
+                log(f"[proba] {u}: {b[:160]!r}")
+        except Exception as exc:
+            log(f"[proba] {u}: {exc}")
+
+
 def main() -> int:
+    try:
+        proba()
+    except Exception as exc:
+        log(f"[proba] {exc}")
     sources = [s for s in load_json(ROOT / "sources.json", {})["sources"] if s.get("enabled", True)]
     kw = load_json(ROOT / "keywords.json", {"include": [], "exclude": []})
     include = [re.compile(p, re.I) for p in kw["include"]]
