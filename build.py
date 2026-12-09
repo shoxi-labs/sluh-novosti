@@ -220,17 +220,12 @@ def article_text(raw: bytes) -> str:
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
     if src["id"] == "jutarnji-sport":  # PROBA
-        for u in ("https://www.jutarnji.hr/feed/sport", "https://www.jutarnji.hr/sport/rss", "https://www.jutarnji.hr/rss/sport", "https://www.jutarnji.hr/sport/feed/", "https://www.jutarnji.hr/feed?category=sport"):
+        for u in ("https://sportske.jutarnji.hr/feed", "https://sportske.jutarnji.hr/sn/feed", "https://www.jutarnji.hr/feed?category=sport"):
             try:
-                n = len(parse_feed(fetch(u)))
-                log(f"[jutarnji-sport] PROBA {u}: {n}")
+                es = parse_feed(fetch(u))
+                log(f"[jutarnji-sport] PROBA {u}: {len(es)} | " + " | ".join(e["link"][:70] for e in es[:4]))
             except Exception as exc:
                 log(f"[jutarnji-sport] PROBA {u}: {exc}")
-        try:
-            h = fetch("https://www.jutarnji.hr/sport").decode("utf-8", "replace")
-            log(f"[jutarnji-sport] PROBA poveznice: {sorted(set(re.findall(r'[^\"\'\s<>]*(?:feed|rss)[^\"\'\s<>]*', h, re.I)))[:30]}")
-        except Exception as exc:
-            log(f"[jutarnji-sport] PROBA: {exc}")
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
