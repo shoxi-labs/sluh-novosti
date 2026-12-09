@@ -504,6 +504,17 @@
       "display": "Telegram.hr"
     },
     {
+      "id": "telegram-puznica",
+      "name": "Telegram.hr (pretraga: pužnica)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.telegram.hr/",
+      "feed": "https://www.telegram.hr/feed/?s=pu%C5%BEnic",
+      "filter": "strict",
+      "enabled": true,
+      "display": "Telegram.hr"
+    },
+    {
       "id": "icv-pretraga",
       "name": "ICV - Informativni centar Virovitica (pretraga)",
       "category": "Mediji",
@@ -515,12 +526,34 @@
       "display": "ICV - Informativni centar Virovitica"
     },
     {
+      "id": "icv-puznica",
+      "name": "ICV - Informativni centar Virovitica (pretraga: pužnica)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.icv.hr/",
+      "feed": "https://www.icv.hr/?s=pu%C5%BEnic&feed=rss2",
+      "filter": "strict",
+      "enabled": true,
+      "display": "ICV - Informativni centar Virovitica"
+    },
+    {
       "id": "dubrovniknet-pretraga",
       "name": "DubrovnikNet (pretraga)",
       "category": "Mediji",
       "region": "hr",
       "site": "https://www.dubrovniknet.hr/",
       "feed": "https://www.dubrovniknet.hr/?s=gluh&feed=rss2",
+      "filter": "strict",
+      "enabled": true,
+      "display": "DubrovnikNet"
+    },
+    {
+      "id": "dubrovniknet-puznica",
+      "name": "DubrovnikNet (pretraga: pužnica)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.dubrovniknet.hr/",
+      "feed": "https://www.dubrovniknet.hr/?s=pu%C5%BEnic&feed=rss2",
       "filter": "strict",
       "enabled": true,
       "display": "DubrovnikNet"
@@ -547,6 +580,17 @@
       "display": "IN portal - portal osoba s invaliditetom"
     },
     {
+      "id": "in-portal-puznica",
+      "name": "IN portal (pretraga: pužnica)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=pu%C5%BEnic",
+      "filter": "strict",
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
+    },
+    {
       "id": "in-portal-dodatak",
       "name": "IN portal (inkluzivni dodatak)",
       "category": "Mediji",
@@ -564,6 +608,16 @@
       "region": "eu",
       "site": "https://efhoh.org/",
       "feed": "https://efhoh.org/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "ciica",
+      "name": "CIICA - međunarodna zajednica korisnika umjetne pužnice (engleski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://ciicanet.org/",
+      "feed": "https://ciicanet.org/feed/",
       "filter": false,
       "enabled": true
     },
