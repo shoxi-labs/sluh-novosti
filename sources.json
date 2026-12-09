@@ -538,6 +538,17 @@
       "display": "Telegram.hr"
     },
     {
+      "id": "telegram-kohlear",
+      "name": "Telegram.hr (pretraga: kohlear)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.telegram.hr/",
+      "feed": "https://www.telegram.hr/feed/?s=kohlear",
+      "filter": "strict",
+      "enabled": true,
+      "display": "Telegram.hr"
+    },
+    {
       "id": "icv-pretraga",
       "name": "ICV - Informativni centar Virovitica (pretraga)",
       "category": "Mediji",
@@ -571,6 +582,17 @@
       "display": "DubrovnikNet"
     },
     {
+      "id": "dubrovniknet-kohlear",
+      "name": "DubrovnikNet (pretraga: kohlear)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.dubrovniknet.hr/",
+      "feed": "https://www.dubrovniknet.hr/?s=kohlear&feed=rss2",
+      "filter": "strict",
+      "enabled": true,
+      "display": "DubrovnikNet"
+    },
+    {
       "id": "in-portal",
       "name": "IN portal - portal osoba s invaliditetom",
       "category": "Mediji",
@@ -598,6 +620,17 @@
       "region": "hr",
       "site": "https://in-portal.hr/",
       "feed": "https://in-portal.hr/feed/?s=pu%C5%BEnic",
+      "filter": "strict",
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
+    },
+    {
+      "id": "in-portal-kohlear",
+      "name": "IN portal (pretraga: kohlear)",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=kohlear",
       "filter": "strict",
       "enabled": true,
       "display": "IN portal - portal osoba s invaliditetom"
