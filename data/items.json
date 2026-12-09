@@ -9,6 +9,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T00:48:33.066569+00:00"
  },
  {
@@ -69,6 +70,7 @@
   "source_id": "hrt-osijek",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-08T12:10:39.593959+00:00"
  },
  {
@@ -81,6 +83,7 @@
   "source_id": "posi",
   "category": "Prava i institucije",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -93,6 +96,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -105,7 +109,21 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "65ec46f7a694b83b",
+  "title": "Remarks at 105th Anniversary of the Croatian Association of the Deaf",
+  "link": "https://wfdeaf.org/remarks-at-105th-anniversary-of-the-croatian-association-of-the-deaf/",
+  "date": "2026-12-01T09:33:29+00:00",
+  "excerpt": "WFD President Joseph Murray joined the Croatian Association of the Deaf and Hard of Hearing to celebrate its 105th anniversary. Speaking to …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "ff88ae113c28af6b",
@@ -117,6 +135,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -129,7 +148,21 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "008ab575143a47af",
+  "title": "Who will host the XXI World's Congress 2031? 🌐",
+  "link": "https://www.youtube.com/shorts/Q7AXn8v28zU",
+  "date": "2026-11-30T08:37:50+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "752161fd0a282092",
@@ -141,6 +174,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -153,7 +187,34 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "8b32978675994965",
+  "title": "From Learning to Action: deaf women leaders in Southern Africa complete WFD mentorship programme",
+  "link": "https://wfdeaf.org/from-learning-to-action-deaf-women-leaders-in-southern-africa-complete-wfd-mentorship-programme/",
+  "date": "2026-11-27T08:59:59+00:00",
+  "excerpt": "Deaf women leaders from six Southern African countries met for the final session of the WFD mentorship programme “From Learning to Action”. …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "1d9372f309f57a83",
+  "title": "Three bids to host the XXI World’s Congress 2031",
+  "link": "https://wfdeaf.org/three-bids-to-host-the-xxi-worlds-congress-2031/",
+  "date": "2026-11-26T13:45:00+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD) is pleased to announce that three cities are bidding to host the XXI World’s Congress of the World …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "fef4706396afbb46",
@@ -165,6 +226,7 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
@@ -177,6 +239,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -189,6 +252,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -201,6 +265,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -213,6 +278,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -225,6 +291,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -237,6 +304,7 @@
   "source_id": "filmsvima",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
  },
  {
@@ -249,6 +317,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -261,6 +330,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -273,6 +343,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -285,6 +356,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -297,6 +369,7 @@
   "source_id": "filmsvima",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
  },
  {
@@ -309,7 +382,21 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "d3fd8994ed77358b",
+  "title": "7th WFDYS Junior Camp",
+  "link": "https://wfdeaf.org/7th-wfdys-junior-camp/",
+  "date": "2026-11-17T15:04:19+00:00",
+  "excerpt": "The 7th WFD Youth Section (WFDYS) Junior Camp took place in Córdoba, Argentina, bringing together young deaf people aged 13 to 17 from …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "e6f0ce1b84d33439",
@@ -321,6 +408,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -333,6 +421,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -345,6 +434,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -357,6 +447,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -369,6 +460,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -381,6 +473,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -393,6 +486,7 @@
   "source_id": "filmsvima",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
  },
  {
@@ -405,6 +499,7 @@
   "source_id": "filmsvima",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
  },
  {
@@ -417,6 +512,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -429,6 +525,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -441,6 +538,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -453,6 +551,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -465,6 +564,7 @@
   "source_id": "dubrovniknet-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
  },
  {
@@ -477,6 +577,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -489,6 +590,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -501,6 +603,7 @@
   "source_id": "efhoh",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -513,6 +616,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -525,6 +629,7 @@
   "source_id": "slava-raskaj",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -537,6 +642,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -549,6 +655,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -561,7 +668,21 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
+ },
+ {
+  "id": "cb3c99b39942127f",
+  "title": "Presentation in the Balkan Seminar",
+  "link": "https://wfdeaf.org/presentation-in-the-balkan-seminar/",
+  "date": "2026-11-05T10:33:27+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD) participated in a regional seminar dedicated to Regional Empowerment of Deaf Communities and …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "4d9405df62bb0f98",
@@ -573,6 +694,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -585,6 +707,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -597,6 +720,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -609,6 +733,7 @@
   "source_id": "in-portal-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
@@ -621,6 +746,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -633,6 +759,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -645,6 +772,7 @@
   "source_id": "deflimpijski",
   "category": "Sport",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -657,6 +785,7 @@
   "source_id": "filmsvima",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
  },
  {
@@ -669,7 +798,60 @@
   "source_id": "filmsvima",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
+ },
+ {
+  "id": "b5a405a7631988fa",
+  "title": "Presentation at the 7th Seminar on Deaf Culture, Education, Accessibility and Rights in Chile",
+  "link": "https://wfdeaf.org/presentation-at-the-7th-seminar-on-deaf-culture-education-accessibility-and-rights-in-chile/",
+  "date": "2026-10-22T19:05:13+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD) participated in the 7th Seminar on deaf Culture, Education, Accessibility and Rights, organised by …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "5cb1fe0d8bb4c46c",
+  "title": "Meeting of the Regional Secretariat of South America in Chile",
+  "link": "https://wfdeaf.org/meeting-of-the-regional-secretariat-of-south-america-in-chile/",
+  "date": "2026-10-21T20:19:39+00:00",
+  "excerpt": "The Regional Secretariat for South America of the World Federation of the Deaf (WFD) brought together its ordinary members from Ecuador …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "410771d8dc51d1b7",
+  "title": "141st WFD Board meeting",
+  "link": "https://wfdeaf.org/141th-wfd-board-meeting/",
+  "date": "2026-10-19T15:49:13+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD) is holding a Board meeting in Chile, bringing together its members to discuss strategic priorities …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "da5515f4296ab0bd",
+  "title": "Rare archive footage",
+  "link": "https://www.youtube.com/shorts/f0SxMinn7Jg",
+  "date": "2026-10-16T13:07:50+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "a3f2f252be4a9891",
@@ -681,6 +863,7 @@
   "source_id": "in-portal-kohlear",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T23:01:27.705366+00:00"
  },
  {
@@ -705,6 +888,7 @@
   "source_id": "in-portal-dodatak",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
  },
  {
@@ -717,7 +901,21 @@
   "source_id": "dubrovniknet-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
+ },
+ {
+  "id": "c77625bc78ff816f",
+  "title": "Strengthens Deaf-Led Advocacy in Nigeria and Zimbabwe",
+  "link": "https://wfdeaf.org/strengthens-deaf-led-advocacy-in-nigeria-and-zimbabwe/",
+  "date": "2026-10-09T08:55:08+00:00",
+  "excerpt": "As part of the Rights in Action: Strong Connected OPDs for Inclusive Advocacy project, supported by CBM, the World Federation of the Deaf …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "77a338f77d2b4c7c",
@@ -729,7 +927,21 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "f71be7c66ba98654",
+  "title": "This year marks 20 years of the UN Convention on the Rights of Persons with Disabilities (CRPD).",
+  "link": "https://www.youtube.com/shorts/DQuamaf4ff0",
+  "date": "2026-10-06T14:49:32+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "872dd4e2bf6ba43e",
@@ -741,6 +953,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -753,6 +966,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -765,7 +979,21 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
+ },
+ {
+  "id": "60d209b8353cdad2",
+  "title": "Meeting of the Regional Secretariat for Asia",
+  "link": "https://wfdeaf.org/meeting-of-the-regional-secretariat-for-asia/",
+  "date": "2026-09-30T12:56:51+00:00",
+  "excerpt": "The Regional Secretariat recently met with delegations from across Asia. The WFD Regional Secretariat for Asia has appointed Mr Roshan …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "be1987f31b02f31f",
@@ -777,7 +1005,34 @@
   "source_id": "in-portal-dodatak",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
+ },
+ {
+  "id": "d9889b2be90e673f",
+  "title": "75th Anniversary Conference",
+  "link": "https://wfdeaf.org/opening-and-sign-language-recognition/",
+  "date": "2026-09-24T13:38:50+00:00",
+  "excerpt": "Over two days, the WFD 75th Anniversary Conference brought together 450 participants from 63 countries in Rome, Italy, creating a global …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "97436093ad290361",
+  "title": "Opening Ceremony of the 75th Anniversary of the World Federation of the Deaf – Italian Parliament",
+  "link": "https://wfdeaf.org/opening-ceremony-of-the-75th-anniversary-of-the-world-federation-of-the-deaf-italian-parliament/",
+  "date": "2026-09-23T19:49:32+00:00",
+  "excerpt": "Today, the World Federation of the Deaf is at the Italian Parliament in Rome. The event, “Declaring Deaf People’s Human Rights,” is hosted …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "bc7adf58c98c93f6",
@@ -789,7 +1044,47 @@
   "source_id": "icv-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
+ },
+ {
+  "id": "c0ac50e33da2b715",
+  "title": "75th Reel on History #4 Regional Secretariats",
+  "link": "https://www.youtube.com/shorts/h9inJtDSXQA",
+  "date": "2026-09-22T16:11:51+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "20acdc28da9b7b77",
+  "title": "75th Reel on History #8 WFD Presidents",
+  "link": "https://www.youtube.com/shorts/0EmleLK4fgA",
+  "date": "2026-09-22T16:08:13+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "63f4314141d4a05e",
+  "title": "75th Reel on History #7 Youth Section",
+  "link": "https://www.youtube.com/shorts/7wFe4fsHDtM",
+  "date": "2026-09-22T16:03:50+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "28aaed9063bd6ba9",
@@ -801,6 +1096,7 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
@@ -813,6 +1109,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -825,6 +1122,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -837,6 +1135,7 @@
   "source_id": "suvag",
   "category": "Prava i institucije",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T09:29:04.350217+00:00"
  },
  {
@@ -849,6 +1148,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -861,6 +1161,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -873,6 +1174,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -885,7 +1187,47 @@
   "source_id": "in-portal-kohlear",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T23:01:27.705366+00:00"
+ },
+ {
+  "id": "010d7f7626d3e161",
+  "title": "Learn our story #6: United Nations",
+  "link": "https://www.youtube.com/shorts/1AX2v4UAS14",
+  "date": "2026-08-27T13:24:03+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "b9bc732f44ae34f0",
+  "title": "Learn our story #5: World Congressess",
+  "link": "https://www.youtube.com/shorts/EICZZh6zIyM",
+  "date": "2026-08-19T11:50:58+00:00",
+  "excerpt": "",
+  "source": "WFD - YouTube (engleski)",
+  "source_id": "yt-wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "1a357d9ca9106c46",
+  "title": "Guatemala’s CRPD 20th Anniversary Event",
+  "link": "https://wfdeaf.org/guatemalas-crpd-20th-anniversary-event/",
+  "date": "2026-08-13T08:34:09+00:00",
+  "excerpt": "The WFD Vice President, Kasper Bergmann, attended the National Disability Council in Guatemala, which held an event commemorating the 20 …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "3b18d586b4d58b06",
@@ -897,7 +1239,21 @@
   "source_id": "zazeli",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
+ },
+ {
+  "id": "b8a2b4b4d748b7ca",
+  "title": "Deaf Women’s Rights Training – Part 2",
+  "link": "https://wfdeaf.org/19365-2/",
+  "date": "2026-08-10T08:39:49+00:00",
+  "excerpt": "The WFD, in partnership with the International Disability Alliance (IDA), has continued its Deaf Women’s Rights Training project to empower …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "4a293ce9dfa9dd6f",
@@ -909,6 +1265,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -921,7 +1278,21 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
+ },
+ {
+  "id": "774f7412d1a369d1",
+  "title": "European Deaf Volleyball Championships for Women and Men, July 24-31, 2026, Sulejów M19 HUN-AUT",
+  "link": "https://www.youtube.com/watch?v=6YbtQ69T7Vg",
+  "date": "2026-07-29T23:17:31+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europski sportski savez gluhih, YouTube (engleski)",
+  "source_id": "yt-edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": true,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "4687f5d918354cdd",
@@ -933,7 +1304,21 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
+ },
+ {
+  "id": "2a7fa7a6c5af9440",
+  "title": "Disaster Relief for Deaf People Affected by the Venezuela Earthquake",
+  "link": "https://wfdeaf.org/disaster-relief-for-deaf-people-affected-by-the-venezuela-earthquake/",
+  "date": "2026-07-10T13:56:40+00:00",
+  "excerpt": "On 24 June 2026, Venezuela declared a national emergency after two devastating earthquakes measuring 7.2 and 7.5 magnitude struck just 39 …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "4ae6dbf5aa2d7b06",
@@ -945,7 +1330,21 @@
   "source_id": "hsgn",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "5f7eeed3ccb93373",
+  "title": "Human Rights at Festival Clin d’Œil",
+  "link": "https://wfdeaf.org/19304-2/",
+  "date": "2026-07-06T14:31:11+00:00",
+  "excerpt": "Dr Joseph Murray delivered a presentation entitled “Deaf Culture is a Human Right” in the Clin d’Oeil Festival in France. He highlighted …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "a812bb3aedb2bb83",
@@ -957,6 +1356,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -969,6 +1369,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -981,6 +1382,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -993,7 +1395,21 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "de59b15737d3da08",
+  "title": "WFD Supports Sign Language Rights Advocacy in Laos",
+  "link": "https://wfdeaf.org/wfd-supports-sign-language-rights-advocacy-in-laos/",
+  "date": "2026-06-22T14:14:17+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD) participated in the Sign Language Rights Advocacy Meeting organised by the Association for the Deaf …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "fbf6a0dca6bdae56",
@@ -1005,6 +1421,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1017,6 +1434,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -1029,6 +1447,7 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
@@ -1041,7 +1460,21 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
+ },
+ {
+  "id": "0550a91222365b0d",
+  "title": "COSP19 at the United Nations",
+  "link": "https://wfdeaf.org/cosp19-at-the-united-nations/",
+  "date": "2026-06-08T15:36:31+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD) is participating this week in the 19th Session of the Conference of States Parties to the Convention …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "b31f80c89e7138f4",
@@ -1053,6 +1486,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1065,6 +1499,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -1077,6 +1512,7 @@
   "source_id": "posi-pretraga",
   "category": "Prava i institucije",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
  },
  {
@@ -1089,6 +1525,7 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
@@ -1101,7 +1538,21 @@
   "source_id": "posi-pretraga",
   "category": "Prava i institucije",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
+ },
+ {
+  "id": "5a953bfdd30e07dc",
+  "title": "Presentation at DeafTech",
+  "link": "https://wfdeaf.org/presentation-at-deaftech/",
+  "date": "2026-05-27T13:21:40+00:00",
+  "excerpt": "WFD President Dr Joseph Murray delivered a presentation at the DeafTech in Austria, where discussions focused on ways technology can be …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "c83435781ba502d8",
@@ -1113,6 +1564,7 @@
   "source_id": "in-portal-kohlear",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T23:01:27.705366+00:00"
  },
  {
@@ -1125,7 +1577,21 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
+ },
+ {
+  "id": "cd1830b5a8c3a671",
+  "title": "Deaf Women’s Rights Project – Part 1",
+  "link": "https://wfdeaf.org/deaf-womens-rights-project-part-1/",
+  "date": "2026-05-23T12:26:57+00:00",
+  "excerpt": "The World Federation of the Deaf (WFD), in partnership with the International Disability Alliance (IDA), has launched a new Deaf Women’s …",
+  "source": "WFD - Svjetska federacija gluhih (engleski)",
+  "source_id": "wfd",
+  "category": "Europa",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "168ce1f5c2fc16d1",
@@ -1137,6 +1603,7 @@
   "source_id": "in-portal-dodatak",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
  },
  {
@@ -1149,6 +1616,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1161,7 +1629,21 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
+ },
+ {
+  "id": "0d25ec0607002878",
+  "title": "PREDSTAVITEV STROKOVNE PUBLIKACIJE VODNIK PRI UPORABI SLOVENSKEGA ZNAKOVNEGA JEZIKA ZA TOLMAČE 1",
+  "link": "https://zveza-gns.si/izpostavljeno/gluhi-zelijo-biti-del-vkljucujoce-druzbe/",
+  "date": "2026-05-05T22:00:00+00:00",
+  "excerpt": "VABILO PREDSTAVITEV STROKOVNE PUBLIKACIJE VODNIK PRI UPORABI SLOVENSKEGA ZNAKOVNEGA JEZIKA ZA TOLMAČE 1 ZDGNS je s pomočjo Ljubice …",
+  "source": "Zveza gluhih in naglušnih Slovenije (slovenski)",
+  "source_id": "zveza-gns",
+  "category": "Regija",
+  "region": "regija",
+  "video": false,
+  "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
   "id": "c262c35686b03d5b",
@@ -1173,6 +1655,7 @@
   "source_id": "posi-pretraga",
   "category": "Prava i institucije",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
  },
  {
@@ -1185,6 +1668,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1197,6 +1681,7 @@
   "source_id": "dodir",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -1209,6 +1694,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1221,6 +1707,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1233,6 +1720,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1245,6 +1733,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1257,6 +1746,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1269,6 +1759,7 @@
   "source_id": "icv-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
  },
  {
@@ -1281,6 +1772,7 @@
   "source_id": "icv-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
  },
  {
@@ -1293,6 +1785,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1305,6 +1798,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1317,6 +1811,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1329,6 +1824,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1341,6 +1837,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1353,6 +1850,7 @@
   "source_id": "eud",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
@@ -1365,6 +1863,7 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
@@ -1377,6 +1876,7 @@
   "source_id": "in-portal-puznica",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1389,6 +1889,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1401,6 +1902,7 @@
   "source_id": "uoos-bjelovar",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
@@ -1413,6 +1915,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1425,6 +1928,7 @@
   "source_id": "hsgn",
   "category": "Udruge",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
@@ -1437,6 +1941,7 @@
   "source_id": "in-portal-puznica",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1449,6 +1954,7 @@
   "source_id": "ciica",
   "category": "Europa",
   "region": "eu",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1461,6 +1967,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1473,6 +1980,7 @@
   "source_id": "icv-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
  },
  {
@@ -1485,6 +1993,7 @@
   "source_id": "icv-pretraga",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
  },
  {
@@ -1497,6 +2006,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1509,6 +2019,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1521,6 +2032,7 @@
   "source_id": "slava-raskaj-rijeka",
   "category": "Obrazovanje",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T21:01:26.771427+00:00"
  },
  {
@@ -1533,6 +2045,7 @@
   "source_id": "in-portal-kohlear",
   "category": "Mediji",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
@@ -1545,6 +2058,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1557,6 +2071,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1569,6 +2084,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1581,6 +2097,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
@@ -1593,6 +2110,7 @@
   "source_id": "dlan",
   "category": "Kultura",
   "region": "hr",
+  "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  }
 ]
