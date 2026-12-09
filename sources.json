@@ -39,6 +39,7 @@
       "site": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti",
       "feed": "",
       "html_links": "PageName=Novosti&(?:amp;)?item=\\d+",
+      "exclude_keywords": ["natječaj", "nabav", "ponud", "javni poziv", "radni odnos", "radno mjesto"],
       "html_fetch_text": true,
       "filter": true,
       "enabled": true
