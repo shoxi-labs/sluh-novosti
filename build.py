@@ -224,6 +224,15 @@ def read_source(src: dict) -> list[dict]:
         return [{"title": html.unescape(strip_html(p["title"]["rendered"])), "link": p["link"],
                  "date": p["date_gmt"] + "+00:00", "summary": p.get("excerpt", {}).get("rendered", ""), "origin": ""}
                 for p in posts]
+    if src["id"] == "slava-raskaj-rijeka":  # PROBA
+        for u in ("http://www.slava-raskaj-rijeka.hr/feed/", "http://www.slava-raskaj-rijeka.hr/", "https://dnevnik.hr/", "https://dnevnik.hr/rss"):
+            try:
+                h = fetch(u).decode("utf-8", "replace")
+                lines = h.splitlines()
+                log(f"[proba] {u}: {len(h)} zn; 1.: {h[:120]!r}; r56: {(lines[55][:120] if len(lines) > 55 else '')!r}; rss: {sorted(set(re.findall(r'[^\"\'\s<>]*(?:feed|rss)[^\"\'\s<>]*', h, re.I)))[:25]}")
+                log(f"[proba] {u} poveznice: {list(dict.fromkeys(re.findall(r'href=[\"\']([^\"\'#]+)', h)))[15:55]}")
+            except Exception as exc:
+                log(f"[proba] {u}: {exc}")
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
