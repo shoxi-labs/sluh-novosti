@@ -298,7 +298,8 @@ def write_health(status: list[dict], sources: list[dict], now: datetime) -> None
 
 def proba() -> None:  # PROBA - privremeno
     pages = ["https://hsgn.hr/", "https://dodir.hr/", "https://www.deflimpijski.hr/", "https://zveza-gns.si/",
-             "https://wfdeaf.org/", "https://www.hpo.hr/", "https://www.edso.eu/", "https://deaflympics.com/"]
+             "https://wfdeaf.org/", "https://www.hpo.hr/", "https://www.edso.eu/", "https://deaflympics.com/",
+             "https://savezgluvihinagluvihvojvodine.org.rs/desavanja/", "https://ssgsrbije.rs/vesti/", "https://gogb.org.rs/"]
     for u in pages:
         try:
             h = fetch(u).decode("utf-8", "replace")
@@ -307,7 +308,10 @@ def proba() -> None:  # PROBA - privremeno
             log(f"[proba] {u}: {len(h)} zn | youtube: {yt} | feed: {fd}")
         except Exception as exc:
             log(f"[proba] {u}: {exc}")
-    for u in ["https://zveza-gns.si/feed/", "https://wfdeaf.org/feed/", "https://wfdeaf.org/news/feed/",
+    for u in ["https://savezgluvihinagluvihvojvodine.org.rs/feed/", "https://ssgsrbije.rs/feed/", "https://gogb.org.rs/feed/",
+              "https://n1info.rs/feed/", "https://www.danas.rs/feed/", "https://n1info.ba/feed/", "https://www.klix.ba/rss",
+              "https://www.slobodnaevropa.org/api/zrqiteuuir", "https://www.rtvslo.si/feeds/00.xml",
+              "https://zveza-gns.si/feed/", "https://wfdeaf.org/feed/", "https://wfdeaf.org/news/feed/",
               "https://www.hpo.hr/feed/", "https://www.edso.eu/feed/", "https://deaflympics.com/feed/",
               "https://wfdeaf.org/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
               "https://www.edso.eu/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
