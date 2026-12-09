@@ -36,8 +36,10 @@
       "name": "Centar Slava Raškaj Rijeka",
       "category": "Obrazovanje",
       "region": "hr",
-      "site": "http://www.slava-raskaj-rijeka.hr/",
-      "feed": "http://www.slava-raskaj-rijeka.hr/feed/",
+      "site": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti",
+      "feed": "",
+      "html_links": "PageName=Novosti&(?:amp;)?item=\\d+",
+      "html_fetch_text": true,
       "filter": true,
       "enabled": true
     },
@@ -324,6 +326,16 @@
       "region": "hr",
       "site": "https://n1info.hr/",
       "feed": "https://n1info.hr/feed/",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "dnevnik",
+      "name": "Dnevnik.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://dnevnik.hr/",
+      "feed": "https://dnevnik.hr/rss",
       "filter": "strict",
       "enabled": true
     },
