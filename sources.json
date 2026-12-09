@@ -244,6 +244,17 @@
       "enabled": true
     },
     {
+      "id": "24sata-najnovije",
+      "name": "24sata (najnovije)",
+      "display": "24sata",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.24sata.hr/",
+      "feed": "https://www.24sata.hr/feeds/najnovije.xml",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "novilist",
       "name": "Novi list",
       "category": "Mediji",
