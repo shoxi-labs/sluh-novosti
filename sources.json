@@ -193,6 +193,17 @@
       "enabled": true
     },
     {
+      "id": "index-sport",
+      "name": "Index.hr (sport)",
+      "display": "Index.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.index.hr/sport",
+      "feed": "https://www.index.hr/rss/sport",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "jutarnji",
       "name": "Jutarnji list",
       "category": "Mediji",
@@ -203,12 +214,34 @@
       "enabled": true
     },
     {
+      "id": "jutarnji-sport",
+      "name": "Jutarnji list (sport)",
+      "display": "Jutarnji list",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.jutarnji.hr/sport",
+      "feed": "https://www.jutarnji.hr/sport/feed",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "vecernji",
       "name": "Večernji list",
       "category": "Mediji",
       "region": "hr",
       "site": "https://www.vecernji.hr/",
       "feed": "https://www.vecernji.hr/feeds/latest",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "vecernji-sport",
+      "name": "Večernji list (sport)",
+      "display": "Večernji list",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.vecernji.hr/sport",
+      "feed": "https://www.vecernji.hr/feeds/section/sport",
       "filter": "strict",
       "enabled": true
     },
