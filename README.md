@@ -1,6 +1,6 @@
 # Sluh novosti
 
-Vijesti za gluhe, nagluhe, osobe s umjetnom pužnicom i njihove obitelji, automatski skupljene iz javnih RSS izvora.
+Vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji, automatski skupljene iz javnih RSS izvora.
 
 Stranica prikazuje samo **naslov, kratak sažetak, datum, izvor i poveznicu**. Cijeli tekst ostaje na stranici izvora, a slike se ne preuzimaju. Nema kolačića ni praćenja.
 

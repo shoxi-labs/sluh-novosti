@@ -1,7 +1,7 @@
 {
   "name": "Sluh novosti",
   "short_name": "Sluh novosti",
-  "description": "Vijesti za gluhe, nagluhe, osobe s umjetnom pužnicom i njihove obitelji",
+  "description": "Vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji",
   "lang": "hr",
   "start_url": "./",
   "scope": "./",

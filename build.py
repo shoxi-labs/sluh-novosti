@@ -28,7 +28,7 @@ DATA = ROOT / "data" / "items.json"
 DOCS = ROOT / "docs"
 
 SITE_TITLE = "Sluh novosti"
-SITE_SUBTITLE = "Vijesti za gluhe, nagluhe, osobe s umjetnom pužnicom i njihove obitelji"
+SITE_SUBTITLE = "Vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji"
 SITE_URL = "https://shoxi-labs.github.io/sluh-novosti/"
 # Obrazac "Javite se": poruke šalje Web3Forms na e-mail vlasnika (adresa se na stranici ne vidi).
 # Ključ nije tajna - njime se poruke mogu samo poslati, ne i čitati.
@@ -464,7 +464,7 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{SITE_TITLE} - {SITE_SUBTITLE}</title>
-<meta name="description" content="{SITE_SUBTITLE}. Agregator vijesti o sluhu: sažeci vijesti udruga, institucija i medija s poveznicama na izvor.">
+<meta name="description" content="{SITE_SUBTITLE}. Agregator vijesti o sluhu: gluhi, nagluhi i gluhoslijepi, znakovni jezik i slušna pomagala - vijesti udruga, ustanova i medija na jednom mjestu.">
 <link rel="alternate" type="application/rss+xml" title="{SITE_TITLE}" href="feed.xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -623,7 +623,7 @@ html {{ scroll-behavior:smooth; }}
 </div>
 </header>
 <section class="intro" aria-label="O portalu">
-<p><b>Vijesti s drugih stranica, na jednom mjestu</b> - samo o sluhu: o gluhima, nagluhima, gluhoslijepima, osobama s umjetnom pužnicom ili slušnim aparatom i o znakovnom jeziku. Cijeli tekst je uvijek na stranici izvora.
+<p><b>Vijesti s drugih stranica, na jednom mjestu</b> - samo o sluhu: o gluhima, nagluhima i gluhoslijepima, o znakovnom jeziku i slušnim pomagalima. Cijeli tekst je uvijek na stranici izvora.
 Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaka 2 sata.</p>
 <details>
 <summary>Kako portal radi</summary>
