@@ -1,1 +1,8 @@
-{}
+{
+ "icv-puznica": {
+  "error": "feed je prazan (nema nijedne objave)",
+  "fail_since": "2026-12-09T20:48+00:00",
+  "name": "ICV - Informativni centar Virovitica (pretraga: pužnica)",
+  "site": "https://www.icv.hr/"
+ }
+}
