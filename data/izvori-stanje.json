@@ -5,12 +5,6 @@
   "name": "Udruga DLAN - kazalište i kultura Gluhih",
   "site": "https://www.dlan.hr/"
  },
- "dubrovniknet-kohlear": {
-  "error": "feed je prazan (nema nijedne objave)",
-  "fail_since": "2026-12-09T21:08+00:00",
-  "name": "DubrovnikNet (pretraga: kohlear)",
-  "site": "https://www.dubrovniknet.hr/"
- },
  "hsgn": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-09T21:08+00:00",
@@ -70,12 +64,6 @@
   "fail_since": "2026-12-09T21:08+00:00",
   "name": "Poliklinika SUVAG",
   "site": "https://www.suvag.hr/category/nekategorizirano"
- },
- "telegram-kohlear": {
-  "error": "feed je prazan (nema nijedne objave)",
-  "fail_since": "2026-12-09T21:08+00:00",
-  "name": "Telegram.hr (pretraga: kohlear)",
-  "site": "https://www.telegram.hr/"
  },
  "uoos-bjelovar": {
   "error": "HTTP Error 415: Unsupported Media Type",

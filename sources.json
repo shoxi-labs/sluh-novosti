@@ -538,17 +538,6 @@
       "display": "Telegram.hr"
     },
     {
-      "id": "telegram-kohlear",
-      "name": "Telegram.hr (pretraga: kohlear)",
-      "category": "Mediji",
-      "region": "hr",
-      "site": "https://www.telegram.hr/",
-      "feed": "https://www.telegram.hr/feed/?s=kohlear",
-      "filter": "strict",
-      "enabled": true,
-      "display": "Telegram.hr"
-    },
-    {
       "id": "icv-pretraga",
       "name": "ICV - Informativni centar Virovitica (pretraga)",
       "category": "Mediji",
@@ -577,17 +566,6 @@
       "region": "hr",
       "site": "https://www.dubrovniknet.hr/",
       "feed": "https://www.dubrovniknet.hr/?s=pu%C5%BEnic&feed=rss2",
-      "filter": "strict",
-      "enabled": true,
-      "display": "DubrovnikNet"
-    },
-    {
-      "id": "dubrovniknet-kohlear",
-      "name": "DubrovnikNet (pretraga: kohlear)",
-      "category": "Mediji",
-      "region": "hr",
-      "site": "https://www.dubrovniknet.hr/",
-      "feed": "https://www.dubrovniknet.hr/?s=kohlear&feed=rss2",
       "filter": "strict",
       "enabled": true,
       "display": "DubrovnikNet"
