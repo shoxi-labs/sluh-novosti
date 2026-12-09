@@ -1,1 +1,8 @@
-{}
+{
+ "eud": {
+  "error": "HTTP Error 500: Internal Server Error",
+  "fail_since": "2026-12-09T17:13+00:00",
+  "name": "EUD - Europska unija gluhih (engleski)",
+  "site": "https://eud.eu/"
+ }
+}
