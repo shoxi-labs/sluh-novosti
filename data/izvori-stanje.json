@@ -1,8 +1,1 @@
-{
- "jutarnji-sport": {
-  "error": "HTTP Error 404: Not Found",
-  "fail_since": "2026-12-09T16:46+00:00",
-  "name": "Jutarnji list (sport)",
-  "site": "https://www.jutarnji.hr/sport"
- }
-}
+{}
