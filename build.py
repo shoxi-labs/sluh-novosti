@@ -219,6 +219,12 @@ def article_text(raw: bytes) -> str:
 
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
+    if src["id"] == "24sata-sport":  # PROBA
+        try:
+            h = fetch("https://www.24sata.hr/").decode("utf-8", "replace")
+            log(f"[24sata-sport] PROBA feedovi: {sorted(set(re.findall(r'[^\"\'\s<>]*(?:feeds?/|rss)[^\"\'\s<>]*', h, re.I)))[:40]}")
+        except Exception as exc:
+            log(f"[24sata-sport] PROBA: {exc}")
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
