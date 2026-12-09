@@ -219,8 +219,8 @@
       "display": "Jutarnji list",
       "category": "Mediji",
       "region": "hr",
-      "site": "https://www.jutarnji.hr/sport",
-      "feed": "https://www.jutarnji.hr/sport/feed",
+      "site": "https://www.jutarnji.hr/sportske",
+      "feed": "https://sportske.jutarnji.hr/feed",
       "filter": "strict",
       "enabled": true
     },
