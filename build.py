@@ -219,13 +219,11 @@ def article_text(raw: bytes) -> str:
 
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
-    if src["id"] == "eud":  # PROBA
-        for u in ("https://eud.eu/", "https://www.eud.eu/feed/", "https://eud.eu/feed/rss2/", "https://eud.eu/?feed=rss2", "https://eud.eu/news/feed/", "https://eud.eu/wp-json/wp/v2/posts?per_page=3"):
-            try:
-                h = fetch(u).decode("utf-8", "replace")
-                log(f"[eud] PROBA {u}: {len(h)} zn: {h[:150]!r} | {sorted(set(re.findall(r'[^\"\'\s<>]*(?:feed|rss)[^\"\'\s<>]*', h, re.I)))[:15]}")
-            except Exception as exc:
-                log(f"[eud] PROBA {u}: {exc}")
+    if src.get("wp_api"):  # WordPress s pokvarenim RSS-om - objave preko WordPressova sučelja
+        posts = json.loads(fetch(src["wp_api"]))
+        return [{"title": html.unescape(strip_html(p["title"]["rendered"])), "link": p["link"],
+                 "date": p["date_gmt"] + "+00:00", "summary": p.get("excerpt", {}).get("rendered", ""), "origin": ""}
+                for p in posts]
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))

@@ -573,7 +573,8 @@
       "category": "Europa",
       "region": "eu",
       "site": "https://eud.eu/",
-      "feed": "https://eud.eu/feed/",
+      "feed": "",
+      "wp_api": "https://eud.eu/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt",
       "filter": false,
       "enabled": true
     },
