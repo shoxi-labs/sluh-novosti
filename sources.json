@@ -526,17 +526,6 @@
       "display": "ICV - Informativni centar Virovitica"
     },
     {
-      "id": "icv-puznica",
-      "name": "ICV - Informativni centar Virovitica (pretraga: pužnica)",
-      "category": "Mediji",
-      "region": "hr",
-      "site": "https://www.icv.hr/",
-      "feed": "https://www.icv.hr/?s=pu%C5%BEnic&feed=rss2",
-      "filter": "strict",
-      "enabled": true,
-      "display": "ICV - Informativni centar Virovitica"
-    },
-    {
       "id": "dubrovniknet-pretraga",
       "name": "DubrovnikNet (pretraga)",
       "category": "Mediji",
