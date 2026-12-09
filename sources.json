@@ -568,6 +568,16 @@
       "enabled": true
     },
     {
+      "id": "eud",
+      "name": "EUD - Europska unija gluhih (engleski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://eud.eu/",
+      "feed": "https://eud.eu/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "edso",
       "name": "EDSO - Europska sportska organizacija gluhih (engleski)",
       "category": "Sport",
