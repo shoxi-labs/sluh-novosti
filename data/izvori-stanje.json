@@ -1,1 +1,8 @@
-{}
+{
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-09T21:01+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
+ }
+}
