@@ -224,13 +224,6 @@ def read_source(src: dict) -> list[dict]:
         return [{"title": html.unescape(strip_html(p["title"]["rendered"])), "link": p["link"],
                  "date": p["date_gmt"] + "+00:00", "summary": p.get("excerpt", {}).get("rendered", ""), "origin": ""}
                 for p in posts]
-    if src["id"] == "hrt-zdravi":  # PROBA
-        for u in ("https://feed.hrt.hr/magazin/sretni-i-zdravi.xml", "https://feed.hrt.hr/magazin/page.xml", "https://feed.hrt.hr/magazin/zdravlje.xml"):
-            try:
-                es = parse_feed(fetch(u))
-                log(f"[proba] {u}: {len(es)} | " + " | ".join(sorted(set(e['link'].split('/')[3] for e in es))) + " | " + min((e['date'] for e in es), default=''))
-            except Exception as exc:
-                log(f"[proba] {u}: {exc}")
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
