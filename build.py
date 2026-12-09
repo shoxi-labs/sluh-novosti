@@ -224,6 +224,15 @@ def read_source(src: dict) -> list[dict]:
         return [{"title": html.unescape(strip_html(p["title"]["rendered"])), "link": p["link"],
                  "date": p["date_gmt"] + "+00:00", "summary": p.get("excerpt", {}).get("rendered", ""), "origin": ""}
                 for p in posts]
+    if src.get("youtube"):  # YouTube kanal: javni RSS kanala (naslov i poveznica)
+        url = src["youtube"]
+        if "/feeds/" not in url:  # adresa kanala (@ime) - pronađi ID kanala
+            page = fetch(url).decode("utf-8", "replace")
+            m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', page) or re.search(r'channel_id=(UC[\w-]{22})', page)
+            if not m:
+                raise ValueError("ID YouTube kanala nije pronađen")
+            url = f"https://www.youtube.com/feeds/videos.xml?channel_id={m.group(1)}"
+        return parse_feed(fetch(url))
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
@@ -296,43 +305,7 @@ def write_health(status: list[dict], sources: list[dict], now: datetime) -> None
     HEALTH.write_text(json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def proba() -> None:  # PROBA - privremeno
-    pages = ["https://hsgn.hr/", "https://dodir.hr/", "https://www.deflimpijski.hr/", "https://zveza-gns.si/",
-             "https://wfdeaf.org/", "https://www.hpo.hr/", "https://www.edso.eu/", "https://deaflympics.com/",
-             "https://savezgluvihinagluvihvojvodine.org.rs/desavanja/", "https://ssgsrbije.rs/vesti/", "https://gogb.org.rs/"]
-    for u in pages:
-        try:
-            h = fetch(u).decode("utf-8", "replace")
-            yt = sorted(set(re.findall(r'https?://(?:www\.)?youtube\.com/(?:@[\w.-]+|channel/[\w-]+|c/[\w.-]+|user/[\w.-]+)', h)))
-            fd = sorted(set(re.findall(r'[^"\'\s<>]*(?:/feed/?|rss|\.xml)[^"\'\s<>]*', h, re.I)))[:12]
-            log(f"[proba] {u}: {len(h)} zn | youtube: {yt} | feed: {fd}")
-        except Exception as exc:
-            log(f"[proba] {u}: {exc}")
-    for u in ["https://savezgluvihinagluvihvojvodine.org.rs/feed/", "https://ssgsrbije.rs/feed/", "https://gogb.org.rs/feed/",
-              "https://n1info.rs/feed/", "https://www.danas.rs/feed/", "https://n1info.ba/feed/", "https://www.klix.ba/rss",
-              "https://www.slobodnaevropa.org/api/zrqiteuuir", "https://www.rtvslo.si/feeds/00.xml",
-              "https://zveza-gns.si/feed/", "https://wfdeaf.org/feed/", "https://wfdeaf.org/news/feed/",
-              "https://www.hpo.hr/feed/", "https://www.edso.eu/feed/", "https://deaflympics.com/feed/",
-              "https://wfdeaf.org/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
-              "https://www.edso.eu/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
-              "https://www.hpo.hr/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt",
-              "https://deaflympics.com/wp-json/wp/v2/posts?per_page=2&_fields=title,link,date_gmt"]:
-        try:
-            b = fetch(u)
-            try:
-                es = parse_feed(b)
-                log(f"[proba] {u}: RSS {len(es)} | {es[0]['date'][:10] if es else ''} {es[0]['title'][:60] if es else ''}")
-            except Exception:
-                log(f"[proba] {u}: {b[:160]!r}")
-        except Exception as exc:
-            log(f"[proba] {u}: {exc}")
-
-
 def main() -> int:
-    try:
-        proba()
-    except Exception as exc:
-        log(f"[proba] {exc}")
     sources = [s for s in load_json(ROOT / "sources.json", {})["sources"] if s.get("enabled", True)]
     kw = load_json(ROOT / "keywords.json", {"include": [], "exclude": []})
     include = [re.compile(p, re.I) for p in kw["include"]]
@@ -391,6 +364,7 @@ def main() -> int:
                 "source_id": src["id"],
                 "category": src["category"],
                 "region": src.get("region", "hr"),
+                "video": bool(src.get("youtube")),
                 "first_seen": items.get(iid, {}).get("first_seen", now.isoformat()),
             }
             if is_new:
@@ -437,15 +411,15 @@ def main() -> int:
 
 
 # Redoslijed gumbâ iza "Sve"; kategorije kojih nema ovdje idu iza, po abecedi
-CATEGORY_ORDER = ["Udruge", "Prava i institucije", "Obrazovanje", "Kultura", "Sport", "Mediji", "Europa"]
+CATEGORY_ORDER = ["Udruge", "Prava i institucije", "Obrazovanje", "Kultura", "Sport", "Mediji", "Regija", "Europa"]
 # Kategorije koje stoje gore, između "Hrvatska" i "Sve"
-TOP_CATEGORIES = ["Europa"]
+TOP_CATEGORIES = ["Regija", "Europa"]
 # Ikone uz kategorije (na mobitelu mreža kvadratića); nepoznata kategorija dobije 📌
 # Zastave kao mala slika (Windows ne prikazuje emoji zastava)
 FLAG_SVGS = {"Hrvatska": '<svg viewBox="0 0 30 20" class="flag"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#f00"/><path d="M11.5 5h7v5.5a3.5 3.5 0 0 1-7 0z" fill="#fff" stroke="#f00" stroke-width=".4"/><g fill="#f00"><rect x="11.5" y="5.0" width="1.75" height="1.75"/><rect x="15.0" y="5.0" width="1.75" height="1.75"/><rect x="13.25" y="6.75" width="1.75" height="1.75"/><rect x="16.75" y="6.75" width="1.75" height="1.75"/><rect x="11.5" y="8.5" width="1.75" height="1.75"/><rect x="15.0" y="8.5" width="1.75" height="1.75"/><rect x="13.25" y="10.25" width="1.75" height="1.75"/><rect x="16.75" y="10.25" width="1.75" height="1.75"/></g></svg>',
              "Europa": '<svg viewBox="0 0 30 20" class="flag"><rect width="30" height="20" fill="#039"/><g fill="#fc0"><polygon points="15.00,2.15 15.29,3.00 16.19,3.01 15.48,3.55 15.73,4.41 15.00,3.90 14.27,4.41 14.52,3.55 13.81,3.01 14.71,3.00"/><polygon points="18.30,3.03 18.59,3.88 19.49,3.90 18.78,4.44 19.03,5.30 18.30,4.78 17.57,5.30 17.82,4.44 17.11,3.90 18.01,3.88"/><polygon points="20.72,5.45 21.01,6.30 21.90,6.31 21.19,6.85 21.45,7.71 20.72,7.20 19.98,7.71 20.24,6.85 19.53,6.31 20.42,6.30"/><polygon points="21.60,8.75 21.89,9.60 22.79,9.61 22.08,10.15 22.33,11.01 21.60,10.50 20.87,11.01 21.12,10.15 20.41,9.61 21.31,9.60"/><polygon points="20.72,12.05 21.01,12.90 21.90,12.91 21.19,13.45 21.45,14.31 20.72,13.80 19.98,14.31 20.24,13.45 19.53,12.91 20.42,12.90"/><polygon points="18.30,14.47 18.59,15.31 19.49,15.33 18.78,15.87 19.03,16.73 18.30,16.22 17.57,16.73 17.82,15.87 17.11,15.33 18.01,15.31"/><polygon points="15.00,15.35 15.29,16.20 16.19,16.21 15.48,16.75 15.73,17.61 15.00,17.10 14.27,17.61 14.52,16.75 13.81,16.21 14.71,16.20"/><polygon points="11.70,14.47 11.99,15.31 12.89,15.33 12.18,15.87 12.43,16.73 11.70,16.22 10.97,16.73 11.22,15.87 10.51,15.33 11.41,15.31"/><polygon points="9.28,12.05 9.58,12.90 10.47,12.91 9.76,13.45 10.02,14.31 9.28,13.80 8.55,14.31 8.81,13.45 8.10,12.91 8.99,12.90"/><polygon points="8.40,8.75 8.69,9.60 9.59,9.61 8.88,10.15 9.13,11.01 8.40,10.50 7.67,11.01 7.92,10.15 7.21,9.61 8.11,9.60"/><polygon points="9.28,5.45 9.58,6.30 10.47,6.31 9.76,6.85 10.02,7.71 9.28,7.20 8.55,7.71 8.81,6.85 8.10,6.31 8.99,6.30"/><polygon points="11.70,3.03 11.99,3.88 12.89,3.90 12.18,4.44 12.43,5.30 11.70,4.78 10.97,5.30 11.22,4.44 10.51,3.90 11.41,3.88"/></g></svg>'}
 CATEGORY_ICONS = {"Hrvatska": "🇭🇷", "Europa": "🇪🇺", "Sve": "📋", "Udruge": "🤝", "Prava i institucije": "⚖️",
-                  "Obrazovanje": "🎓", "Kultura": "🎭", "Sport": "⚽", "Mediji": "📰"}
+                  "Obrazovanje": "🎓", "Kultura": "🎭", "Sport": "⚽", "Mediji": "📰", "Regija": "🗺️"}
 
 AGE_TEXT = {1: "posljednjih godinu dana", 2: "posljednje dvije godine", 3: "posljednje tri godine"}.get(
     MAX_AGE_DAYS // 365, f"posljednjih {MAX_AGE_DAYS} dana")
@@ -483,7 +457,8 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
             f'<article data-cat="{e(it["category"])}" data-region="{e(it.get("region", "hr"))}"'
             + (" hidden" if hr_default and it.get("region", "hr") != "hr" else "") + ">"
             f'<p class="meta"><span class="cat">{e(it["category"])}</span> '
-            f'<time datetime="{e(it["date"])}">{hr_date(it["date"])}</time> · {e(it["source"])}'
+            + ('<span class="cat">▶ Video</span> ' if it.get("video") else "")
+            + f'<time datetime="{e(it["date"])}">{hr_date(it["date"])}</time> · {e(it["source"])}'
             + '</p>'
             f'<h2><a href="{e(it["link"])}" rel="noopener">{e(it["title"])}</a></h2>'
             + (f'<p>{e(it["excerpt"])}</p>' if it["excerpt"] else "")

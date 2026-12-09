@@ -39,7 +39,14 @@
       "site": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti",
       "feed": "",
       "html_links": "PageName=Novosti&(?:amp;)?item=\\d+",
-      "exclude_keywords": ["natječaj", "nabav", "ponud", "javni poziv", "radni odnos", "radno mjesto"],
+      "exclude_keywords": [
+        "natječaj",
+        "nabav",
+        "ponud",
+        "javni poziv",
+        "radni odnos",
+        "radno mjesto"
+      ],
       "html_fetch_text": true,
       "filter": true,
       "enabled": true
@@ -141,7 +148,12 @@
       "region": "hr",
       "site": "http://uoosbbz.hr/novosti-udruge/",
       "feed": "http://uoosbbz.hr/novosti-udruge/rss",
-      "exclude_keywords": ["natječaj", "javni poziv", "sretan", "čestitk"],
+      "exclude_keywords": [
+        "natječaj",
+        "javni poziv",
+        "sretan",
+        "čestitk"
+      ],
       "filter": false,
       "enabled": true
     },
@@ -674,6 +686,165 @@
       "feed": "https://deaflympics.com/feed/",
       "filter": false,
       "enabled": false
+    },
+    {
+      "id": "yt-hsgn",
+      "name": "HSGN - YouTube",
+      "display": "HSGN",
+      "category": "Udruge",
+      "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA",
+      "youtube": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKSUqxPbGUYlBP68Dca-hqA",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "yt-dodir",
+      "name": "Dodir - YouTube",
+      "display": "Dodir",
+      "category": "Udruge",
+      "site": "https://www.youtube.com/user/udrugadodir",
+      "youtube": "https://www.youtube.com/feeds/videos.xml?user=udrugadodir",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "yt-deflimpijski",
+      "name": "Hrvatski sportski savez gluhih - YouTube",
+      "category": "Sport",
+      "site": "https://www.youtube.com/@hrvatskisportskisavezgluhi2263",
+      "youtube": "https://www.youtube.com/@hrvatskisportskisavezgluhi2263",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "yt-zveza-gns",
+      "name": "Zveza gluhih in naglušnih Slovenije - YouTube",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://www.youtube.com/user/ZDGNSspletnaTV",
+      "youtube": "https://www.youtube.com/feeds/videos.xml?user=ZDGNSspletnaTV",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "yt-wfd",
+      "name": "WFD - YouTube (engleski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://www.youtube.com/@WorldFederationoftheDeaf",
+      "youtube": "https://www.youtube.com/@WorldFederationoftheDeaf",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "yt-edso",
+      "name": "EDSO - Europski sportski savez gluhih, YouTube (engleski)",
+      "category": "Sport",
+      "region": "eu",
+      "site": "https://www.youtube.com/@edsodeaf",
+      "youtube": "https://www.youtube.com/@edsodeaf",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "zveza-gns",
+      "name": "Zveza gluhih in naglušnih Slovenije (slovenski)",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://zveza-gns.si/",
+      "feed": "https://zveza-gns.si/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "wfd",
+      "name": "WFD - Svjetska federacija gluhih (engleski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://wfdeaf.org/",
+      "wp_api": "https://wfdeaf.org/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "n1-rs",
+      "name": "N1 Srbija",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://n1info.rs/",
+      "feed": "https://n1info.rs/feed/",
+      "filter": "strict",
+      "extra_keywords": [
+        "\\bgluv",
+        "\\bnagluv",
+        "naglušn",
+        "polžev\\w* vsad"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "danas-rs",
+      "name": "Danas (Srbija)",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://www.danas.rs/",
+      "feed": "https://www.danas.rs/feed/",
+      "filter": "strict",
+      "extra_keywords": [
+        "\\bgluv",
+        "\\bnagluv",
+        "naglušn",
+        "polžev\\w* vsad"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "n1-ba",
+      "name": "N1 BiH",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://n1info.ba/",
+      "feed": "https://n1info.ba/feed/",
+      "filter": "strict",
+      "extra_keywords": [
+        "\\bgluv",
+        "\\bnagluv",
+        "naglušn",
+        "polžev\\w* vsad"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "klix",
+      "name": "Klix.ba",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://www.klix.ba/",
+      "feed": "https://www.klix.ba/rss",
+      "filter": "strict",
+      "extra_keywords": [
+        "\\bgluv",
+        "\\bnagluv",
+        "naglušn",
+        "polžev\\w* vsad"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rtvslo",
+      "name": "RTV Slovenija",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://www.rtvslo.si/",
+      "feed": "https://www.rtvslo.si/feeds/00.xml",
+      "filter": "strict",
+      "extra_keywords": [
+        "\\bgluv",
+        "\\bnagluv",
+        "naglušn",
+        "polžev\\w* vsad"
+      ],
+      "enabled": true
     }
   ]
 }

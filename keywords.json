@@ -33,7 +33,9 @@
     "sluha za",
     "sluh za",
     "nijem\\w* ni gluh",
-    "ni gluh"
+    "ni gluh",
+    "gluv\\w* doba",
+    "gluv\\w* telefon"
   ],
   "strict": [
     "\\bgluh(?!a[kč]|ić)",
