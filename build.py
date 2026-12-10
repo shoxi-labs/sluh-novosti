@@ -411,9 +411,9 @@ def main() -> int:
 
 
 # Redoslijed gumbâ iza "Sve"; kategorije kojih nema ovdje idu iza, po abecedi
-CATEGORY_ORDER = ["Udruge", "Prava i institucije", "Obrazovanje", "Kultura", "Sport", "Mediji", "Regija", "Europa"]
+CATEGORY_ORDER = ["Udruge", "Prava i institucije", "Obrazovanje", "Kultura", "Sport", "Mediji", "Europa", "Regija"]
 # Kategorije koje stoje gore, između "Hrvatska" i "Sve"
-TOP_CATEGORIES = ["Regija", "Europa"]
+TOP_CATEGORIES = ["Europa", "Regija"]
 # Ikone uz kategorije (na mobitelu mreža kvadratića); nepoznata kategorija dobije 📌
 # Zastave kao mala slika (Windows ne prikazuje emoji zastava)
 FLAG_SVGS = {"Hrvatska": '<svg viewBox="0 0 30 20" class="flag"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#f00"/><path d="M11.5 5h7v5.5a3.5 3.5 0 0 1-7 0z" fill="#fff" stroke="#f00" stroke-width=".4"/><g fill="#f00"><rect x="11.5" y="5.0" width="1.75" height="1.75"/><rect x="15.0" y="5.0" width="1.75" height="1.75"/><rect x="13.25" y="6.75" width="1.75" height="1.75"/><rect x="16.75" y="6.75" width="1.75" height="1.75"/><rect x="11.5" y="8.5" width="1.75" height="1.75"/><rect x="15.0" y="8.5" width="1.75" height="1.75"/><rect x="13.25" y="10.25" width="1.75" height="1.75"/><rect x="16.75" y="10.25" width="1.75" height="1.75"/></g></svg>',
