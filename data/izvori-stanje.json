@@ -1,8 +1,1 @@
-{
- "zagreb": {
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "fail_since": "2026-12-09T23:01+00:00",
-  "name": "Grad Zagreb",
-  "site": "https://zagreb.hr/gradske-vijesti/17"
- }
-}
+{}
