@@ -843,6 +843,16 @@
         "polžev\\w* vsad"
       ],
       "enabled": true
+    },
+    {
+      "id": "eudy",
+      "name": "EUDY - Europska unija gluhih mladih (engleski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://eudy.info/",
+      "feed": "https://eudy.info/feed/",
+      "filter": false,
+      "enabled": true
     }
   ]
 }
