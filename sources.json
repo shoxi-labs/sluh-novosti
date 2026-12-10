@@ -689,8 +689,7 @@
     },
     {
       "id": "yt-hsgn",
-      "name": "HSGN - YouTube",
-      "display": "HSGN",
+      "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
       "category": "Udruge",
       "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA",
       "youtube": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKSUqxPbGUYlBP68Dca-hqA",
@@ -699,8 +698,7 @@
     },
     {
       "id": "yt-dodir",
-      "name": "Dodir - YouTube",
-      "display": "Dodir",
+      "name": "Savez Dodir (YouTube)",
       "category": "Udruge",
       "site": "https://www.youtube.com/user/udrugadodir",
       "youtube": "https://www.youtube.com/feeds/videos.xml?user=udrugadodir",
@@ -709,7 +707,7 @@
     },
     {
       "id": "yt-deflimpijski",
-      "name": "Hrvatski sportski savez gluhih - YouTube",
+      "name": "Hrvatski sportski savez gluhih (YouTube)",
       "category": "Sport",
       "site": "https://www.youtube.com/@hrvatskisportskisavezgluhi2263",
       "youtube": "https://www.youtube.com/@hrvatskisportskisavezgluhi2263",
@@ -718,7 +716,7 @@
     },
     {
       "id": "yt-zveza-gns",
-      "name": "Zveza gluhih in naglušnih Slovenije - YouTube",
+      "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
       "category": "Regija",
       "region": "regija",
       "site": "https://www.youtube.com/user/ZDGNSspletnaTV",
@@ -728,7 +726,7 @@
     },
     {
       "id": "yt-wfd",
-      "name": "WFD - YouTube (engleski)",
+      "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
       "category": "Europa",
       "region": "eu",
       "site": "https://www.youtube.com/@WorldFederationoftheDeaf",
@@ -738,7 +736,7 @@
     },
     {
       "id": "yt-edso",
-      "name": "EDSO - Europski sportski savez gluhih, YouTube (engleski)",
+      "name": "EDSO - Europski sportski savez gluhih (YouTube, engleski)",
       "category": "Sport",
       "region": "eu",
       "site": "https://www.youtube.com/@edsodeaf",
