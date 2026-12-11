@@ -2064,7 +2064,7 @@
  },
  {
   "id": "8212ea7e8cf9fe69",
-  "title": "2 min European Deaf Youth Games 2026 (EDYG) Join the historic first European Deaf Youth Games, taking place from August 17 to 23, 2026, in Hannover, Germany. Hosted by the German Deaf Sports Fed... Read more →",
+  "title": "European Deaf Youth Games 2026 (EDYG) — EDSO",
   "link": "https://edso.eu/news/european-deaf-youth-games-2026-edyg",
   "date": "2026-02-26T12:00:00+00:00",
   "excerpt": "",
@@ -2077,7 +2077,7 @@
  },
  {
   "id": "fa601f7546bb3f05",
-  "title": "2 min European Deaf Padel Championships 2026 Join the 2nd European Deaf Padel Championships, hosted by the Belgian Deaf Sport Committee (BDC) in collaboration with the European Deaf Sports Organi... Read more →",
+  "title": "European Deaf Padel Championships 2026 — EDSO",
   "link": "https://edso.eu/news/european-deaf-padel-championships-2026",
   "date": "2026-02-26T12:00:00+00:00",
   "excerpt": "",
@@ -2090,7 +2090,7 @@
  },
  {
   "id": "130a7ed5b8c14a0a",
-  "title": "2 min European Deaf Beach Volleyball Championships 2026 Join the exciting European Deaf Beach Volleyball Championships, organized by the European Deaf Sports Organisation (EDSO) in collaboration with the Po... Read more →",
+  "title": "European Deaf Beach Volleyball Championships 2026 — EDSO",
   "link": "https://edso.eu/news/european-deaf-beach-volleyball-championships-2026",
   "date": "2026-02-18T12:00:00+00:00",
   "excerpt": "",
@@ -2103,7 +2103,7 @@
  },
  {
   "id": "ac0817af908025ec",
-  "title": "2 min European Deaf Bowling Championships 2026 Join the prestigious 13th European Deaf Bowling Championships for men and women, hosted by the Italian Federation of Deaf Sports (FSSI) in collaborati... Read more →",
+  "title": "European Deaf Bowling Championships 2026 — EDSO",
   "link": "https://edso.eu/news/european-deaf-bowling-championships-2026",
   "date": "2026-02-18T12:00:00+00:00",
   "excerpt": "",
@@ -2258,19 +2258,6 @@
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
-  "id": "42c40562fb24d690",
-  "title": "Donacija Zaklade ICF d.d. za program specijalističkog usavršavanja",
-  "link": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti&item=73",
-  "date": "2025-02-28T12:00:00+00:00",
-  "excerpt": "",
-  "source": "Centar Slava Raškaj Rijeka",
-  "source_id": "slava-raskaj-rijeka",
-  "category": "Obrazovanje",
-  "region": "hr",
-  "video": false,
-  "first_seen": "2026-12-09T21:01:26.771427+00:00"
- },
- {
   "id": "6f2261fcbb105d7d",
   "title": "Osobama s oštećenjem sluha umjetna pužnica vraća kvalitetu života",
   "link": "https://in-portal.hr/osobama-s-ostecenjem-sluha-umjetna-puznica-vraca-kvalitetu-zivota/",
@@ -2347,5 +2334,18 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
+ },
+ {
+  "id": "42c40562fb24d690",
+  "title": "Novosti, Slava Raškaj Rijeka",
+  "link": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti&item=69",
+  "date": "2024-12-19T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Centar Slava Raškaj Rijeka",
+  "source_id": "slava-raskaj-rijeka",
+  "category": "Obrazovanje",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-09T21:01:26.771427+00:00"
  }
 ]
