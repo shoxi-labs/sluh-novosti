@@ -205,7 +205,7 @@
       "site": "https://hpo.hr/Novosti/?page=1&category=0",
       "feed": "",
       "filter": true,
-      "enabled": true,
+      "enabled": false,
       "html_links": "hpo\\.hr/[Nn]ovosti/(?!\\?)[^#?]+",
       "html_fetch_text": true
     },
