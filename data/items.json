@@ -1,5 +1,18 @@
 [
  {
+  "id": "b016db908c7a3a25",
+  "title": "Hoće li umirovljenici ostati bez novca koji im život znači? Mijenjaju se pravila o isplati ovog dodatka",
+  "link": "https://slobodnadalmacija.hr/vijesti/hrvatska/hoce-li-umirovljenici-ostati-bez-novca-koji-im-zivot-znaci-mijenjaju-se-pravila-o-isplati-ovog-dodatka-1595110",
+  "date": "2026-12-11T09:31:43+00:00",
+  "excerpt": "Hrvatski zavod za socijalni rad objavio je da 17. prosinca počinje isplata novčanih naknada korisnicima u sustavu socijalne skrbi, među …",
+  "source": "Slobodna Dalmacija",
+  "source_id": "slobodna",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
   "id": "b5edc8ca46fa601a",
   "title": "U Srbiji umrla curica. Nakon nje i tata. Brat i sestra su u bolnici. Evo na što doktori sumnjaju",
   "link": "https://www.24sata.hr/news/preminuo-i-otac-djevojcice-koja-je-umrla-u-bolnici-u-srbiji-1174999",
@@ -1556,6 +1569,32 @@
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
+  "id": "bdc58d9667f4d9df",
+  "title": "European Deaf Swimming Championship 2026",
+  "link": "https://edso.eu/news/european-deaf-swimming-championship-2026",
+  "date": "2026-06-09T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
+  "id": "f983db12bbc4ce24",
+  "title": "European Deaf Shooting Championship 2026",
+  "link": "https://edso.eu/news/european-deaf-shooting-championship-2026",
+  "date": "2026-06-09T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
   "id": "0550a91222365b0d",
   "title": "COSP19 at the United Nations",
   "link": "https://wfdeaf.org/cosp19-at-the-united-nations/",
@@ -1673,6 +1712,19 @@
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
  },
  {
+  "id": "2e6fd8530530a9a1",
+  "title": "European Deaf Orienteering Championship 2026",
+  "link": "https://edso.eu/news/european-deaf-orienteering-championship-2026",
+  "date": "2026-05-24T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
   "id": "cd1830b5a8c3a671",
   "title": "Deaf Women’s Rights Project – Part 1",
   "link": "https://wfdeaf.org/deaf-womens-rights-project-part-1/",
@@ -1684,6 +1736,19 @@
   "region": "eu",
   "video": false,
   "first_seen": "2026-12-09T23:05:13.198489+00:00"
+ },
+ {
+  "id": "ae32f2a3bed9a6e4",
+  "title": "European Deaf Ninepin Bowling Championship 2026",
+  "link": "https://edso.eu/news/european-deaf-ninepin-bowling-championship-2026",
+  "date": "2026-05-18T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
  },
  {
   "id": "168ce1f5c2fc16d1",
@@ -1959,6 +2024,32 @@
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
+  "id": "ed2e1025df5a2998",
+  "title": "Deaf MTB European Cup for Clubs 2026",
+  "link": "https://edso.eu/news/deaf-mtb-european-cup-for-clubs-2026",
+  "date": "2026-02-28T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
+  "id": "a9a49ce2bd6c6b00",
+  "title": "International Wilkasy Cup Regatta for the Deaf in Sailing",
+  "link": "https://edso.eu/news/international-wilkasy-cup-regatta-for-the-deaf-in-sailing",
+  "date": "2026-02-28T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
   "id": "0ec7363eaba3a4b6",
   "title": "DALEKO SE ČUJE Predstavljena knjiga gluhih i nagluhih autora",
   "link": "https://in-portal.hr/daleko-se-cuje-predstavljena-knjiga-gluhih-i-nagluhih-autora/",
@@ -1970,6 +2061,58 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
+ },
+ {
+  "id": "8212ea7e8cf9fe69",
+  "title": "2 min European Deaf Youth Games 2026 (EDYG) Join the historic first European Deaf Youth Games, taking place from August 17 to 23, 2026, in Hannover, Germany. Hosted by the German Deaf Sports Fed... Read more →",
+  "link": "https://edso.eu/news/european-deaf-youth-games-2026-edyg",
+  "date": "2026-02-26T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
+  "id": "fa601f7546bb3f05",
+  "title": "2 min European Deaf Padel Championships 2026 Join the 2nd European Deaf Padel Championships, hosted by the Belgian Deaf Sport Committee (BDC) in collaboration with the European Deaf Sports Organi... Read more →",
+  "link": "https://edso.eu/news/european-deaf-padel-championships-2026",
+  "date": "2026-02-26T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
+  "id": "130a7ed5b8c14a0a",
+  "title": "2 min European Deaf Beach Volleyball Championships 2026 Join the exciting European Deaf Beach Volleyball Championships, organized by the European Deaf Sports Organisation (EDSO) in collaboration with the Po... Read more →",
+  "link": "https://edso.eu/news/european-deaf-beach-volleyball-championships-2026",
+  "date": "2026-02-18T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
+ },
+ {
+  "id": "ac0817af908025ec",
+  "title": "2 min European Deaf Bowling Championships 2026 Join the prestigious 13th European Deaf Bowling Championships for men and women, hosted by the Italian Federation of Deaf Sports (FSSI) in collaborati... Read more →",
+  "link": "https://edso.eu/news/european-deaf-bowling-championships-2026",
+  "date": "2026-02-18T12:00:00+00:00",
+  "excerpt": "",
+  "source": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "source_id": "edso",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:34:29.817802+00:00"
  },
  {
   "id": "dd1bd4445d35ca0f",
