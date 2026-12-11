@@ -672,10 +672,12 @@
       "name": "EDSO - Europska sportska organizacija gluhih (engleski)",
       "category": "Sport",
       "region": "eu",
-      "site": "https://www.edso.eu/",
-      "feed": "https://www.edso.eu/feed/",
+      "site": "https://edso.eu/news",
+      "feed": "",
       "filter": false,
-      "enabled": false
+      "enabled": true,
+      "html_links": "edso\\.eu/news/[^/?#]+",
+      "html_fetch_text": true
     },
     {
       "id": "deaflympics",

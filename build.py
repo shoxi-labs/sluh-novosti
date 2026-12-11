@@ -175,6 +175,27 @@ def discover_feeds(site: str) -> list[str]:
 
 
 HTML_DATE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b")
+EN_MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+EN_DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)"
+                     r"|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d))\b", re.I)
+
+
+def find_date(s: str) -> tuple[int, str]:
+    """Prvi datum u tekstu (05.12.2026., 5 December 2026, December 5, 2026): (mjesto u tekstu, ISO datum) ili (-1, "")."""
+    found = []
+    m = HTML_DATE.search(s)
+    if m:
+        found.append((m.start(), int(m.group(3)), int(m.group(2)), int(m.group(1))))
+    m = EN_DATE.search(s)
+    if m:
+        if m.group(1):
+            found.append((m.start(), int(m.group(3)), EN_MONTHS[m.group(2).lower()[:3]], int(m.group(1))))
+        else:
+            found.append((m.start(), int(m.group(6)), EN_MONTHS[m.group(4).lower()[:3]], int(m.group(5))))
+    for pos, y, mo, d in sorted(found):
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return pos, f"{y}-{mo:02d}-{d:02d}T12:00:00+00:00"
+    return -1, ""
 
 
 def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = False) -> list[dict]:
@@ -189,8 +210,8 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
     for k, m in enumerate(anchors):
         link = urljoin(page_url, html.unescape(m.group(1)))
         inner = strip_html(m.group(2))
-        dm = HTML_DATE.search(inner)  # datum zna biti i unutar poveznice - naslov je tekst prije njega
-        title = inner[:dm.start()] if dm and dm.start() >= 15 else HTML_DATE.sub(" ", inner)
+        dpos, date = find_date(inner)  # datum zna biti i unutar poveznice - naslov je tekst prije njega
+        title = inner[:dpos] if dpos >= 15 else EN_DATE.sub(" ", HTML_DATE.sub(" ", inner))
         title = re.sub(r"\s+", " ", title).strip(" -|·")
         start = anchors[k - 1].end() if k else max(0, m.start() - 400)
         if pat.search(link) and len(title) < 15:  # npr. "Pročitaj više" - naslov je u obližnjem <h2>/<h3>
@@ -200,10 +221,9 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
             continue
         seen.add(link)
         end = anchors[k + 1].start() if k + 1 < len(anchors) else m.end() + 400
-        dm = dm or HTML_DATE.search(strip_html(text[start:end]))
-        if need_date and not dm:  # npr. izbornik stranice - poveznice bez datuma nisu vijesti
+        date = date or find_date(strip_html(text[start:end]))[1]
+        if need_date and not date:  # npr. izbornik stranice - poveznice bez datuma nisu vijesti
             continue
-        date = f"{dm.group(3)}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}T12:00:00+00:00" if dm else ""
         out.append({"title": title, "link": link, "date": date, "summary": "", "origin": ""})
     return out
 
@@ -246,9 +266,10 @@ def read_source(src: dict) -> list[dict]:
                     raw_page = fetch(e["link"])
                     e["body"] = article_text(raw_page)
                     if not e["date"]:  # datum nije uz poveznicu - potraži ga na stranici vijesti
-                        dm = HTML_DATE.search(e["body"]) or HTML_DATE.search(strip_html(raw_page.decode("utf-8", "replace")))
-                        if dm:
-                            e["date"] = f"{dm.group(3)}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}T12:00:00+00:00"
+                        page = raw_page.decode("utf-8", "replace")
+                        meta = re.search(r'(?:article:published_time"\s+content|<time[^>]+datetime)="(20\d\d-\d\d-\d\d)', page)
+                        e["date"] = (f"{meta.group(1)}T12:00:00+00:00" if meta
+                                     else find_date(e["body"])[1] or find_date(strip_html(page))[1])
                 except Exception as exc:
                     log(f"[{src['id']}] tekst vijesti nije pročitan: {e['link']} ({exc})")
             entries = [e for e in entries if e["date"]]  # bez datuma ne znamo je li vijest nova
