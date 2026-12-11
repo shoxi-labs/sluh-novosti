@@ -180,21 +180,28 @@ EN_DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun
                      r"|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d))\b", re.I)
 
 
+HR_MONTHS = {m: i + 1 for i, m in enumerate(["siječ", "velj", "ožuj", "trav", "svib", "lip", "srp", "kolov", "ruj", "listop", "stud", "prosin"])}
+HR_DATE = re.compile(r"\b(\d{1,2})\.\s*(siječ|velj|ožuj|trav|svib|lip|srp|kolov|ruj|listop|stud|prosin)[a-zčćšž]*\.?\s+(20\d\d)", re.I)
+
+
 def find_date(s: str) -> tuple[int, str]:
-    """Prvi datum u tekstu (05.12.2026., 5 December 2026, December 5, 2026): (mjesto u tekstu, ISO datum) ili (-1, "")."""
+    """Prvi datum u tekstu (05.12.2026., 5. prosinca 2026., 5 December 2026, December 5, 2026) koji nije u
+    budućnosti (to je obično rok, a ne datum objave): (mjesto u tekstu, ISO datum) ili (-1, "")."""
     found = []
-    m = HTML_DATE.search(s)
-    if m:
+    for m in HTML_DATE.finditer(s):
         found.append((m.start(), int(m.group(3)), int(m.group(2)), int(m.group(1))))
-    m = EN_DATE.search(s)
-    if m:
+    for m in HR_DATE.finditer(s):
+        found.append((m.start(), int(m.group(3)), HR_MONTHS[m.group(2).lower()], int(m.group(1))))
+    for m in EN_DATE.finditer(s):
         if m.group(1):
             found.append((m.start(), int(m.group(3)), EN_MONTHS[m.group(2).lower()[:3]], int(m.group(1))))
         else:
             found.append((m.start(), int(m.group(6)), EN_MONTHS[m.group(4).lower()[:3]], int(m.group(5))))
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for pos, y, mo, d in sorted(found):
-        if 1 <= mo <= 12 and 1 <= d <= 31:
-            return pos, f"{y}-{mo:02d}-{d:02d}T12:00:00+00:00"
+        iso = f"{y}-{mo:02d}-{d:02d}"
+        if 1 <= mo <= 12 and 1 <= d <= 31 and iso <= today:
+            return pos, f"{iso}T12:00:00+00:00"
     return -1, ""
 
 
@@ -277,6 +284,9 @@ def read_source(src: dict) -> list[dict]:
                                      else find_date(e["body"])[1] or find_date(strip_html(page))[1])
                 except Exception as exc:
                     log(f"[{src['id']}] tekst vijesti nije pročitan: {e['link']} ({exc})")
+            undated = [e for e in entries if not e["date"]]
+            if undated:
+                log(f"[{src['id']}] bez datuma ({len(undated)}), npr.: {undated[0]['link']}")
             entries = [e for e in entries if e["date"]]  # bez datuma ne znamo je li vijest nova
         for e in entries[:3]:
             log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:80]}")
