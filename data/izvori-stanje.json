@@ -4,5 +4,11 @@
   "fail_since": "2026-12-11T09:44+00:00",
   "name": "Hrvatski paraolimpijski odbor",
   "site": "https://hpo.hr/Novosti/?page=1&category=0"
+ },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-11T09:48+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
  }
 }
