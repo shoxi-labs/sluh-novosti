@@ -265,8 +265,13 @@ def read_source(src: dict) -> list[dict]:
                 try:
                     raw_page = fetch(e["link"])
                     e["body"] = article_text(raw_page)
+                    page = raw_page.decode("utf-8", "replace")
+                    if len(e["title"]) > 100:  # poveznica je cijela kartica (naslov + opis) - naslov sa stranice vijesti
+                        tm = (re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', page)
+                              or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I))
+                        if tm:
+                            e["title"] = re.split(r"\s+[|–-]\s+", html.unescape(strip_html(tm.group(1))).strip())[0]
                     if not e["date"]:  # datum nije uz poveznicu - potraži ga na stranici vijesti
-                        page = raw_page.decode("utf-8", "replace")
                         meta = re.search(r'(?:article:published_time"\s+content|<time[^>]+datetime)="(20\d\d-\d\d-\d\d)', page)
                         e["date"] = (f"{meta.group(1)}T12:00:00+00:00" if meta
                                      else find_date(e["body"])[1] or find_date(strip_html(page))[1])
