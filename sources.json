@@ -202,10 +202,12 @@
       "name": "Hrvatski paraolimpijski odbor",
       "category": "Sport",
       "region": "hr",
-      "site": "https://www.hpo.hr/",
-      "feed": "https://www.hpo.hr/feed/",
+      "site": "https://hpo.hr/Novosti/?page=1&category=0",
+      "feed": "",
       "filter": true,
-      "enabled": false
+      "enabled": true,
+      "html_links": "hpo\\.hr/[Nn]ovosti/(?!\\?)[^#?]+",
+      "html_fetch_text": true
     },
     {
       "id": "index",
@@ -684,10 +686,12 @@
       "name": "ICSD - Deaflympics (engleski)",
       "category": "Sport",
       "region": "eu",
-      "site": "https://deaflympics.com/",
-      "feed": "https://deaflympics.com/feed/",
+      "site": "https://www.deaflympics.com/news",
+      "feed": "",
       "filter": false,
-      "enabled": false
+      "enabled": true,
+      "html_links": "deaflympics\\.com/news/[^/?#]+",
+      "html_fetch_text": true
     },
     {
       "id": "yt-hsgn",
