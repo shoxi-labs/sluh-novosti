@@ -42,3 +42,14 @@ U `build.py` upiši `PUSH_WORKER_URL = "https://…workers.dev"` (nije tajna) i 
 
 ## Ograničenja besplatnog plana
 Workers: 100 000 zahtjeva dnevno; KV: 1 000 upisa dnevno (svaka prijava ili odjava je jedan upis). Za hobi portal to je više nego dovoljno.
+
+## Osvježavanje svaki sat (preko Workera)
+GitHubovo zakazano pokretanje zna kasniti i satima, pa osvježavanje svaki sat pokreće Worker:
+1. GitHub → **Settings (profil) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
+   ime `sluh-novosti-osvjezavanje`, *Resource owner* `shoxi-labs`, *Only select repositories* → `sluh-novosti`,
+   *Repository permissions* → **Actions: Read and write** (ništa drugo), trajanje npr. 1 godina.
+2. Cloudflare Worker → **Settings → Variables and Secrets → Add**: *Secret*, ime `GH_TOKEN`, vrijednost = taj ključ.
+3. Worker → **Edit code**: zalijepi novi `push/worker.js` → **Deploy**.
+4. Worker → **Settings → Trigger Events → Add → Cron Triggers**: `23 * * * *` → Add.
+
+Kad ključ istekne, osvježavanje se vraća na GitHubovo zakazivanje (svaka 2 sata, s kašnjenjima) dok se ne napravi novi.

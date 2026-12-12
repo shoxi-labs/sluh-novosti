@@ -7,6 +7,8 @@
 //   KV namespace binding:  SUBS            (spremište)
 //   Variable:              ALLOWED_ORIGIN = https://shoxi-labs.github.io
 //   Secret:                ADMIN_TOKEN     (lozinka po izboru; ista kao GitHub secret PUSH_ADMIN_TOKEN)
+//   Secret:                GH_TOKEN        (GitHub ključ samo za pokretanje Actions; za osvježavanje svaki sat)
+//   Trigger Events → Cron: 23 * * * *      (svaki sat)
 //
 // Javno:      GET /key   POST /subscribe {endpoint}   POST /unsubscribe {endpoint}   GET /latest
 // S lozinkom: POST /notify {title, body, url, offset}  - šalje do 45 obavijesti po pozivu, vraća next_offset
@@ -96,6 +98,23 @@ export default {
     } catch (err) {
       return json({ error: "greška" }, 500);
     }
+  },
+
+  // Svaki sat (Settings → Trigger Events → Cron) pokreni osvježavanje vijesti na GitHubu - GitHubovo
+  // vlastito zakazivanje zna kasniti i satima. Treba secret GH_TOKEN (smije samo pokretati Actions).
+  async scheduled(event, env, ctx) {
+    if (!env.GH_TOKEN) return;
+    const res = await fetch("https://api.github.com/repos/shoxi-labs/sluh-novosti/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.GH_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "user-agent": "sluh-novosti-worker",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    if (!res.ok) console.log("GitHub", res.status, await res.text());
   },
 };
 
