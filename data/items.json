@@ -1,5 +1,18 @@
 [
  {
+  "id": "bd21d985c2ecc9ba",
+  "title": "Umjetna pužnica nakon 30 godina u Hrvatskoj dostupna svima kojima je potrebna",
+  "link": "https://www.24sata.hr/lifestyle/umjetna-puznica-nakon-30-godina-u-hrvatskoj-dostupna-svima-kojima-je-potrebna-1175308",
+  "date": "2026-12-12T14:20:00+00:00",
+  "excerpt": "Umjetna pužnica postaje dostupna svima kojima je potrebna, čime se otvaraju nove mogućnosti za poboljšanje kvalitete života osoba s …",
+  "source": "24sata",
+  "source_id": "24sata-najnovije",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-12T14:23:09.908167+00:00"
+ },
+ {
   "id": "3fd2fba6398eb422",
   "title": "Umjetna pužnica nakon 30 godina u RH dostupna svima kojima je potrebna",
   "link": "https://vijesti.hrt.hr/hrvatska/umjetna-puznica-nakon-30-godina-u-hrvatskoj-dostupna-svima-kojima-je-potrebna-13056754",
@@ -2531,6 +2544,19 @@
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
+  "id": "42c40562fb24d690",
+  "title": "Donacija Zaklade ICF d.d. za program specijalističkog usavršavanja",
+  "link": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti&item=73",
+  "date": "2025-02-28T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Centar Slava Raškaj Rijeka",
+  "source_id": "slava-raskaj-rijeka",
+  "category": "Obrazovanje",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-09T21:01:26.771427+00:00"
+ },
+ {
   "id": "6f2261fcbb105d7d",
   "title": "Osobama s oštećenjem sluha umjetna pužnica vraća kvalitetu života",
   "link": "https://in-portal.hr/osobama-s-ostecenjem-sluha-umjetna-puznica-vraca-kvalitetu-zivota/",
@@ -2607,18 +2633,5 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
- },
- {
-  "id": "42c40562fb24d690",
-  "title": "Novosti, Slava Raškaj Rijeka",
-  "link": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti&item=69",
-  "date": "2024-12-19T12:00:00+00:00",
-  "excerpt": "",
-  "source": "Centar Slava Raškaj Rijeka",
-  "source_id": "slava-raskaj-rijeka",
-  "category": "Obrazovanje",
-  "region": "hr",
-  "video": false,
-  "first_seen": "2026-12-09T21:01:26.771427+00:00"
  }
 ]
