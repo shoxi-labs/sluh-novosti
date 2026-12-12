@@ -1,8 +1,1 @@
-{
- "novilist": {
-  "error": "not well-formed (invalid token): line 189, column 128",
-  "fail_since": "2026-12-12T09:30+00:00",
-  "name": "Novi list",
-  "site": "https://www.novilist.hr/"
- }
-}
+{}
