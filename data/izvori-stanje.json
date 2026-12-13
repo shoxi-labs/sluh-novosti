@@ -1,1 +1,32 @@
-{}
+{
+ "yt-dodir": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-13T07:23+00:00",
+  "name": "Savez Dodir (YouTube)",
+  "site": "https://www.youtube.com/user/udrugadodir"
+ },
+ "yt-edso": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-13T07:23+00:00",
+  "name": "EDSO - Europski sportski savez gluhih (YouTube, engleski)",
+  "site": "https://www.youtube.com/@edsodeaf"
+ },
+ "yt-hsgn": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-13T07:23+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
+  "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
+ },
+ "yt-wfd": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-13T07:23+00:00",
+  "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
+  "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
+ },
+ "yt-zveza-gns": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-13T07:23+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
+ }
+}
