@@ -859,6 +859,24 @@
       "feed": "https://eudy.info/feed/",
       "filter": false,
       "enabled": true
+    },
+    {
+      "id": "yt-uginzz",
+      "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
+      "category": "Udruge",
+      "site": "https://www.youtube.com/@UGiNZ%C5%BD",
+      "youtube": "https://www.youtube.com/@UGiNZ%C5%BD",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "yt-gluhatv",
+      "name": "Gluha televizija (YouTube)",
+      "category": "Mediji",
+      "site": "https://www.youtube.com/@GluhaTelevizija",
+      "youtube": "https://www.youtube.com/@GluhaTelevizija",
+      "filter": false,
+      "enabled": true
     }
   ]
 }
