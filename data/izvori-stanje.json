@@ -5,12 +5,6 @@
   "name": "Savez Dodir (YouTube)",
   "site": "https://www.youtube.com/user/udrugadodir"
  },
- "yt-edso": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-14T06:23+00:00",
-  "name": "EDSO - Europski sportski savez gluhih (YouTube, engleski)",
-  "site": "https://www.youtube.com/@edsodeaf"
- },
  "yt-hsgn": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-14T06:23+00:00",
