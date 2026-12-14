@@ -43,7 +43,12 @@ header h1 { margin:0; font-size:2rem; letter-spacing:-.01em; }
 .intro { margin:1rem 0 0; padding:.9rem 1.1rem; border-left:4px solid var(--accent); background:var(--chip); border-radius:0 10px 10px 0; font-size:.95rem; }
 .intro p { margin:.25rem 0; }
 .intro details { margin-top:.3rem; }
-.intro summary { cursor:pointer; color:var(--accent); font-weight:600; min-height:44px; display:inline-flex; align-items:center; }
+.intro summary { cursor:pointer; color:var(--accent); font-weight:600; min-height:44px; display:inline-flex; align-items:center; gap:.5rem;
+  margin-top:.3rem; padding:.3rem .9rem; border:1px solid var(--accent); border-radius:10px; list-style:none; }
+.intro summary::-webkit-details-marker { display:none; }
+.intro summary::after { content:"▾"; }
+.intro details[open] summary::after { content:"▴"; }
+.intro details[open] summary { margin-bottom:.4rem; }
 .intro ul { margin:.1rem 0 .3rem; padding-left:1.2rem; }
 .intro li { margin:.25rem 0; }
 .intro a { color:var(--accent); font-weight:600; }
@@ -171,7 +176,7 @@ html { scroll-behavior:smooth; }
 <b>Ima i videa:</b> pratimo YouTube kanale udruga, mnogi su na znakovnom jeziku. Prepoznaju se po oznaci <b>▶ Video</b>.
 Vijesti iz posljednje dvije godine, najnovije prve; osvježava se svaki sat.</p>
 <details>
-<summary>Kako portal radi</summary>
+<summary><span aria-hidden="true">ℹ️</span> Kako portal radi</summary>
 <ul>
 <li><b>Izvori:</b> vijesti se skupljaju automatski sa stranica i YouTube kanala udruga, institucija i medija. Od izvora koji pišu i o drugim temama uzimamo samo vijesti o sluhu.
 Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. <a href="#izvori">Popis svih izvora&nbsp;↓</a></li>
@@ -247,7 +252,7 @@ Ako vaša stranica piše i o drugim temama, prenosimo samo vijesti o sluhu i glu
 <p class="note">Poruku dostavlja usluga Web3Forms. Ime, e-mail i poruku koristimo samo da vam odgovorimo.</p>
 </form>
 </section>
-<p>Zadnje osvježavanje: 14. 12. 2026. u 17:42 · <a href="feed.xml">RSS</a> · Ova stranica nema kolačića ni praćenja.
+<p>Zadnje osvježavanje: 14. 12. 2026. u 17:48 · <a href="feed.xml">RSS</a> · Ova stranica nema kolačića ni praćenja.
 Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez imena i e-maila); isključivanjem se briše.</p>
 </footer>
 </div>
