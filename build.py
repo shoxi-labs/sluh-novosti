@@ -259,7 +259,10 @@ def read_source(src: dict) -> list[dict]:
             if not m:
                 raise ValueError("ID YouTube kanala nije pronađen")
             url = f"https://www.youtube.com/feeds/videos.xml?channel_id={m.group(1)}"
-        return parse_feed(fetch(url))
+        entries = parse_feed(fetch(url))
+        for e in entries[:3]:
+            log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:70]} | {e['link']}")
+        return entries
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
