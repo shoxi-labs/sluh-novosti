@@ -1,14 +1,1 @@
-{
- "dlan": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-14T00:23+00:00",
-  "name": "Udruga DLAN - kazalište i kultura Gluhih",
-  "site": "https://www.dlan.hr/"
- },
- "eudy": {
-  "error": "<urlopen error [Errno 101] Network is unreachable>",
-  "fail_since": "2026-12-14T00:23+00:00",
-  "name": "EUDY - Europska unija gluhih mladih (engleski)",
-  "site": "https://eudy.info/"
- }
-}
+{}
