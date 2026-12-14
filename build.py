@@ -666,6 +666,11 @@ html {{ scroll-behavior:smooth; }}
 .found[hidden] {{ display:none; }}
 .empty {{ color:var(--muted); padding:2rem 0; grid-column:1 / -1; }}
 .empty[hidden] {{ display:none; }}
+#gore {{ position:fixed; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom)); z-index:20; width:52px; height:52px;
+  border-radius:50%; border:1px solid var(--line); background:var(--accent); color:var(--bg); font-size:1.6rem; line-height:1;
+  box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer; }}
+#gore[hidden] {{ display:none; }}
+@media (min-width: 1000px) {{ #gore {{ display:none; }} }}
 </style>
 </head>
 <body>
@@ -914,6 +919,20 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
   q.addEventListener('input', apply);
   q.addEventListener('keydown', function (ev) {{ if (ev.key === 'Escape') {{ q.value = ''; apply(); }} }});
   qClear.addEventListener('click', function () {{ q.value = ''; apply(); q.focus(); }});
+}})();
+</script>
+<button type="button" id="gore" hidden aria-label="Na vrh stranice" title="Na vrh stranice">↑</button>
+<script>
+/* Gumb "na vrh" na mobitelu - pojavi se nakon dužeg pomicanja prema dolje */
+(function () {{
+  var b = document.getElementById('gore');
+  var check = function () {{ b.hidden = window.scrollY < 2 * window.innerHeight; }};
+  window.addEventListener('scroll', check, {{ passive: true }});
+  b.addEventListener('click', function () {{
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({{ top: 0, behavior: smooth ? 'smooth' : 'auto' }});
+  }});
+  check();
 }})();
 </script>
 </body>
