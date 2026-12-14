@@ -6,7 +6,7 @@ Stranica prikazuje samo **naslov, kratak sažetak, datum, izvor i poveznicu**. C
 
 ## Kako radi
 
-1. GitHub Actions (`.github/workflows/update.yml`) svaka 2 sata pokrene `build.py`.
+1. GitHub Actions (`.github/workflows/update.yml`) svaki sat pokrene `build.py` (pokreće ga Cloudflare Worker, vidi `push/README.md`; GitHubovo zakazivanje je rezerva).
 2. `build.py` pročita izvore iz `sources.json`. Izvore koji pišu i o drugim temama (`"filter": true`) propušta samo kad vijest sadrži riječi iz `keywords.json`.
 3. Vijesti se čuvaju u `data/items.json`, do 2 godine unatrag i najviše 400 njih, pa ostaju i kad nestanu iz feeda izvora.
 4. Nastaju `docs/index.html` (stranica) i `docs/feed.xml` (vlastiti RSS), a GitHub Pages ih objavljuje.

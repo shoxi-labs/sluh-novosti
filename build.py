@@ -693,11 +693,12 @@ html {{ scroll-behavior:smooth; }}
 </header>
 <section class="intro" aria-label="O portalu">
 <p><b>Vijesti s drugih stranica, na jednom mjestu</b> - samo o sluhu: o gluhima, nagluhima i gluhoslijepima, o znakovnom jeziku i slušnim pomagalima. Cijeli tekst je uvijek na stranici izvora.
-Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaka 2 sata.</p>
+<b>Ima i videa:</b> pratimo YouTube kanale udruga, mnogi su na znakovnom jeziku. Prepoznaju se po oznaci <b>▶ Video</b>.
+Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaki sat.</p>
 <details>
 <summary>Kako portal radi</summary>
 <ul>
-<li><b>Izvori:</b> vijesti se skupljaju automatski sa stranica udruga, institucija i medija. Od izvora koji pišu i o drugim temama uzimamo samo vijesti o sluhu.
+<li><b>Izvori:</b> vijesti se skupljaju automatski sa stranica i YouTube kanala udruga, institucija i medija. Od izvora koji pišu i o drugim temama uzimamo samo vijesti o sluhu.
 Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. <a href="#izvori">Popis svih izvora&nbsp;↓</a></li>
 <li><b>Inkluzivni dodatak:</b> vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji. Od Grada Zagreba prenosimo i vijesti o gradskoj naknadi korisnicima doplatka za pomoć i njegu i osobne invalidnine.</li>
 <li><b>Starost vijesti:</b> udruge koje rijetko objavljuju mogu imati i najnoviju vijest staru nekoliko mjeseci.</li>
