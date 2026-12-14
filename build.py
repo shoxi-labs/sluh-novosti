@@ -318,7 +318,19 @@ def load_json(path: Path, default):
         return default
 
 
+TRACKING = re.compile(r"^(utm_\w+|fbclid|gclid|mc_\w+|ref|feature|si)$", re.I)
+
+
 def item_id(link: str, title: str) -> str:
+    """Oznaka vijesti iz poveznice. Parametri adrese ostaju (YouTube ?v=..., ?item=...), osim onih za praćenje."""
+    base, _, query = re.sub(r"#.*$", "", link.strip().lower()).partition("?")
+    params = [p for p in query.split("&") if p and not TRACKING.match(p.split("=")[0])]
+    key = (base + ("?" + "&".join(params) if params else "")) if base else title.lower()
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+
+
+def legacy_item_id(link: str, title: str) -> str:
+    """Stara oznaka (bez cijelog dijela adrese iza ?) - da postojeće vijesti ne postanu ponovno "nove"."""
     key = re.sub(r"[?#].*$", "", link.strip().lower()) or title.lower()
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
 
@@ -389,6 +401,9 @@ def main() -> int:
             title = e["title"]
             source_name = src.get("display", src["name"])
             iid = item_id(e["link"], title)
+            old_id = legacy_item_id(e["link"], title)
+            if iid not in items and old_id in items and items[old_id]["link"] == e["link"]:
+                items[iid] = dict(items.pop(old_id), id=iid)  # ista vijest, nova oznaka
             d = parse_date(e["date"]) or (parse_date(items[iid]["date"]) if iid in items else None) or now
             if d < cutoff:
                 continue
