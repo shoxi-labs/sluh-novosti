@@ -13,6 +13,32 @@
   "first_seen": "2026-12-11T09:48:13.327135+00:00"
  },
  {
+  "id": "99b20e43a4d3cd4f",
+  "title": "Svečano obilježeno 65 godina rada Poliklinike SUVAG i 30 godina Centra za umjetnu pužnicu",
+  "link": "https://www.suvag.hr/objave/svecano-obiljezeno-65-godina-rada-poliklinike-suvag-i-30-godina-centra-za-umjetnu-puznicu",
+  "date": "2026-12-15T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Poliklinika SUVAG",
+  "source_id": "suvag",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-15T09:23:11.325841+00:00"
+ },
+ {
+  "id": "b4c0b34aaa5a263d",
+  "title": "Središnji registar stanovništva SRS",
+  "link": "https://www.youtube.com/watch?v=ODOrQahgt8Y",
+  "date": "2026-12-15T09:03:11+00:00",
+  "excerpt": "",
+  "source": "Hrvatski savez gluhih i nagluhih (YouTube)",
+  "source_id": "yt-hsgn",
+  "category": "Udruge",
+  "region": "hr",
+  "video": true,
+  "first_seen": "2026-12-15T09:23:11.325841+00:00"
+ },
+ {
   "id": "37539f1f3afab280",
   "title": "U Dubrovniku istaknuta važnost uključivanja osoba s invaliditetom",
   "link": "https://in-portal.hr/u-dubrovniku-istaknuta-vaznost-ukljucivanja-osoba-s-invaliditetom/",
@@ -1582,6 +1608,19 @@
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
+  "id": "aaf939c95dd4f316",
+  "title": "V. zagrebački simpozij mentalnog zdravlja",
+  "link": "https://www.suvag.hr/objave/v-zagrebacki-simpozij-mentalnog-zdravlja-5-10-2026",
+  "date": "2026-10-05T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Poliklinika SUVAG",
+  "source_id": "suvag",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-15T09:23:11.325841+00:00"
+ },
+ {
   "id": "60d209b8353cdad2",
   "title": "Meeting of the Regional Secretariat for Asia",
   "link": "https://wfdeaf.org/meeting-of-the-regional-secretariat-for-asia/",
@@ -1866,6 +1905,19 @@
   "region": "eu",
   "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
+ },
+ {
+  "id": "4cf75b10d46a2ac8",
+  "title": "Obavijest roditeljima učenika OŠ Poliklinike SUVAG",
+  "link": "https://www.suvag.hr/objave/obavijest-roditeljima-ucenika-os-poliklinike-suvag",
+  "date": "2026-09-11T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Poliklinika SUVAG",
+  "source_id": "suvag",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-15T09:23:11.325841+00:00"
  },
  {
   "id": "5374e448ab9dd017",
@@ -2531,6 +2583,19 @@
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
+  "id": "a45e866a27f7aa72",
+  "title": "Rana intervencija",
+  "link": "https://www.suvag.hr/objave/rana-intervencija",
+  "date": "2026-06-25T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Poliklinika SUVAG",
+  "source_id": "suvag",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-15T09:23:11.325841+00:00"
+ },
+ {
   "id": "3f1144380f20a953",
   "title": "Prijem kod predsjednika Republike Hrvatske Zorana Milanovića",
   "link": "https://dodir.hr/prijem-kod-predsjednika-republike-hrvatske-zorana-milanovica/",
@@ -2659,6 +2724,19 @@
   "region": "eu",
   "video": false,
   "first_seen": "2026-12-09T17:17:11.634402+00:00"
+ },
+ {
+  "id": "599798bc5dfc0267",
+  "title": "Poliklinika SUVAG dobila stalni postav radova Nives Missoni",
+  "link": "https://www.suvag.hr/objave/poliklinika-suvag-dobila-stalni-postav-radova-nives-missoni",
+  "date": "2026-06-03T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Poliklinika SUVAG",
+  "source_id": "suvag",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-15T09:23:11.325841+00:00"
  },
  {
   "id": "71f4f8559959f671",
