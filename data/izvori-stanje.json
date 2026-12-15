@@ -1,4 +1,10 @@
 {
+ "edso": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-15T07:51+00:00",
+  "name": "EDSO - Europska sportska organizacija gluhih (engleski)",
+  "site": "https://edso.eu/news"
+ },
  "yt-dodir": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-15T07:23+00:00",
