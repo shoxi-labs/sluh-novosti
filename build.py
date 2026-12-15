@@ -711,6 +711,7 @@ Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaki sat.</p>
 <li><b>Izvori:</b> vijesti se skupljaju automatski sa stranica i YouTube kanala udruga, institucija i medija. Od izvora koji pišu i o drugim temama uzimamo samo vijesti o sluhu.
 Prikazuju se samo naslov i kratak sažetak; cijeli tekst je na stranici izvora. <a href="#izvori">Popis svih izvora&nbsp;↓</a></li>
 <li><b>Inkluzivni dodatak:</b> vijesti o inkluzivnom dodatku (izmjene, povećanja, isplate) pojavljuju se među ostalim vijestima, u kategorijama Prava i institucije i Mediji. Od Grada Zagreba prenosimo i vijesti o gradskoj naknadi korisnicima doplatka za pomoć i njegu i osobne invalidnine.</li>
+<li><b>Iskaznice i parkirališna karta:</b> prenosimo i vijesti o <a href="https://mosi.akd.hr/hr/eu-iskaznica" rel="noopener">Europskoj</a> i <a href="https://mosi.akd.hr/hr/nacionalna-iskaznica" rel="noopener">Nacionalnoj iskaznici za osobe s invaliditetom</a>, <a href="https://mosi.akd.hr/hr/parkiralisna-karta" rel="noopener">Europskoj parkirališnoj karti</a> i pogodnostima za osobe s invaliditetom (npr. cestarine), u kategoriji Prava i institucije.</li>
 <li><b>Starost vijesti:</b> udruge koje rijetko objavljuju mogu imati i najnoviju vijest staru nekoliko mjeseci.</li>
 <li><b>Što portal ne može pratiti:</b> objave na Facebooku i Instagramu, poruke u WhatsApp i Viber grupama, e-mail novosti
 i stranice bez popisa objava (RSS). Facebook ne dopušta automatsko preuzimanje objava, ni s javnih stranica udruga.

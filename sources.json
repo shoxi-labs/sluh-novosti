@@ -877,6 +877,39 @@
       "youtube": "https://www.youtube.com/@GluhaTelevizija",
       "filter": false,
       "enabled": true
+    },
+    {
+      "id": "in-portal-iskaznica",
+      "name": "IN portal (pretraga: iskaznica)",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=iskaznica",
+      "filter": "strict",
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
+    },
+    {
+      "id": "in-portal-parkiraliste",
+      "name": "IN portal (pretraga: parkirališna karta)",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=parkirali%C5%A1na%20karta",
+      "filter": "strict",
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
+    },
+    {
+      "id": "in-portal-cestarina",
+      "name": "IN portal (pretraga: cestarina)",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=cestarina",
+      "filter": "strict",
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom"
     }
   ]
 }

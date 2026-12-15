@@ -21,7 +21,8 @@
     "hearing",
     "cochlear",
     "sign language",
-    "inkluzivn\\w* dodat"
+    "inkluzivn\\w* dodat",
+    "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:iskaznic|parkirališn\\w* kart|cestarin|popust|oslobođ)"
   ],
   "exclude": [
     "sluh za (glazbu|muziku)",
@@ -50,6 +51,7 @@
     "\\bHZJ\\b",
     "tinitus",
     "deflimpij",
-    "inkluzivn\\w* dodat"
+    "inkluzivn\\w* dodat",
+    "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:iskaznic|parkirališn\\w* kart|cestarin|popust|oslobođ)"
   ]
 }
