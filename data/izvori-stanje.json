@@ -1,4 +1,10 @@
 {
+ "yt-dodir": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-15T07:23+00:00",
+  "name": "Savez Dodir (YouTube)",
+  "site": "https://www.youtube.com/user/udrugadodir"
+ },
  "yt-edso": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-15T06:23+00:00",
