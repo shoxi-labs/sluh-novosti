@@ -4,11 +4,5 @@
   "fail_since": "2026-12-15T07:51+00:00",
   "name": "EDSO - Europska sportska organizacija gluhih (engleski)",
   "site": "https://edso.eu/news"
- },
- "eudy": {
-  "error": "<urlopen error [Errno 101] Network is unreachable>",
-  "fail_since": "2026-12-15T10:23+00:00",
-  "name": "EUDY - Europska unija gluhih mladih (engleski)",
-  "site": "https://eudy.info/"
  }
 }
