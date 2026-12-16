@@ -1,0 +1,7 @@
+name: proba
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=L4080YaiJq0&format=json"

@@ -919,7 +919,7 @@
       "site": "https://www.youtube.com/channel/UCAouIThlTe-RbbWQNHVqvkA",
       "youtube": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAouIThlTe-RbbWQNHVqvkA",
       "filter": true,
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "yt-uginzz",
