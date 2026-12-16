@@ -861,6 +861,16 @@
       "enabled": true
     },
     {
+      "id": "kultura-svima",
+      "name": "Kultura svima (Filmaktiv, Rijeka)",
+      "category": "Kultura",
+      "region": "hr",
+      "site": "https://kulturasvima.filmsvima.com/",
+      "feed": "https://kulturasvima.filmsvima.com/feed/",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "yt-uginzz",
       "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
       "category": "Udruge",
