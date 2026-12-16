@@ -231,6 +231,27 @@
       "enabled": true
     },
     {
+      "id": "mirovina",
+      "name": "Mirovina.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.mirovina.hr/",
+      "feed": "https://www.mirovina.hr/feed/",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "mirovina-novosti",
+      "name": "Mirovina.hr (novosti)",
+      "display": "Mirovina.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://www.mirovina.hr/",
+      "feed": "https://www.mirovina.hr/rss/novosti",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "jutarnji",
       "name": "Jutarnji list",
       "category": "Mediji",
