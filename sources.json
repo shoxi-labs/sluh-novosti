@@ -922,6 +922,16 @@
       "enabled": false
     },
     {
+      "id": "yt-gkrijeka",
+      "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+      "category": "Kultura",
+      "region": "hr",
+      "site": "https://www.youtube.com/@GKRijeka",
+      "youtube": "https://www.youtube.com/@GKRijeka",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "yt-uginzz",
       "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
       "category": "Udruge",
