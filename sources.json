@@ -891,6 +891,16 @@
       "enabled": true
     },
     {
+      "id": "yt-filmsvima",
+      "name": "Film svima (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+      "category": "Kultura",
+      "region": "hr",
+      "site": "https://www.youtube.com/channel/UCAouIThlTe-RbbWQNHVqvkA",
+      "youtube": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAouIThlTe-RbbWQNHVqvkA",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "yt-uginzz",
       "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
       "category": "Udruge",
