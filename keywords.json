@@ -36,7 +36,9 @@
     "nijem\\w* ni gluh",
     "ni gluh",
     "gluv\\w* doba",
-    "gluv\\w* telefon"
+    "gluv\\w* telefon",
+    "glu[hv]\\w* (na|za) (\\w+ )?(zahtj|zahte|apel|upozor|poziv|kritik|molb|vapaj|pisanj|glas|problem|potreb|pitanj|prozivk|reakcij|upit)",
+    "(ostal|ostaj|ostat|ostan|okre)\\w* glu[hv]\\w* (na|za)\\b"
   ],
   "strict": [
     "\\bgluh(?!a[kč]|ić)",
