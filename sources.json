@@ -871,6 +871,26 @@
       "enabled": true
     },
     {
+      "id": "yt-filmaktiv",
+      "name": "Filmaktiv (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+      "category": "Kultura",
+      "region": "hr",
+      "site": "https://www.youtube.com/channel/UCSV1TuTVNPAwwJl3TCs5S-Q",
+      "youtube": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSV1TuTVNPAwwJl3TCs5S-Q",
+      "filter": true,
+      "enabled": true
+    },
+    {
+      "id": "yt-kulturasvima",
+      "name": "Kultura svima (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+      "category": "Kultura",
+      "region": "hr",
+      "site": "https://www.youtube.com/@Kulturasvima",
+      "youtube": "https://www.youtube.com/@Kulturasvima",
+      "filter": true,
+      "enabled": true
+    },
+    {
       "id": "yt-uginzz",
       "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
       "category": "Udruge",

@@ -51,6 +51,7 @@ JUNK_TITLE = re.compile(r"compress\.zlib|\.css\b|\.php\b|^\s*$", re.I)
 
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
+    "media": "http://search.yahoo.com/mrss/",
     "content": "http://purl.org/rss/1.0/modules/content/",
     "dc": "http://purl.org/dc/elements/1.1/",
 }
@@ -155,7 +156,8 @@ def parse_feed(raw: bytes) -> list[dict]:
                 "title": strip_html(text_of(e, "atom:title")),
                 "link": link,
                 "date": text_of(e, "atom:published") or text_of(e, "atom:updated"),
-                "summary": text_of(e, "atom:summary") or text_of(e, "atom:content"),
+                # YouTube opis videa je u media:group/media:description (treba ga filter)
+                "summary": text_of(e, "atom:summary") or text_of(e, "atom:content") or text_of(e, "media:group/media:description"),
                 "origin": "",
             })
     return out
@@ -397,6 +399,8 @@ def main() -> int:
             if any(re.search(p, e["title"], re.I) for p in src.get("exclude_keywords", ())):
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
             if src.get("filter") and not relevant(f"{e['title']} {summary} {e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):
+                if src.get("youtube"):
+                    log(f"[{src['id']}] preskočen video (nije o gluhima): {e['title'][:70]}")
                 continue
             title = e["title"]
             source_name = src.get("display", src["name"])
