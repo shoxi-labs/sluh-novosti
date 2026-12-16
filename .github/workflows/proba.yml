@@ -1,0 +1,19 @@
+name: proba
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import build, json, re
+          kw = json.load(open("keywords.json"))
+          for e in build.read_source({"id":"x","youtube":"https://www.youtube.com/@GKRijeka"}):
+              if "Mw4J4ltziX8" in e["link"] or "L4080YaiJq0" in e["link"]:
+                  t = e["title"] + " " + e["summary"]
+                  print("VIDEO", e["title"])
+                  for p in kw["include"]:
+                      for m in re.finditer(p, t, re.I):
+                          print("POGODAK", p, "->", repr(t[max(0,m.start()-80):m.end()+60]))
+          PY
