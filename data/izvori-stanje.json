@@ -17,12 +17,6 @@
   "name": "Savez Dodir",
   "site": "https://dodir.hr/"
  },
- "eudy": {
-  "error": "<urlopen error [Errno 101] Network is unreachable>",
-  "fail_since": "2026-12-16T00:23+00:00",
-  "name": "EUDY - Europska unija gluhih mladih (engleski)",
-  "site": "https://eudy.info/"
- },
  "hsgn": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-16T00:23+00:00",
