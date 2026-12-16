@@ -727,7 +727,7 @@
     {
       "id": "prevoditelji-hzj",
       "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
-      "category": "Udruge",
+      "category": "Obrazovanje",
       "region": "hr",
       "site": "https://www.prevoditeljihzj.eu/novosti/",
       "html_links": "prevoditeljihzj\\.eu/novosti/[^/?#]+/$",
