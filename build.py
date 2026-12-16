@@ -396,6 +396,8 @@ def main() -> int:
             if not e["title"] or not e["link"] or JUNK_TITLE.search(e["title"]):
                 continue
             summary = strip_html(e["summary"])
+            if src.get("skip_cyrillic") and re.search("[\u0400-\u04FF]", e["title"]):
+                continue  # samo vijesti na latinici
             if any(re.search(p, e["title"], re.I) for p in src.get("exclude_keywords", ())):
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
             if src.get("filter") and not relevant(f"{e['title']} {summary} {e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):

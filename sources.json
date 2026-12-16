@@ -715,6 +715,16 @@
       "html_fetch_text": true
     },
     {
+      "id": "uoos-vsz",
+      "name": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i Grada Vinkovaca",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://uoos-vsz.hr/",
+      "feed": "https://uoos-vsz.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "yt-hsgn",
       "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
       "category": "Udruge",
@@ -779,6 +789,17 @@
       "site": "https://zveza-gns.si/",
       "feed": "https://zveza-gns.si/feed/",
       "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "gogb",
+      "name": "Gradska organizacija gluvih Beograd (GOGB)",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://gogb.org.rs/novosti/",
+      "feed": "https://gogb.org.rs/feed/",
+      "filter": false,
+      "skip_cyrillic": true,
       "enabled": true
     },
     {
