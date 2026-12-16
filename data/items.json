@@ -130,6 +130,32 @@
   "first_seen": "2026-12-15T09:23:11.325841+00:00"
  },
  {
+  "id": "f29f79aea89c54a0",
+  "title": "Knjiga svima 2026: Zapetljana djevojčica u potrazi za riječima, Marijana Brcko",
+  "link": "https://www.youtube.com/watch?v=L4080YaiJq0",
+  "date": "2026-12-15T09:00:09+00:00",
+  "excerpt": "Knjiga svima 2026: Zapetljana djevojčica u potrazi za riječima, Marijana Brcko Piše: Marijana Brcko Crta: Martin Hrastić Izdavači zvučnog …",
+  "source": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "source_id": "yt-gkrijeka",
+  "category": "Kultura",
+  "region": "hr",
+  "video": true,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
+ },
+ {
+  "id": "ae8bcefcbab948ec",
+  "title": "Knjiga svima 2026: Kako mi je djed darovao šumu, Marijana Brcko",
+  "link": "https://www.youtube.com/watch?v=Mw4J4ltziX8",
+  "date": "2026-12-15T09:00:05+00:00",
+  "excerpt": "Knjiga svima 2026: Kako mi je djed darovao šumu, Marijana Brcko Piše: Marijana Brcko Crta: Martin Hrastić Izdavači zvučnog izdanja – …",
+  "source": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "source_id": "yt-gkrijeka",
+  "category": "Kultura",
+  "region": "hr",
+  "video": true,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
+ },
+ {
   "id": "37539f1f3afab280",
   "title": "U Dubrovniku istaknuta važnost uključivanja osoba s invaliditetom",
   "link": "https://in-portal.hr/u-dubrovniku-istaknuta-vaznost-ukljucivanja-osoba-s-invaliditetom/",
@@ -505,6 +531,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-08T02:10:50.526344+00:00"
+ },
+ {
+  "id": "1bcc8db515f390ee",
+  "title": "Skice za inkluziju, epizoda 26: Marijana Brcko o slikovnicama svima",
+  "link": "https://www.youtube.com/watch?v=Ey3Aw6ck4so",
+  "date": "2026-12-08T11:00:27+00:00",
+  "excerpt": "Nova epizoda emisije Skice za inkluziju, epizoda 26 donosi razgovor s Marijanom Brcko, iznimnom autoricom koja za sebe kaže da je to …",
+  "source": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "source_id": "yt-gkrijeka",
+  "category": "Kultura",
+  "region": "hr",
+  "video": true,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
  },
  {
   "id": "03a6d5ba53bac9c1",
@@ -1089,6 +1128,19 @@
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
  },
  {
+  "id": "f3ecc139e151aa04",
+  "title": "Prešli ste u višu razinu inkluzivnog? Retroaktivne isplate nema, evo što kažu iz Ministarstva",
+  "link": "https://www.mirovina.hr/novosti/vijesti/88949/presli-ste-u-visu-razinu-inkluzivnog-retroaktivne-isplate-nema-evo-sto-kazu-iz-ministarstva/vijest",
+  "date": "2026-11-19T16:06:00+00:00",
+  "excerpt": "Korisnicima inkluzivnog dodatka koji su prešli u višu razinu potpore više se ne isplaćuje razlika većeg iznosa za vrijeme čekanja rješenja.",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
+ },
+ {
   "id": "d3fd8994ed77358b",
   "title": "7th WFDYS Junior Camp",
   "link": "https://wfdeaf.org/7th-wfdys-junior-camp/",
@@ -1440,6 +1492,19 @@
   "first_seen": "2026-12-06T18:09:38.002784+00:00"
  },
  {
+  "id": "018aa37822afeebf",
+  "title": "Vještačenja za inkluzivni dodatak i invalidske mirovine: Neriješeno čak 45 posto zahtjeva",
+  "link": "https://www.mirovina.hr/novosti/vijesti/88551/vjestacenja-za-inkluzivni-dodatak-i-invalidske-mirovine-nerijeseno-cak-45-posto-zahtjeva/vijest",
+  "date": "2026-11-03T11:56:00+00:00",
+  "excerpt": "Lani je neriješeno 155.653 zahtjeva za vještačenje. Najlošije je s onima Zavoda za socijalni rad koji se mahom odnose na inkluzivni dodatak.",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
+ },
+ {
   "id": "20f0c077ab1b44a4",
   "title": "Nikola Zdrilić europski prvak!",
   "link": "https://www.deflimpijski.hr/nikola-zdrilic-europski-prvak/",
@@ -1645,6 +1710,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-07T06:33:14.913709+00:00"
+ },
+ {
+  "id": "47388353fe9a74ab",
+  "title": "Dodatnih 185 milijuna eura za inkluzivni dodatak: Pomoć više neće moći dobiti 'svatko'",
+  "link": "https://www.mirovina.hr/novosti/vijesti/87991/dodatnih-185-milijuna-eura-za-inkluzivni-dodatak-pomoc-vise-nece-moci-dobiti-svatko/vijest",
+  "date": "2026-10-13T12:57:00+00:00",
+  "excerpt": "Inkluzivni dodatak državu ove godine košta čak 18 posto više nego što je planirala Vlada. Ministar Ružić najavljuje postrožavanje kriterija.",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
  },
  {
   "id": "b58484f1029d9cdb",
@@ -1853,6 +1931,19 @@
   "region": "eu",
   "video": true,
   "first_seen": "2026-12-14T11:38:51.346998+00:00"
+ },
+ {
+  "id": "aa03b48d6703bea6",
+  "title": "Vlada krivo procijenila inkluzivni dodatak: Trošak ove godine prelazi milijardu eura",
+  "link": "https://www.mirovina.hr/novosti/vijesti/87491/vlada-krivo-procijenila-inkluzivni-dodatak-trosak-ove-godine-prelazi-milijardu-eura/vijest",
+  "date": "2026-09-25T10:54:00+00:00",
+  "excerpt": "Na inkluzivni dodatak Vlada je u prvoj polovici 2026. već potrošila 572 milijuna eura. Za 88,1 milijun eura je to više nego lani u istom …",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
  },
  {
   "id": "32d851a7104cc98f",
@@ -2440,6 +2531,19 @@
   "first_seen": "2026-12-14T13:10:50.957036+00:00"
  },
  {
+  "id": "6f20f1e58d257358",
+  "title": "Umirovljenica Vera (90): 'Čekam inkluzivni dodatak 17 mjeseci, ne znam kada ću na red'",
+  "link": "https://www.mirovina.hr/price/vijesti/85956/umirovljenica-vera-90-cekam-inkluzivni-dodatak-17-mjeseci-ne-znam-kada-cu-na-red/vijest",
+  "date": "2026-07-25T08:15:00+00:00",
+  "excerpt": "Umirovljenica Vera je zahtjev za inkluzivni dodatak predala prije 17 mjeseci. Voljela bi dobiti ono što joj pripada, kaže, jer puno ljudi …",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
+ },
+ {
   "id": "4687f5d918354cdd",
   "title": "Frontiers in Audiology and Otology: Where Science Meets Experience",
   "link": "https://ciicanet.org/2026/07/24/frontiers-in-audiology-and-otology-when-science-meets-experience/",
@@ -3012,6 +3116,19 @@
   "first_seen": "2026-12-09T23:05:13.198489+00:00"
  },
  {
+  "id": "918e6fa3f78ecd58",
+  "title": "Prelazi li inkluzivni dodatak iz socijale u zdravstvo: Pitali smo oba ministarstva",
+  "link": "https://www.mirovina.hr/novosti/vijesti/84302/prelazi-li-inkluzivni-dodatak-iz-socijale-u-zdravstvo-pitali-smo-oba-ministarstva/vijest",
+  "date": "2026-05-21T11:05:00+00:00",
+  "excerpt": "Ministarstva smo pitali kakav je njihov stav o premještanju i je li pokrenut dijalog. Razmotrili smo i neslužbene stavove iz resora …",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
+ },
+ {
   "id": "ae32f2a3bed9a6e4",
   "title": "European Deaf Ninepin Bowling Championship 2026",
   "link": "https://edso.eu/news/european-deaf-ninepin-bowling-championship-2026",
@@ -3049,6 +3166,19 @@
   "region": "eu",
   "video": false,
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
+ },
+ {
+  "id": "60b561c7d7bac1e7",
+  "title": "Socijalni radnici traže da se inkluzivni dodatak premjesti iz socijale: Evo što to znači",
+  "link": "https://www.mirovina.hr/novosti/vijesti/84064/socijalni-radnici-traze-da-se-inkluzivni-dodatak-premjesti-iz-socijale-evo-sto-to-znaci/vijest",
+  "date": "2026-05-13T13:01:00+00:00",
+  "excerpt": "Udruga Noviss predlaže da se inkluzivni dodatak makne iz sustava socijalne skrbi. Ministar Ružić razmotrit će njihov prijedlog.",
+  "source": "Mirovina.hr",
+  "source_id": "mirovina",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-16T14:28:42.208355+00:00"
  },
  {
   "id": "b884d4e6aaadd25e",
