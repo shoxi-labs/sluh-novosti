@@ -725,6 +725,17 @@
       "enabled": true
     },
     {
+      "id": "prevoditelji-hzj",
+      "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://www.prevoditeljihzj.eu/novosti/",
+      "html_links": "prevoditeljihzj\\.eu/novosti/[^/?#]+/$",
+      "html_need_date": true,
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "yt-hsgn",
       "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
       "category": "Udruge",

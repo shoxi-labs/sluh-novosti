@@ -191,6 +191,8 @@ def find_date(s: str) -> tuple[int, str]:
     budućnosti (to je obično rok, a ne datum objave): (mjesto u tekstu, ISO datum) ili (-1, "")."""
     found = []
     for m in HTML_DATE.finditer(s):
+        if re.search(r"[-–]\s?$", s[max(0, m.start() - 2):m.start()]):
+            continue  # "12.-13.9.2026." je raspon (događaj), a ne datum objave
         found.append((m.start(), int(m.group(3)), int(m.group(2)), int(m.group(1))))
     for m in HR_DATE.finditer(s):
         found.append((m.start(), int(m.group(3)), HR_MONTHS[m.group(2).lower()], int(m.group(1))))
@@ -220,9 +222,12 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
         link = urljoin(page_url, html.unescape(m.group(1)))
         inner = strip_html(m.group(2))
         dpos, date = find_date(inner)  # datum zna biti i unutar poveznice - naslov je tekst prije njega
-        title = inner[:dpos] if dpos >= 15 else EN_DATE.sub(" ", HTML_DATE.sub(" ", inner))
+        title = inner[:dpos] if dpos >= 15 else EN_DATE.sub(" ", HTML_DATE.sub(
+            lambda d: d.group(0) if re.search(r"[-–]\s?$", inner[max(0, d.start() - 2):d.start()]) else " ", inner))
         title = re.sub(r"\s+", " ", title).strip(" -|·")
         start = anchors[k - 1].end() if k else max(0, m.start() - 400)
+        if len(title) < 15 and k + 1 < len(anchors) and anchors[k + 1].group(1) == m.group(1):
+            continue  # npr. slika s poveznicom - naslov je u sljedećoj poveznici na isti članak
         if pat.search(link) and len(title) < 15:  # npr. "Pročitaj više" - naslov je u obližnjem <h2>/<h3>
             hs = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", text[start:m.end() + 300], re.I | re.S)
             title = strip_html(hs[-1]) if hs else title
