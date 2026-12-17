@@ -957,6 +957,8 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
   check();
 }})();
 </script>
+<!-- Cloudflare Web Analytics: samo broj posjeta, bez kolačića; statistiku vidi samo vlasnik -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}}'></script>
 </body>
 </html>
 """
