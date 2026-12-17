@@ -1,8 +1,8 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-17T12:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
+ "eudy": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-17T13:17+00:00",
+  "name": "EUDY - Europska unija gluhih mladih (engleski)",
+  "site": "https://eudy.info/"
  }
 }
