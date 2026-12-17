@@ -1,39 +1,15 @@
 {
- "yt-dodir": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-17T05:59+00:00",
-  "name": "Savez Dodir (YouTube)",
-  "site": "https://www.youtube.com/user/udrugadodir"
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-17T07:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
  },
  "yt-edso": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-17T05:59+00:00",
   "name": "EDSO - Europski sportski savez gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@edsodeaf"
- },
- "yt-filmaktiv": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-17T05:59+00:00",
-  "name": "Filmaktiv (YouTube, samo videi o gluhima i na znakovnom jeziku)",
-  "site": "https://www.youtube.com/channel/UCSV1TuTVNPAwwJl3TCs5S-Q"
- },
- "yt-gkrijeka": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-17T05:59+00:00",
-  "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
-  "site": "https://www.youtube.com/@GKRijeka"
- },
- "yt-gluhatv": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-17T05:59+00:00",
-  "name": "Gluha televizija (YouTube)",
-  "site": "https://www.youtube.com/@GluhaTelevizija"
- },
- "yt-hsgn": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-17T05:59+00:00",
-  "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
-  "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
  },
  "yt-kulturasvima": {
   "error": "HTTP Error 503: Service Unavailable",
@@ -52,11 +28,5 @@
   "fail_since": "2026-12-17T05:59+00:00",
   "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
- },
- "yt-zveza-gns": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-17T05:59+00:00",
-  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
-  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
  }
 }
