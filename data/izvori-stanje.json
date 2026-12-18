@@ -1,8 +1,8 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-18T14:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
+ "slava-raskaj": {
+  "error": "<urlopen error [Errno 111] Connection refused>",
+  "fail_since": "2026-12-18T14:40+00:00",
+  "name": "Centar Slava Raškaj Zagreb",
+  "site": "https://centar-sraskaj-zg.skole.hr/"
  }
 }
