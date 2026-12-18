@@ -1,0 +1,39 @@
+name: Proba prijevoda
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prevedi 12 vijesti
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          key = os.environ.get("DEEPL_API_KEY", "")
+          print("ključ postoji:", bool(key), "| besplatni:", key.endswith(":fx"))
+          src = {s["id"] for s in json.load(open("sources.json"))["sources"] if s.get("region") in ("eu", "regija") and s["id"] in
+                 {"efhoh","ciica","eud","edso","deaflympics","wfd","eudy","zveza-gns","rtvslo","yt-zveza-gns","yt-wfd","yt-edso"}}
+          items = [i for i in json.load(open("data/items.json")) if i.get("source_id") in src]
+          pick, seen = [], set()
+          for i in items:
+              if len(pick) < 12 and (i["source_id"] not in seen or len(seen) >= 8):
+                  pick.append(i); seen.add(i["source_id"])
+          texts = []
+          for i in pick: texts += [i["title"], i.get("excerpt") or "-"]
+          host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
+          req = urllib.request.Request(f"https://{host}/v2/translate", data=json.dumps({"text": texts, "target_lang": "HR"}).encode(),
+                headers={"Authorization": "DeepL-Auth-Key " + key, "Content-Type": "application/json"})
+          out = json.load(urllib.request.urlopen(req, timeout=60))["translations"]
+          for n, i in enumerate(pick):
+              t, e = out[2*n], out[2*n+1]
+              print("=" * 70)
+              print(f"[{i['source_id']}] jezik: {t['detected_source_language']}")
+              print("IZVORNIK:", i["title"]); print("PRIJEVOD:", t["text"])
+              print("  sažetak:", e["text"][:300])
+          u = urllib.request.Request(f"https://{host}/v2/usage", headers={"Authorization": "DeepL-Auth-Key " + key})
+          print("=" * 70); print("potrošnja:", json.load(urllib.request.urlopen(u, timeout=30)))
+          PY
