@@ -372,20 +372,29 @@ def translate_items(items: list[dict], sources: list[dict]) -> None:
     Ključ je u GitHub Secrets (DEEPL_API_KEY); bez ključa portal radi kao prije, samo bez prijevoda."""
     import os
     key = os.environ.get("DEEPL_API_KEY", "").strip()
-    ids = {s["id"] for s in sources if s.get("translate")}
-    todo = [i for i in items if i.get("source_id") in ids and not i.get("tr_title")][:DEEPL_MAX_PER_RUN]
+    # jezik izvora piše u sources.json ("translate": "EN" / "SL"); DeepL ga ne pogađa sam,
+    # jer kratke naslove zna krivo prepoznati (npr. engleski kao francuski ili wolof)
+    src_lang = {s["id"]: (s["translate"] if isinstance(s["translate"], str) else "EN").upper()
+                for s in sources if s.get("translate")}
+    for it in items:  # oznaka jezika uvijek prema izvoru (i za već prevedene vijesti)
+        lang = src_lang.get(it.get("source_id"))
+        if lang and it.get("tr_lang") not in (None, "HR", lang):
+            it["tr_lang"] = lang
+    todo = [i for i in items if i.get("source_id") in src_lang and not i.get("tr_title")][:DEEPL_MAX_PER_RUN]
     if not key or not todo:
         return
     host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
     done = 0
-    for n in range(0, len(todo), 25):  # 25 vijesti = 50 tekstova, najviše po jednom upitu
-        part = todo[n:n + 25]
+    for lang in sorted({src_lang[i["source_id"]] for i in todo}):
+      group = [i for i in todo if src_lang[i["source_id"]] == lang]
+      for n in range(0, len(group), 25):  # 25 vijesti = 50 tekstova, najviše po jednom upitu
+        part = group[n:n + 25]
         texts = []
         for it in part:
             texts += [it["title"], it.get("excerpt") or ""]
         req = urllib.request.Request(
             f"https://{host}/v2/translate", method="POST",
-            data=json.dumps({"text": texts, "target_lang": "HR"}).encode(),
+            data=json.dumps({"text": texts, "target_lang": "HR", "source_lang": lang}).encode(),
             headers={"Authorization": "DeepL-Auth-Key " + key, "Content-Type": "application/json",
                      "User-Agent": USER_AGENT})
         try:
@@ -393,12 +402,11 @@ def translate_items(items: list[dict], sources: list[dict]) -> None:
                 out = json.load(r)["translations"]
         except Exception as exc:  # npr. potrošen mjesečni limit - prijevod pričeka sljedeće osvježavanje
             log(f"[prijevod] greška: {exc}")
-            break
+            return
         for k, it in enumerate(part):
             t, e = out[2 * k], out[2 * k + 1]
-            lang = t.get("detected_source_language", "")
-            if lang in ("HR", "BS", "SR", ""):  # već je razumljivo - ne prevodi
-                it["tr_title"], it["tr_lang"] = it["title"], "HR"
+            if t["text"].strip() == it["title"].strip() and e["text"].strip() == (it.get("excerpt") or "").strip():
+                it["tr_title"], it["tr_lang"] = it["title"], "HR"  # prijevod je isti kao izvornik - bez tipke
                 continue
             it["tr_title"], it["tr_excerpt"], it["tr_lang"] = t["text"], e["text"], lang
             done += 1
