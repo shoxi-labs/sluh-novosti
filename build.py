@@ -422,7 +422,8 @@ def main() -> int:
 
     # "Gluh..." velikim slovom usred rečenice je prezime (Gluhov, Gluhak...), ne riječ o gluhima:
     # prije provjere se izbaci. Na početku naslova ili rečenice ("Gluhi sportaši...") ostaje.
-    surname = re.compile(r"([\w,;)\]])([ \t]+)Gluh\w*")
+    # Oblici pridjeva (Gluhih, Gluhe, Gluhoća, Gluhoslijepi...) ostaju, npr. "Udruga Gluhih".
+    surname = re.compile(r"([\w,;)\]])([ \t]+)Gluh(?!(?:a|e|i|o|u|og|oga|om|ome|oj|ih|im|ima)\b|oć|oslijep|onijem)\w*")
     def relevant(text: str, mode, extra=()) -> bool:
         text = surname.sub(r"\1\2", text)
         words = (strict if mode == "strict" else include) + [re.compile(p, re.I) for p in extra]
