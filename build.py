@@ -520,15 +520,19 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
     chips += chip(f'data-cat="" aria-pressed="{"false" if hr_default else "true"}"', "Sve", len(items))
     chips += "".join(cat_chip(c) for c in cats if c not in top)
     rows = []
+    SHARE_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                  'stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>'
+                  '<circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
     for it in items:
         rows.append(
             f'<article data-cat="{e(it["category"])}" data-region="{e(it.get("region", "hr"))}"'
             + (' data-video="1"' if it.get("video") else "")
             + (" hidden" if hr_default and it.get("region", "hr") != "hr" else "") + ">"
+            '<div class="mrow">'
             f'<p class="meta"><span class="cat">{e(it["category"])}</span> '
             + ('<span class="cat">▶ Video</span> ' if it.get("video") else "")
             + f'<time datetime="{e(it["date"])}">{hr_date(it["date"])}</time> · {e(it["source"])}'
-            + '</p>'
+            + '</p><button type="button" class="share" aria-label="Podijeli" title="Podijeli">' + SHARE_ICON + '</button></div>'
             f'<h2><a href="{e(it["link"])}" rel="noopener">{e(it["title"])}</a></h2>'
             + (f'<p>{e(it["excerpt"])}</p>' if it["excerpt"] else "")
             + "</article>"
@@ -634,6 +638,14 @@ article a {{ color:var(--accent); text-decoration:none; }}
 article a:hover, article a:focus {{ text-decoration:underline; }}
 article p {{ margin:.2rem 0; }}
 .meta {{ color:var(--muted); font-size:.9rem; }}
+.mrow {{ display:flex; align-items:flex-start; gap:.5rem; }}
+.mrow .meta {{ flex:1; min-width:0; }}
+.share {{ flex:none; width:38px; height:38px; margin-top:-.3rem; padding:0; border:1px solid var(--line); border-radius:50%;
+  background:var(--chip); color:var(--accent); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent; }}
+.share:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
+.share svg {{ width:18px; height:18px; }}
+.share.ok {{ color:#2a9d5c; border-color:#2a9d5c; }}
 .cat {{ display:inline-block; padding:0 .5rem; border-radius:4px; background:var(--chip); font-weight:600; }}
 footer {{ margin-top:2.5rem; padding-top:1.2rem; border-top:2px solid var(--line); color:var(--muted); font-size:.92rem; }}
 footer a {{ color:var(--accent); }}
@@ -941,6 +953,30 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
   q.addEventListener('input', apply);
   q.addEventListener('keydown', function (ev) {{ if (ev.key === 'Escape') {{ q.value = ''; apply(); }} }});
   qClear.addEventListener('click', function () {{ q.value = ''; apply(); q.focus(); }});
+
+  /* Podijeli: naslov i poveznica na članak. Na mobitelu izbornik za dijeljenje, na računalu kopiranje. */
+  var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  var copyText = function (t) {{
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try {{ document.execCommand('copy'); }} finally {{ document.body.removeChild(ta); }}
+    return Promise.resolve();
+  }};
+  document.querySelector('main').addEventListener('click', function (ev) {{
+    var b = ev.target.closest('.share'); if (!b) return;
+    var a = b.closest('article').querySelector('h2 a');
+    var title = a.textContent.trim(), url = a.href, msg = title + '\\n' + url;
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {{
+      navigator.share({{ text: msg }}).catch(function () {{}});
+      return;
+    }}
+    copyText(msg).then(function () {{
+      var old = b.innerHTML; b.innerHTML = ICON_OK; b.classList.add('ok');
+      b.setAttribute('aria-label', 'Poveznica kopirana'); b.title = 'Poveznica kopirana';
+      setTimeout(function () {{ b.innerHTML = old; b.classList.remove('ok'); b.setAttribute('aria-label', 'Podijeli'); b.title = 'Podijeli'; }}, 2000);
+    }}, function () {{ window.prompt('Kopirajte poveznicu:', url); }});
+  }});
 }})();
 </script>
 <button type="button" id="gore" hidden aria-label="Na vrh stranice" title="Na vrh stranice">↑</button>
