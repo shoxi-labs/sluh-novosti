@@ -32,9 +32,13 @@ jobs:
           python-version: "3.12"
 
       - name: Skupi vijesti i složi stranicu
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}   # strojni prijevod stranih vijesti
         run: python build.py
 
       - name: Spremi promjene
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: |
           if git diff --quiet -- data docs; then
             echo "Nema promjena."

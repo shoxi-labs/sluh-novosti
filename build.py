@@ -364,6 +364,47 @@ def write_health(status: list[dict], sources: list[dict], now: datetime) -> None
     HEALTH.write_text(json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
+DEEPL_MAX_PER_RUN = 150  # najviše vijesti po osvježavanju (prvi put ih je ~100, poslije nekoliko dnevno)
+
+
+def translate_items(items: list[dict], sources: list[dict]) -> None:
+    """Strojni prijevod naslova i sažetka stranih vijesti na hrvatski (DeepL), samo jednom po vijesti.
+    Ključ je u GitHub Secrets (DEEPL_API_KEY); bez ključa portal radi kao prije, samo bez prijevoda."""
+    import os
+    key = os.environ.get("DEEPL_API_KEY", "").strip()
+    ids = {s["id"] for s in sources if s.get("translate")}
+    todo = [i for i in items if i.get("source_id") in ids and not i.get("tr_title")][:DEEPL_MAX_PER_RUN]
+    if not key or not todo:
+        return
+    host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
+    done = 0
+    for n in range(0, len(todo), 25):  # 25 vijesti = 50 tekstova, najviše po jednom upitu
+        part = todo[n:n + 25]
+        texts = []
+        for it in part:
+            texts += [it["title"], it.get("excerpt") or ""]
+        req = urllib.request.Request(
+            f"https://{host}/v2/translate", method="POST",
+            data=json.dumps({"text": texts, "target_lang": "HR"}).encode(),
+            headers={"Authorization": "DeepL-Auth-Key " + key, "Content-Type": "application/json",
+                     "User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = json.load(r)["translations"]
+        except Exception as exc:  # npr. potrošen mjesečni limit - prijevod pričeka sljedeće osvježavanje
+            log(f"[prijevod] greška: {exc}")
+            break
+        for k, it in enumerate(part):
+            t, e = out[2 * k], out[2 * k + 1]
+            lang = t.get("detected_source_language", "")
+            if lang in ("HR", "BS", "SR", ""):  # već je razumljivo - ne prevodi
+                it["tr_title"], it["tr_lang"] = it["title"], "HR"
+                continue
+            it["tr_title"], it["tr_excerpt"], it["tr_lang"] = t["text"], e["text"], lang
+            done += 1
+    log(f"[prijevod] prevedeno vijesti: {done}")
+
+
 def main() -> int:
     sources = [s for s in load_json(ROOT / "sources.json", {})["sources"] if s.get("enabled", True)]
     kw = load_json(ROOT / "keywords.json", {"include": [], "exclude": []})
@@ -420,6 +461,7 @@ def main() -> int:
             if d < cutoff:
                 continue
             is_new = iid not in items
+            prev = items.get(iid, {})
             items[iid] = {
                 "id": iid,
                 "title": title,
@@ -431,8 +473,12 @@ def main() -> int:
                 "category": src["category"],
                 "region": src.get("region", "hr"),
                 "video": bool(src.get("youtube")),
-                "first_seen": items.get(iid, {}).get("first_seen", now.isoformat()),
+                "first_seen": prev.get("first_seen", now.isoformat()),
             }
+            if prev.get("tr_title") and prev.get("title") == title and prev.get("excerpt") == items[iid]["excerpt"]:
+                for k in ("tr_title", "tr_excerpt", "tr_lang"):  # prijevod ostaje dok se tekst ne promijeni
+                    if k in prev:
+                        items[iid][k] = prev[k]
             if is_new:
                 new += 1
                 # za obavijest: samo nove vijesti iz izvora koji je već bio praćen, i ne starije od 3 dana
@@ -453,6 +499,7 @@ def main() -> int:
         seen_titles.add(nt)
         unique.append(it)
     unique = unique[:MAX_ITEMS]
+    translate_items(unique, sources)
 
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(unique, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -525,23 +572,36 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
                   'stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>'
                   '<circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
     translate_ids = {s["id"] for s in sources if s.get("translate")}  # strani jezik (engleski, slovenski)
-    def translate_link(it: dict) -> str:
-        if it.get("source_id") not in translate_ids or it.get("video"):
+    LANG_FROM = {"EN": "s engleskog", "SL": "sa slovenskog", "DE": "s njemačkog", "FR": "s francuskog", "IT": "s talijanskog"}
+    def has_tr(it: dict) -> bool:
+        return it.get("source_id") in translate_ids and bool(it.get("tr_title")) and it.get("tr_lang") != "HR"
+    def tr_attrs(it: dict) -> str:
+        if not has_tr(it):
             return ""
-        url = "https://translate.google.com/translate?sl=auto&tl=hr&hl=hr&u=" + urllib.parse.quote(it["link"], safe="")
-        return f'<p class="tr"><a href="{e(url)}" target="_blank" rel="noopener nofollow">🌐 Prevedi na hrvatski</a></p>'
+        return (f' data-tr-t="{e(it["tr_title"])}" data-tr-e="{e(it.get("tr_excerpt", ""))}"'
+                f' data-tr-l="{e(LANG_FROM.get(it.get("tr_lang", ""), "sa stranog jezika"))}"')
+    def translate_link(it: dict) -> str:
+        if it.get("source_id") not in translate_ids or (it.get("tr_lang") == "HR"):
+            return ""
+        gurl = "https://translate.google.com/translate?sl=auto&tl=hr&hl=hr&u=" + urllib.parse.quote(it["link"], safe="")
+        full = "" if it.get("video") else f'<a class="trfull" href="{e(gurl)}" target="_blank" rel="noopener nofollow"' + (" hidden" if has_tr(it) else "") + '>Cijeli članak na hrvatskom ↗</a>'
+        if has_tr(it):  # prijevod je spreman - tipka zamijeni naslov i sažetak na mjestu
+            return f'<p class="tr"><button type="button" class="trb" aria-pressed="false">🌐 Prevedi na hrvatski</button>{full}</p>'
+        if it.get("video"):
+            return ""
+        return f'<p class="tr"><a href="{e(gurl)}" target="_blank" rel="noopener nofollow">🌐 Prevedi na hrvatski</a></p>'
     for it in items:
         rows.append(
             f'<article data-cat="{e(it["category"])}" data-region="{e(it.get("region", "hr"))}"'
             + (' data-video="1"' if it.get("video") else "")
-            + (" hidden" if hr_default and it.get("region", "hr") != "hr" else "") + ">"
+            + (" hidden" if hr_default and it.get("region", "hr") != "hr" else "") + tr_attrs(it) + ">"
             '<div class="mrow">'
             f'<p class="meta"><span class="cat">{e(it["category"])}</span> '
             + ('<span class="cat">▶ Video</span> ' if it.get("video") else "")
             + f'<time datetime="{e(it["date"])}">{hr_date(it["date"])}</time> · {e(it["source"])}'
             + '</p><button type="button" class="share" aria-label="Podijeli" title="Podijeli">' + SHARE_ICON + '</button></div>'
             f'<h2><a href="{e(it["link"])}" rel="noopener">{e(it["title"])}</a></h2>'
-            + (f'<p>{e(it["excerpt"])}</p>' if it["excerpt"] else "")
+            + (f'<p class="ex">{e(it["excerpt"])}</p>' if it["excerpt"] or has_tr(it) else "")
             + translate_link(it)
             + "</article>"
         )
@@ -650,6 +710,13 @@ article p {{ margin:.2rem 0; }}
 .mrow .meta {{ flex:1; min-width:0; }}
 .tr {{ margin-top:.45rem !important; font-size:.92rem; }}
 .tr a {{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }}
+.tr {{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; }}
+.trb {{ font:inherit; font-size:.9rem; font-weight:600; color:var(--accent); background:var(--chip); border:1px solid var(--line);
+  border-radius:999px; padding:.35rem .85rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }}
+.trb[aria-pressed="true"] {{ color:#2a9d5c; border-color:#2a9d5c; }}
+.trb:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
+.trnote {{ display:block; margin:-.15rem 0 .25rem; font-size:.82rem; color:var(--muted); }}
+.trnote[hidden], .trfull[hidden] {{ display:none; }}
 .share {{ flex:none; width:32px; height:32px; margin-top:-.15rem; padding:0; border:1px solid var(--line); border-radius:50%;
   background:var(--chip); color:var(--accent); cursor:pointer; display:flex; align-items:center; justify-content:center;
   -webkit-tap-highlight-color:transparent; }}
@@ -756,7 +823,7 @@ Ako vaša udruga objavljuje samo na Facebooku, objavite vijesti i na web stranic
 i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-upute">Upute kako se uključiti&nbsp;↓</a></li>
 <li><b>Obavijesti:</b> dodirnite <b>Obavijesti</b> i dopustite ih u pregledniku. Na iPhoneu i iPadu obavijesti rade samo kad stranicu prvo dodate na početni zaslon (<b>Dijeli</b> → <b>Dodaj na početni zaslon</b>) i otvorite je s te ikone.</li>
 <li><b>Podijeli:</b> ikona <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Podijeli" role="img"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> desno uz datum svake vijesti šalje naslov i poveznicu na članak (WhatsApp, Viber, e-mail…). Na računalu se poveznica kopira.</li>
-<li><b>Prijevod:</b> uz vijesti na stranom jeziku (engleski, slovenski) piše <b><span aria-hidden="true">🌐</span> Prevedi na hrvatski</b> - otvara cijeli članak preveden Google Prevoditeljem. Za YouTube videe prijevoda nema.</li>
+<li><b>Prijevod:</b> uz vijesti na stranom jeziku (engleski, slovenski) dodirnite <b><span aria-hidden="true">🌐</span> Prevedi na hrvatski</b> - naslov i sažetak pokažu se na hrvatskom (strojni prijevod), a <b>Prikaži izvornik</b> vraća izvorni tekst. <b>Cijeli članak na hrvatskom</b> otvara cijeli tekst u Google Prevoditelju. Kod YouTube videa prevode se samo naslov i opis, ne i sam video. Traženje nalazi i riječi iz prijevoda.</li>
 <li>Ako želite da vaš izvor dodamo ili uklonimo, <a href="#kontakt">javite se</a>.</li>
 </ul>
 </details>
@@ -824,7 +891,7 @@ Ako vaša stranica piše i o drugim temama, prenosimo samo vijesti o sluhu i glu
 </section>
 <p>Zadnje osvježavanje: {updated} · <a href="feed.xml">RSS</a> · Ova stranica nema kolačića i ne prati vas; broji se samo broj posjeta, bez podataka o posjetiteljima.
 Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez imena i e-maila); isključivanjem se briše.
-Poveznicu „Prevedi na hrvatski” uz strane vijesti otvara Google Prevoditelj, i to samo kad je sami kliknete.</p>
+Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš preglednik pri prevođenju ništa ne šalje; „Cijeli članak na hrvatskom” otvara Google Prevoditelj, i to samo kad ga sami kliknete.</p>
 </footer>
 </div>
 <script>
@@ -942,22 +1009,29 @@ Poveznicu „Prevedi na hrvatski” uz strane vijesti otvara Google Prevoditelj,
   /* mala slova i bez kvačica (č→c, đ→d...), da "cesto" nađe i "često" */
   var fold = function (t) {{ return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd'); }};
   /* bez teksta poveznice "Prevedi na hrvatski", da traženje "hrvatski" ne nađe sve strane vijesti */
-  var texts = Array.prototype.map.call(articles, function (a) {{ var t = a.querySelector('.tr'); return fold(a.textContent.replace(t ? t.textContent : '', '')); }});
+  var own = function (a) {{ var m = a.querySelector('.meta'), h = a.querySelector('h2'), x = a.querySelector('.ex');
+    return (m ? m.textContent : '') + ' ' + (h ? h.textContent : '') + ' ' + (x ? x.textContent : ''); }};
+  var texts = Array.prototype.map.call(articles, function (a) {{ return fold(own(a)); }});
+  /* hrvatski prijevod stranih vijesti - traženje "gluhi" nađe i "deaf" */
+  var trTexts = Array.prototype.map.call(articles, function (a) {{ return fold((a.getAttribute('data-tr-t') || '') + ' ' + (a.getAttribute('data-tr-e') || '')); }});
   var active = document.querySelector('nav button[aria-pressed="true"]') || buttons[0];
   var apply = function () {{
-    var words = fold(q.value).split(/\\s+/).filter(Boolean), shown = 0;
+    var words = fold(q.value).split(/\\s+/).filter(Boolean), shown = 0, viaTr = false;
     var cat = active.getAttribute('data-cat'), region = active.getAttribute('data-region'), video = active.hasAttribute('data-video');
     buttons.forEach(function (x) {{ x.setAttribute('aria-pressed', !words.length && x === active ? 'true' : 'false'); }});
     articles.forEach(function (a, i) {{
+      var inOwn = words.every(function (w) {{ return texts[i].indexOf(w) !== -1; }});
+      var inTr = !inOwn && trTexts[i].length > 1 && words.every(function (w) {{ return (texts[i] + ' ' + trTexts[i]).indexOf(w) !== -1; }});
+      if (words.length && inTr) viaTr = true;
       a.hidden = words.length
-        ? !words.every(function (w) {{ return texts[i].indexOf(w) !== -1; }})   /* traži u svim kategorijama */
+        ? !(inOwn || inTr)   /* traži u svim kategorijama */
         : (region ? (a.getAttribute('data-region') !== region || (video && !a.hasAttribute('data-video')))
                   : (!!cat && a.getAttribute('data-cat') !== cat));
       if (!a.hidden) shown++;
     }});
     qClear.hidden = !q.value;
     found.hidden = !words.length;
-    found.textContent = words.length ? (shown ? 'Pronađeno: ' + shown + ' (u svim kategorijama)' : '') : '';
+    found.textContent = words.length ? (shown ? 'Pronađeno: ' + shown + ' (u svim kategorijama' + (viaTr ? ', i u prijevodima' : '') + ')' : '') : '';
     emptyEl.textContent = words.length ? 'Nema vijesti za "' + q.value.trim() + '".' : emptyText;
     emptyEl.hidden = shown > 0;
   }};
@@ -967,6 +1041,24 @@ Poveznicu „Prevedi na hrvatski” uz strane vijesti otvara Google Prevoditelj,
   q.addEventListener('input', apply);
   q.addEventListener('keydown', function (ev) {{ if (ev.key === 'Escape') {{ q.value = ''; apply(); }} }});
   qClear.addEventListener('click', function () {{ q.value = ''; apply(); q.focus(); }});
+
+  /* Prevedi: naslov i sažetak strane vijesti na hrvatskom (strojni prijevod), drugi dodir vrati izvornik */
+  document.querySelector('main').addEventListener('click', function (ev) {{
+    var b = ev.target.closest('.trb'); if (!b) return;
+    var art = b.closest('article'), h = art.querySelector('h2 a'), x = art.querySelector('.ex'), full = art.querySelector('.trfull');
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    if (!art.hasAttribute('data-or-t')) {{ art.setAttribute('data-or-t', h.textContent); art.setAttribute('data-or-e', x ? x.textContent : ''); }}
+    h.textContent = art.getAttribute(on ? 'data-tr-t' : 'data-or-t');
+    if (x) x.textContent = art.getAttribute(on ? 'data-tr-e' : 'data-or-e');
+    var note = art.querySelector('.trnote');
+    if (on && !note) {{ note = document.createElement('span'); note.className = 'trnote';
+      note.textContent = '🌐 Strojni prijevod ' + art.getAttribute('data-tr-l'); h.parentNode.insertAdjacentElement('afterend', note); }}
+    if (note) note.hidden = !on;
+    h.lang = on ? 'hr' : '';
+    if (full) full.hidden = !on;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '↩ Prikaži izvornik' : '🌐 Prevedi na hrvatski';
+  }});
 
   /* Podijeli: naslov i poveznica na članak. Na mobitelu izbornik za dijeljenje, na računalu kopiranje. */
   var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
