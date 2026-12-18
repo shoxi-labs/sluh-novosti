@@ -1,8 +1,14 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-18T18:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
+ "eudy": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-18T18:59+00:00",
+  "name": "EUDY - Europska unija gluhih mladih (engleski)",
+  "site": "https://eudy.info/"
+ },
+ "slava-raskaj": {
+  "error": "HTTP Error 500: Internal Server Error",
+  "fail_since": "2026-12-18T18:59+00:00",
+  "name": "Centar Slava Raškaj Zagreb",
+  "site": "https://centar-sraskaj-zg.skole.hr/"
  }
 }
