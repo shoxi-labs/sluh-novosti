@@ -1,5 +1,5 @@
 {
-  "_napomena": "Regularni izrazi (bez obzira na velika i mala slova). Vijest prolazi ako naslov ili tekst sadrži barem jedan izraz iz 'include', a nijedan iz 'exclude'. \\b = početak riječi. Iza 'gluh' ne smije doći 'ak', 'ač', 'ić' ni 'ov' - to su prezimena (Gluhak, Gluhaković, Gluhačević, Gluhić, Gluhov). 'strict' se koristi za novinske portale (bez općenite riječi 'sluh', da ne prolaze izrazi poput 'imati sluha za'). 'inkluzivn... dodat...' je namjerna iznimka: inkluzivni dodatak se tiče i gluhih i nagluhih.",
+  "_napomena": "Regularni izrazi (bez obzira na velika i mala slova). Vijest prolazi ako naslov ili tekst sadrži barem jedan izraz iz 'include', a nijedan iz 'exclude'. \\b = početak riječi. Iza 'gluh' ne smije doći 'ak', 'ač', 'ić' ni 'ov' - to su prezimena (Gluhak, Gluhaković, Gluhačević, Gluhić, Gluhov). Uz to build.py izbaci svaku riječ 'Gluh...' napisanu velikim slovom usred rečenice (prezime), a na početku naslova ili rečenice ona vrijedi. 'strict' se koristi za novinske portale (bez općenite riječi 'sluh', da ne prolaze izrazi poput 'imati sluha za'). 'inkluzivn... dodat...' je namjerna iznimka: inkluzivni dodatak se tiče i gluhih i nagluhih.",
   "include": [
     "\\bgluh(?!a[kč]|ić|ov)",
     "\\bnagluh",

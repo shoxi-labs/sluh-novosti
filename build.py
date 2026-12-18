@@ -420,7 +420,11 @@ def main() -> int:
     strict = [re.compile(p, re.I) for p in kw.get("strict", kw["include"])]
     exclude = [re.compile(p, re.I) for p in kw.get("exclude", [])]
 
+    # "Gluh..." velikim slovom usred rečenice je prezime (Gluhov, Gluhak...), ne riječ o gluhima:
+    # prije provjere se izbaci. Na početku naslova ili rečenice ("Gluhi sportaši...") ostaje.
+    surname = re.compile(r"([\w,;)\]])([ \t]+)Gluh\w*")
     def relevant(text: str, mode, extra=()) -> bool:
+        text = surname.sub(r"\1\2", text)
         words = (strict if mode == "strict" else include) + [re.compile(p, re.I) for p in extra]
         return any(p.search(text) for p in words) and not any(p.search(text) for p in exclude)
 
@@ -455,7 +459,7 @@ def main() -> int:
                 continue  # samo vijesti na latinici
             if any(re.search(p, e["title"], re.I) for p in src.get("exclude_keywords", ())):
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
-            if src.get("filter") and not relevant(f"{e['title']} {summary} {e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):
+            if src.get("filter") and not relevant(f"{e['title']}\n{summary}\n{e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):
                 if src.get("youtube"):
                     log(f"[{src['id']}] preskočen video (nije o gluhima): {e['title'][:70]}")
                 continue
