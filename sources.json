@@ -1,5 +1,5 @@
 {
-  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom). extra_keywords = dodatni izrazi za filtar samo tog izvora (npr. gradske naknade). exclude_keywords = vijesti tog izvora koje se preskaču (po naslovu).",
+  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom). extra_keywords = dodatni izrazi za filtar samo tog izvora (npr. gradske naknade). exclude_keywords = vijesti tog izvora koje se preskaču (po naslovu). translate: true = uz vijesti piše poveznica „Prevedi na hrvatski” (Google Prevoditelj) - za izvore na stranom jeziku (ne za YouTube).",
   "sources": [
     {
       "id": "dodir",
@@ -667,7 +667,8 @@
       "site": "https://efhoh.org/",
       "feed": "https://efhoh.org/feed/",
       "filter": false,
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "ciica",
@@ -677,7 +678,8 @@
       "site": "https://ciicanet.org/",
       "feed": "https://ciicanet.org/feed/",
       "filter": false,
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "eud",
@@ -688,7 +690,8 @@
       "feed": "",
       "wp_api": "https://eud.eu/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt",
       "filter": false,
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "edso",
@@ -700,7 +703,8 @@
       "filter": false,
       "enabled": true,
       "html_links": "edso\\.eu/news/[^/?#]+",
-      "html_fetch_text": true
+      "html_fetch_text": true,
+      "translate": true
     },
     {
       "id": "deaflympics",
@@ -712,7 +716,8 @@
       "filter": false,
       "enabled": true,
       "html_links": "deaflympics\\.com/news/[^/?#]+",
-      "html_fetch_text": true
+      "html_fetch_text": true,
+      "translate": true
     },
     {
       "id": "uoos-vsz",
@@ -800,7 +805,8 @@
       "site": "https://zveza-gns.si/",
       "feed": "https://zveza-gns.si/feed/",
       "filter": false,
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "gogb",
@@ -821,7 +827,8 @@
       "site": "https://wfdeaf.org/",
       "wp_api": "https://wfdeaf.org/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt",
       "filter": false,
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "n1-rs",
@@ -901,7 +908,8 @@
         "naglušn",
         "polžev\\w* vsad"
       ],
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "eudy",
@@ -911,7 +919,8 @@
       "site": "https://eudy.info/",
       "feed": "https://eudy.info/feed/",
       "filter": false,
-      "enabled": true
+      "enabled": true,
+      "translate": true
     },
     {
       "id": "kultura-svima",

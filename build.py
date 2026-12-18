@@ -16,6 +16,7 @@ import json
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -523,6 +524,12 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
     SHARE_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
                   'stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>'
                   '<circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
+    translate_ids = {s["id"] for s in sources if s.get("translate")}  # strani jezik (engleski, slovenski)
+    def translate_link(it: dict) -> str:
+        if it.get("source_id") not in translate_ids or it.get("video"):
+            return ""
+        url = "https://translate.google.com/translate?sl=auto&tl=hr&hl=hr&u=" + urllib.parse.quote(it["link"], safe="")
+        return f'<p class="tr"><a href="{e(url)}" target="_blank" rel="noopener nofollow">🌐 Prevedi na hrvatski</a></p>'
     for it in items:
         rows.append(
             f'<article data-cat="{e(it["category"])}" data-region="{e(it.get("region", "hr"))}"'
@@ -535,6 +542,7 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
             + '</p><button type="button" class="share" aria-label="Podijeli" title="Podijeli">' + SHARE_ICON + '</button></div>'
             f'<h2><a href="{e(it["link"])}" rel="noopener">{e(it["title"])}</a></h2>'
             + (f'<p>{e(it["excerpt"])}</p>' if it["excerpt"] else "")
+            + translate_link(it)
             + "</article>"
         )
     src_cats = [c for c in CATEGORY_ORDER if any(s["category"] == c for s in sources)]
@@ -640,6 +648,8 @@ article p {{ margin:.2rem 0; }}
 .meta {{ color:var(--muted); font-size:.9rem; }}
 .mrow {{ display:flex; align-items:flex-start; gap:.5rem; }}
 .mrow .meta {{ flex:1; min-width:0; }}
+.tr {{ margin-top:.45rem !important; font-size:.92rem; }}
+.tr a {{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }}
 .share {{ flex:none; width:32px; height:32px; margin-top:-.15rem; padding:0; border:1px solid var(--line); border-radius:50%;
   background:var(--chip); color:var(--accent); cursor:pointer; display:flex; align-items:center; justify-content:center;
   -webkit-tap-highlight-color:transparent; }}
@@ -811,7 +821,8 @@ Ako vaša stranica piše i o drugim temama, prenosimo samo vijesti o sluhu i glu
 </form>
 </section>
 <p>Zadnje osvježavanje: {updated} · <a href="feed.xml">RSS</a> · Ova stranica nema kolačića i ne prati vas; broji se samo broj posjeta, bez podataka o posjetiteljima.
-Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez imena i e-maila); isključivanjem se briše.</p>
+Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez imena i e-maila); isključivanjem se briše.
+Poveznicu „Prevedi na hrvatski” uz strane vijesti otvara Google Prevoditelj, i to samo kad je sami kliknete.</p>
 </footer>
 </div>
 <script>
@@ -928,7 +939,8 @@ Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez ime
   var emptyEl = document.getElementById('empty'), emptyText = emptyEl.textContent;
   /* mala slova i bez kvačica (č→c, đ→d...), da "cesto" nađe i "često" */
   var fold = function (t) {{ return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd'); }};
-  var texts = Array.prototype.map.call(articles, function (a) {{ return fold(a.textContent); }});
+  /* bez teksta poveznice "Prevedi na hrvatski", da traženje "hrvatski" ne nađe sve strane vijesti */
+  var texts = Array.prototype.map.call(articles, function (a) {{ var t = a.querySelector('.tr'); return fold(a.textContent.replace(t ? t.textContent : '', '')); }});
   var active = document.querySelector('nav button[aria-pressed="true"]') || buttons[0];
   var apply = function () {{
     var words = fold(q.value).split(/\\s+/).filter(Boolean), shown = 0;
