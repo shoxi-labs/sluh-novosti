@@ -1,8 +1,1 @@
-{
- "rtvslo": {
-  "error": "IncompleteRead(15837 bytes read, 54 more expected)",
-  "fail_since": "2026-12-18T11:28+00:00",
-  "name": "RTV Slovenija",
-  "site": "https://www.rtvslo.si/"
- }
-}
+{}
