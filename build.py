@@ -729,7 +729,11 @@ article p {{ margin:.2rem 0; }}
 .trb[aria-pressed="true"] {{ color:var(--muted); font-weight:500; }}  /* prijevod je prikazan - tiha tipka */
 .trb:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
 .trnote {{ display:block; margin:-.15rem 0 .25rem; font-size:.82rem; color:var(--muted); }}
-.trnote[hidden], .trfull[hidden] {{ display:none; }}
+.trnote[hidden], .trfull[hidden], .trbar[hidden] {{ display:none; }}
+.trbar {{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; margin:0 0 .9rem; padding:.55rem .8rem;
+  border:1px solid var(--line); border-radius:12px; font-size:.88rem; color:var(--muted); }}
+.trbar button {{ font:inherit; font-weight:600; color:var(--accent); background:none; border:0; padding:0; cursor:pointer;
+  text-decoration:underline; text-underline-offset:3px; -webkit-tap-highlight-color:transparent; }}
 .share {{ flex:none; width:32px; height:32px; margin-top:-.15rem; padding:0; border:1px solid var(--line); border-radius:50%;
   background:var(--chip); color:var(--accent); cursor:pointer; display:flex; align-items:center; justify-content:center;
   -webkit-tap-highlight-color:transparent; }}
@@ -836,7 +840,7 @@ Ako vaša udruga objavljuje samo na Facebooku, objavite vijesti i na web stranic
 i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-upute">Upute kako se uključiti&nbsp;↓</a></li>
 <li><b>Obavijesti:</b> dodirnite <b>Obavijesti</b> i dopustite ih u pregledniku. Na iPhoneu i iPadu obavijesti rade samo kad stranicu prvo dodate na početni zaslon (<b>Dijeli</b> → <b>Dodaj na početni zaslon</b>) i otvorite je s te ikone.</li>
 <li><b>Podijeli:</b> ikona <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Podijeli" role="img"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> desno uz datum svake vijesti šalje naslov i poveznicu na članak (WhatsApp, Viber, e-mail…). Na računalu se poveznica kopira.</li>
-<li><b>Prijevod:</b> vijesti na stranom jeziku (engleski, slovenski) odmah su prevedene na hrvatski - naslov i sažetak, uz oznaku <b><span aria-hidden="true">🌐</span> Strojni prijevod</b>. Tipka <b>Prikaži izvornik</b> vraća izvorni tekst, a <b>Prevedi na hrvatski</b> opet prijevod. <b>Cijeli članak na hrvatskom</b> otvara cijeli tekst u Google Prevoditelju. Kod YouTube videa prevode se samo naslov i opis, ne i sam video. Traženje nalazi i riječi iz prijevoda.</li>
+<li><b>Prijevod:</b> vijesti na stranom jeziku (engleski, slovenski) odmah su prevedene na hrvatski - naslov i sažetak, uz oznaku <b><span aria-hidden="true">🌐</span> Strojni prijevod</b>. Tipka <b>Prikaži izvornik</b> vraća izvorni tekst, a <b>Prevedi na hrvatski</b> opet prijevod. Iznad popisa možete sve strane vijesti odjednom prebaciti u izvornik (<b>Prikaži sve izvornike</b>) - izbor se pamti. <b>Cijeli članak na hrvatskom</b> otvara cijeli tekst u Google Prevoditelju. Kod YouTube videa prevode se samo naslov i opis, ne i sam video. Traženje nalazi i riječi iz prijevoda.</li>
 <li>Ako želite da vaš izvor dodamo ili uklonimo, <a href="#kontakt">javite se</a>.</li>
 </ul>
 </details>
@@ -854,6 +858,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <a class="to-sources" href="#izvori">Izvori <span aria-hidden="true">↓</span></a>
 <a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
 <main>
+<p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
 {"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p>
 </main>
 </div>
@@ -1043,6 +1048,7 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
                   : (!!cat && a.getAttribute('data-cat') !== cat));
       if (!a.hidden) shown++;
     }});
+    if (window.trBar) window.trBar();
     qClear.hidden = !q.value;
     found.hidden = !words.length;
     found.textContent = words.length ? (shown ? 'Pronađeno: ' + shown + ' (u svim kategorijama' + (viaTr ? ', i u prijevodima' : '') + ')' : '') : '';
@@ -1057,10 +1063,9 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
   qClear.addEventListener('click', function () {{ q.value = ''; apply(); q.focus(); }});
 
   /* Strane vijesti prikazane su prevedene; tipka vrati izvornik, drugi dodir opet prijevod */
-  document.querySelector('main').addEventListener('click', function (ev) {{
-    var b = ev.target.closest('.trb'); if (!b) return;
-    var art = b.closest('article'), h = art.querySelector('h2 a'), x = art.querySelector('.ex'), full = art.querySelector('.trfull');
-    var on = b.getAttribute('aria-pressed') !== 'true';
+  var setTr = function (art, on) {{
+    var b = art.querySelector('.trb'), h = art.querySelector('h2 a'), x = art.querySelector('.ex'), full = art.querySelector('.trfull');
+    if (!b || !h) return;
     h.textContent = art.getAttribute(on ? 'data-tr-t' : 'data-or-t');
     if (x) x.textContent = art.getAttribute(on ? 'data-tr-e' : 'data-or-e');
     var note = art.querySelector('.trnote');
@@ -1071,7 +1076,28 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
     if (full) full.hidden = !on;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.textContent = on ? '↩ Prikaži izvornik' : '🌐 Prevedi na hrvatski';
+  }};
+  document.querySelector('main').addEventListener('click', function (ev) {{
+    var b = ev.target.closest('.trb'); if (!b) return;
+    setTr(b.closest('article'), b.getAttribute('aria-pressed') !== 'true');
   }});
+  /* Redak iznad popisa, samo kad se vide strane vijesti: sve prevedeno ili sve u izvorniku.
+     Izbor se pamti samo u pregledniku (localStorage), ne šalje se nikamo. */
+  var trArts = Array.prototype.filter.call(articles, function (a) {{ return a.hasAttribute('data-tr-t'); }});
+  var bar = document.getElementById('trbar'), barT = document.getElementById('trbar-t'), barB = document.getElementById('trbar-b');
+  var orig = false; try {{ orig = localStorage.getItem('izvornik') === '1'; }} catch (e) {{}}
+  var setAll = function () {{
+    trArts.forEach(function (a) {{ setTr(a, !orig); }});
+    barT.textContent = orig ? 'Strane vijesti prikazane su u izvorniku' : '🌐 Strane vijesti su strojno prevedene';
+    barB.textContent = orig ? '🌐 Prikaži sve prevedeno' : 'Prikaži sve izvornike';
+  }};
+  window.trBar = function () {{ bar.hidden = !trArts.some(function (a) {{ return !a.hidden; }}); }};
+  barB.addEventListener('click', function () {{
+    orig = !orig; setAll();
+    try {{ if (orig) localStorage.setItem('izvornik', '1'); else localStorage.removeItem('izvornik'); }} catch (e) {{}}
+  }});
+  if (orig) setAll();
+  window.trBar();
 
   /* Podijeli: naslov i poveznica na članak. Na mobitelu izbornik za dijeljenje, na računalu kopiranje. */
   var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
