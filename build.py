@@ -640,11 +640,11 @@ article p {{ margin:.2rem 0; }}
 .meta {{ color:var(--muted); font-size:.9rem; }}
 .mrow {{ display:flex; align-items:flex-start; gap:.5rem; }}
 .mrow .meta {{ flex:1; min-width:0; }}
-.share {{ flex:none; width:38px; height:38px; margin-top:-.3rem; padding:0; border:1px solid var(--line); border-radius:50%;
+.share {{ flex:none; width:32px; height:32px; margin-top:-.15rem; padding:0; border:1px solid var(--line); border-radius:50%;
   background:var(--chip); color:var(--accent); cursor:pointer; display:flex; align-items:center; justify-content:center;
   -webkit-tap-highlight-color:transparent; }}
 .share:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
-.share svg {{ width:18px; height:18px; }}
+.share svg {{ width:15px; height:15px; }}
 .share.ok {{ color:#2a9d5c; border-color:#2a9d5c; }}
 .cat {{ display:inline-block; padding:0 .5rem; border-radius:4px; background:var(--chip); font-weight:600; }}
 footer {{ margin-top:2.5rem; padding-top:1.2rem; border-top:2px solid var(--line); color:var(--muted); font-size:.92rem; }}
