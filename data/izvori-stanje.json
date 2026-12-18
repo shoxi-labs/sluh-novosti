@@ -1,1 +1,8 @@
-{}
+{
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-18T14:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ }
+}
