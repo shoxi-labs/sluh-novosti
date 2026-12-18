@@ -730,7 +730,7 @@ article p {{ margin:.2rem 0; }}
 .trb:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
 .trnote {{ display:block; margin:-.15rem 0 .25rem; font-size:.82rem; color:var(--muted); }}
 .trnote[hidden], .trfull[hidden], .trbar[hidden] {{ display:none; }}
-.trbar {{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; margin:0 0 .9rem; padding:.55rem .8rem;
+.trbar {{ grid-column:1 / -1; align-self:start; display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; margin:0 0 .9rem; padding:.55rem .8rem;
   border:1px solid var(--line); border-radius:12px; font-size:.88rem; color:var(--muted); }}
 .trbar button {{ font:inherit; font-weight:600; color:var(--accent); background:none; border:0; padding:0; cursor:pointer;
   text-decoration:underline; text-underline-offset:3px; -webkit-tap-highlight-color:transparent; }}
