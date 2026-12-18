@@ -1,1 +1,14 @@
-{}
+{
+ "eudy": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-18T05:23+00:00",
+  "name": "EUDY - Europska unija gluhih mladih (engleski)",
+  "site": "https://eudy.info/"
+ },
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-18T05:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ }
+}
