@@ -5499,18 +5499,5 @@
   "region": "hr",
   "video": true,
   "first_seen": "2026-12-14T13:10:50.957036+00:00"
- },
- {
-  "id": "10e3bed5c3311f90",
-  "title": "Novosti, Slava Raškaj Rijeka",
-  "link": "http://www.slava-raskaj-rijeka.hr/Home.aspx?PageName=Novosti&item=69",
-  "date": "2024-12-19T12:00:00+00:00",
-  "excerpt": "",
-  "source": "Centar Slava Raškaj Rijeka",
-  "source_id": "slava-raskaj-rijeka",
-  "category": "Obrazovanje",
-  "region": "hr",
-  "video": false,
-  "first_seen": "2026-12-09T21:01:26.771427+00:00"
  }
 ]
