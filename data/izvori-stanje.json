@@ -1,26 +1,8 @@
 {
- "eudy": {
-  "error": "HTTP Error 403: Forbidden",
-  "fail_since": "2026-12-19T07:23+00:00",
-  "name": "EUDY - Europska unija gluhih mladih (engleski)",
-  "site": "https://eudy.info/"
- },
- "yt-uginzz": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-19T05:22+00:00",
-  "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
-  "site": "https://www.youtube.com/@UGiNZ%C5%BD"
- },
- "yt-wfd": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-19T05:22+00:00",
-  "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
-  "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
- },
- "yt-zveza-gns": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-19T05:22+00:00",
-  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
-  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-19T08:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
  }
 }
