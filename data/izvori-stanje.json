@@ -1,14 +1,8 @@
 {
- "jutarnji": {
-  "error": "HTTP Error 502: Bad Gateway",
-  "fail_since": "2026-12-19T12:27+00:00",
-  "name": "Jutarnji list",
-  "site": "https://www.jutarnji.hr/"
- },
- "jutarnji-sport": {
-  "error": "HTTP Error 502: Bad Gateway",
-  "fail_since": "2026-12-19T12:27+00:00",
-  "name": "Jutarnji list (sport)",
-  "site": "https://www.jutarnji.hr/sportske"
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-19T13:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
  }
 }
