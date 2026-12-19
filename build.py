@@ -688,6 +688,14 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 .intro li {{ margin:.25rem 0; }}
 .intro a {{ color:var(--accent); font-weight:600; }}
 .ios-hint {{ margin:.8rem 0 0; padding:.7rem .9rem; border-radius:10px; background:var(--chip); font-size:.95rem; }}
+#ios-hint {{ border:2px solid var(--accent); color:var(--fg); }}
+#ios-hint p {{ margin:.2rem 0; color:inherit; }}
+#ios-hint ol {{ margin:.3rem 0 .4rem; padding-left:1.3rem; }}
+#ios-hint li {{ margin:.3rem 0; }}
+#ios-hint .ih-more {{ font-size:.85rem; color:var(--muted); }}
+#ios-hint ol[hidden], #ios-hint p[hidden] {{ display:none; }}
+#ih-close {{ margin-top:.5rem; font:inherit; font-weight:600; padding:.4rem 1rem; border-radius:999px; border:1px solid var(--line);
+  background:var(--bg); color:var(--accent); cursor:pointer; }}
 .ios-hint[hidden] {{ display:none; }}
 header p {{ margin:.3rem 0 0; color:var(--muted); }}
 .layout {{ display:grid; grid-template-columns:minmax(0, 1fr); gap:0 3rem; margin-top:1.4rem; }}
@@ -826,6 +834,23 @@ html {{ scroll-behavior:smooth; }}
 <button type="button" id="install" hidden>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Dodaj na početni zaslon</button>
 </div>
+<div class="ios-hint" id="ios-hint" role="region" aria-label="Kako dodati na početni zaslon" hidden>
+<p class="ih-t"><b>Kako dodati na početni zaslon</b></p>
+<ol id="ih-safari">
+<li>Dodirnite <b>Dijeli</b> <svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> - u Safariju je na dnu ekrana. Ako ga ne vidite, prvo dodirnite <b>⋯</b> (tri točke).</li>
+<li>Pomaknite popis prema dolje i odaberite <b>Dodaj na početni zaslon</b>.</li>
+<li>Dodirnite <b>Dodaj</b>. Ikona Sluh novosti pojavi se na početnom zaslonu.</li>
+</ol>
+<ol id="ih-chrome" hidden>
+<li>Dodirnite <b>Dijeli</b> <svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> gore desno, u adresnoj traci.</li>
+<li>Odaberite <b>Dodaj na početni zaslon</b> (ako ga nema, prvo <b>Više</b>).</li>
+<li>Dodirnite <b>Dodaj</b>.</li>
+</ol>
+<p id="ih-inapp" hidden>Stranica je otvorena unutar druge aplikacije (npr. Facebooka), a odande se ne može dodati na početni zaslon.
+Dodirnite <b>⋯</b> gore ili dolje desno i odaberite <b>Otvori u Safariju</b> (ili <b>Otvori u pregledniku</b>), pa ponovno dodirnite <b>Dodaj na početni zaslon</b>.</p>
+<p class="ih-more">Ako ste stranicu otvorili iz poruke (WhatsApp, Viber…) i ne vidite <b>Dodaj na početni zaslon</b>, otvorite je u Safariju: dodirnite ikonu kompasa ili <b>Otvori u Safariju</b>.</p>
+<button type="button" id="ih-close">U redu</button>
+</div>
 </header>
 <section class="intro" aria-label="O portalu">
 <p><b>Vijesti s drugih stranica, na jednom mjestu</b> - samo o sluhu: o gluhima, nagluhima i gluhoslijepima, o znakovnom jeziku i slušnim pomagalima. Cijeli tekst je uvijek na stranici izvora.
@@ -851,7 +876,6 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 </details>
 </section>
 <p class="ios-hint" id="push-msg" hidden></p>
-<p class="ios-hint" id="ios-hint" hidden>Na iPhoneu: dodirnite <b>Dijeli</b> (kvadrat sa strelicom) pa <b>Dodaj na početni zaslon</b>.</p>
 <div class="search" role="search">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input type="search" id="q" placeholder="Traži vijesti, npr. gluhi" aria-label="Traži vijesti" autocomplete="off" enterkeyhint="search">
@@ -967,10 +991,20 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
   }});
   installBtn.addEventListener('click', function () {{
     if (deferred) {{ deferred.prompt(); deferred.userChoice.then(function () {{ deferred = null; installBtn.hidden = true; }}); }}
-    else document.getElementById('ios-hint').hidden = false;
+    else {{
+      var ua = navigator.userAgent, hint = document.getElementById('ios-hint');
+      var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|LinkedInApp|Line[/]/.test(ua), other = /CriOS|FxiOS|EdgiOS/.test(ua);
+      document.getElementById('ih-inapp').hidden = !inApp;
+      document.getElementById('ih-safari').hidden = inApp || other;
+      document.getElementById('ih-chrome').hidden = inApp || !other;
+      hint.hidden = false; hint.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }});
+    }}
   }});
+  document.getElementById('ih-close').addEventListener('click', function () {{ document.getElementById('ios-hint').hidden = true; }});
   window.addEventListener('appinstalled', function () {{ installBtn.hidden = true; }});
-  if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) installBtn.hidden = false;
+  /* iPad se od iPadOS 13 predstavlja kao Mac - prepozna se po dodiru */
+  var appleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!standalone && appleMobile) installBtn.hidden = false;
 
   /* Obavijesti (Web Push) - bez e-maila i prijave: preglednik pita "Dopusti obavijesti?" */
   var PUSH_URL = {json.dumps(PUSH_WORKER_URL)};
@@ -988,7 +1022,7 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
   var post = function (path, sub) {{
     return fetch(PUSH_URL + path, {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ endpoint: sub.endpoint }}) }});
   }};
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isIOS = appleMobile;
   if (PUSH_URL && 'serviceWorker' in navigator && (('PushManager' in window) || isIOS)) {{
     pushBtn.hidden = false;
     if ('PushManager' in window) navigator.serviceWorker.ready.then(function (reg) {{
