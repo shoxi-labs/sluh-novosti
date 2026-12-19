@@ -1,16 +1,4 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-19T05:25+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
- },
- "yt-dodir": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-19T05:22+00:00",
-  "name": "Savez Dodir (YouTube)",
-  "site": "https://www.youtube.com/user/udrugadodir"
- },
  "yt-edso": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-19T05:22+00:00",
