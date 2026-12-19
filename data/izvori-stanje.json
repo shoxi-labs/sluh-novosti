@@ -1,9 +1,9 @@
 {
- "eudy": {
-  "error": "<urlopen error [Errno 101] Network is unreachable>",
-  "fail_since": "2026-12-19T04:23+00:00",
-  "name": "EUDY - Europska unija gluhih mladih (engleski)",
-  "site": "https://eudy.info/"
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-19T05:25+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
  },
  "yt-dodir": {
   "error": "HTTP Error 503: Service Unavailable",
@@ -28,6 +28,12 @@
   "fail_since": "2026-12-19T05:22+00:00",
   "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
   "site": "https://www.youtube.com/@GKRijeka"
+ },
+ "yt-gluhatv": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-19T05:25+00:00",
+  "name": "Gluha televizija (YouTube)",
+  "site": "https://www.youtube.com/@GluhaTelevizija"
  },
  "yt-hsgn": {
   "error": "HTTP Error 503: Service Unavailable",
