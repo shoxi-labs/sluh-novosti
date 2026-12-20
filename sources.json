@@ -142,6 +142,16 @@
       "enabled": true
     },
     {
+      "id": "uginbpz",
+      "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://uginbpz.hr/novosti/",
+      "feed": "https://uginbpz.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "uoos-bjelovar",
       "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
       "category": "Udruge",
