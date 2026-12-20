@@ -451,6 +451,14 @@ def main() -> int:
             log(f"[{src['id']}] greška: {exc}")
             status.append({"id": src["id"], "ok": False, "new": 0, "error": str(exc)[:300]})
             continue
+        # stranica se otvara, ali bez ijedne objave = vjerojatno promijenjena adresa ili izgled stranice
+        # (izvori koji su pretraga smiju biti prazni - tada jednostavno nema pogodaka)
+        if not entries and not re.search(r"[?&](s|q|search|query)=|pretraga|search", src.get("site", "") + " " + src.get("feed", ""), re.I) \
+                and "-pretraga" not in src["id"]:
+            log(f"[{src['id']}] greška: nijedna objava")
+            status.append({"id": src["id"], "ok": False, "new": 0,
+                           "error": "Stranica se otvara, ali na njoj nije pronađena nijedna objava (možda je promijenjena adresa ili izgled stranice)."})
+            continue
         new = 0
         for e in entries:
             if not e["title"] or not e["link"] or JUNK_TITLE.search(e["title"]):

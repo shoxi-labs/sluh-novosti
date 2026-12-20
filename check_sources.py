@@ -3,7 +3,8 @@
 Čita data/izvori-stanje.json (piše ga build.py) i na GitHubu:
 - otvori zapis (issue) "Izvor ne radi: ..." kad izvor ne radi DAYS dana zaredom,
 - zatvori ga sam kad izvor opet proradi.
-GitHub o novom zapisu šalje e-mail svima koji prate repozitorij (Watch).
+GitHub o novom zapisu šalje e-mail osobi kojoj je zapis dodijeljen (ALERT_ASSIGNEE, korisničko ime na GitHubu).
+TEST_ALERT=1: otvori i odmah zatvori probni zapis (provjera stiže li e-mail).
 Pokreće ga GitHub Actions (update.yml), uz GITHUB_TOKEN i GITHUB_REPOSITORY.
 """
 import json
@@ -19,6 +20,14 @@ LABEL = "izvor-ne-radi"
 HEALTH = Path(__file__).resolve().parent / "data" / "izvori-stanje.json"
 API = "https://api.github.com/repos/" + os.environ.get("GITHUB_REPOSITORY", "")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+ASSIGNEE = os.environ.get("ALERT_ASSIGNEE", "").strip()
+
+
+def open_issue(title: str, body: str) -> dict:
+    data = {"title": title, "body": body, "labels": [LABEL]}
+    if ASSIGNEE:
+        data["assignees"] = [ASSIGNEE]  # dodijeljeni dobije e-mail i kad ne prati repozitorij
+    return gh("POST", "/issues", data)
 
 
 def gh(method: str, path: str, body=None):
@@ -44,6 +53,11 @@ def main() -> int:
         gh("POST", "/labels", {"name": LABEL, "color": "d93f0b", "description": "Izvor vijesti ne radi"})
     except Exception:
         pass  # oznaka već postoji
+    if os.environ.get("TEST_ALERT") == "1":
+        iss = open_issue("Probno upozorenje: provjera izvora",
+                         "Ovo je samo proba - ako ste dobili e-mail, upozorenja o izvorima koji ne rade stižu. Zapis se zatvara sam.")
+        gh("PATCH", f"/issues/{iss['number']}", {"state": "closed", "state_reason": "completed"})
+        print(f"Probni zapis #{iss['number']} otvoren i zatvoren.")
     open_issues = gh("GET", f"/issues?state=open&labels={LABEL}&per_page=100") or []
     by_source = {}  # id izvora -> otvoreni zapis (id je skriven u tekstu zapisa)
     for iss in open_issues:
@@ -71,7 +85,7 @@ def main() -> int:
                 "- Otvorite stranicu izvora. Ako je samo privremeno nedostupna, ne treba ništa - zapis se zatvori sam kad izvor proradi.\n"
                 "- Ako je stranica premještena ili ugašena, javite to Claudeu: izvor se može popraviti (nova adresa) "
                 "ili isključiti u `sources.json` (`\"enabled\": false`).\n")
-        iss = gh("POST", "/issues", {"title": f"Izvor ne radi: {h['name']}", "body": body, "labels": [LABEL]})
+        iss = open_issue(f"Izvor ne radi: {h['name']}", body)
         print(f"Otvoren #{iss['number']} ({sid}).")
     print(f"Izvora koji ne rade: {len(health)}")
     return 0

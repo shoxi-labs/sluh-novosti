@@ -9,6 +9,10 @@ on:
         description: "Pošalji probnu obavijest"
         type: boolean
         default: false
+      test_alert:
+        description: "Pošalji probno upozorenje o izvoru (e-mail)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -61,6 +65,8 @@ jobs:
       - name: Provjeri izvore koji ne rade
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_ASSIGNEE: Ksorn   # komu stiže e-mail (korisničko ime na GitHubu)
+          TEST_ALERT: ${{ inputs.test_alert && '1' || '' }}
         run: python check_sources.py || echo "Provjera izvora nije uspjela - vijesti su svejedno osvježene."
 
       - name: Pošalji obavijesti
