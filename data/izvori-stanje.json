@@ -1,8 +1,20 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-20T14:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
+ "dlan": {
+  "error": "The read operation timed out",
+  "fail_since": "2026-12-20T19:58+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
+ "uginbpz": {
+  "error": "The read operation timed out",
+  "fail_since": "2026-12-20T19:58+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
+ },
+ "zveza-gns": {
+  "error": "<urlopen error [Errno 111] Connection refused>",
+  "fail_since": "2026-12-20T19:58+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (slovenski)",
+  "site": "https://zveza-gns.si/"
  }
 }
