@@ -1,8 +1,38 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-20T01:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
+ "yt-dodir": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-20T05:11+00:00",
+  "name": "Savez Dodir (YouTube)",
+  "site": "https://www.youtube.com/user/udrugadodir"
+ },
+ "yt-filmaktiv": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-20T05:11+00:00",
+  "name": "Filmaktiv (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/channel/UCSV1TuTVNPAwwJl3TCs5S-Q"
+ },
+ "yt-gkrijeka": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-20T05:11+00:00",
+  "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/@GKRijeka"
+ },
+ "yt-hsgn": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-20T05:11+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
+  "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
+ },
+ "yt-kulturasvima": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-20T05:11+00:00",
+  "name": "Kultura svima (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/@Kulturasvima"
+ },
+ "yt-uginzz": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-20T05:11+00:00",
+  "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
+  "site": "https://www.youtube.com/@UGiNZ%C5%BD"
  }
 }
