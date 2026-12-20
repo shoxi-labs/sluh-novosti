@@ -653,6 +653,19 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="canonical" href="{SITE_URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE_TITLE}">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:title" content="{SITE_TITLE} - {SITE_SUBTITLE}">
+<meta property="og:description" content="Sve vijesti o sluhu na jednom mjestu: udruge i savezi, prava, videi na znakovnom jeziku i strane vijesti prevedene na hrvatski.">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:image" content="{SITE_URL}icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Sluh novosti i natpis: Vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{SITE_TITLE}","url":"{SITE_URL}","inLanguage":"hr","description":"{SITE_SUBTITLE}. Vijesti udruga, ustanova i medija o sluhu na jednom mjestu."}}</script>
 <meta name="theme-color" content="#0b5c8a">
 <meta name="apple-mobile-web-app-title" content="Sluh novosti">
 <script>
