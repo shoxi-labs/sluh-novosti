@@ -29,6 +29,9 @@ def render(items: list[dict], sources: list[dict], now: datetime) -> str:
     used = len({i["source_id"] for i in items})
     d30 = (now - timedelta(days=30)).date().isoformat()
     used30 = len({i["source_id"] for i in items if i["date"][:10] >= d30})
+    nh = sum(1 for i in items if i.get("region") == "hr")
+    uh = len({i["source_id"] for i in items if i.get("region") == "hr"})
+    vh = sum(1 for i in items if i.get("video") and i.get("region") == "hr")
     od = min((i["date"][:10] for i in items), default=now.date().isoformat())
     od = "%d.\u00a0%d.\u00a0%s." % (int(od[8:]), int(od[5:7]), od[:4])
     do = "%d.\u00a0%d.\u00a0%d." % (now.day, now.month, now.year)
@@ -38,31 +41,32 @@ def render(items: list[dict], sources: list[dict], now: datetime) -> str:
         months.append("%d-%02d" % (y, m))
         y, m = (y - 1, 12) if m == 1 else (y, m - 1)
     months.reverse()
-    mc = collections.Counter(i["date"][:7] for i in items)
+    G = lambda i: "hr" if i.get("region") == "hr" else "st"
+    grp = {"hr": [i for i in items if G(i) == "hr"], "st": [i for i in items if G(i) == "st"]}
+    mc = {g: collections.Counter(i["date"][:7] for i in grp[g]) for g in grp}
     mon = [{"l": MN[int(k[5:]) - 1] + (" '" + k[2:4] if k.endswith("-01") or j == 0 else ""),
-            "f": MN[int(k[5:]) - 1] + " " + k[:4] + ".", "v": mc.get(k, 0)} for j, k in enumerate(months)]
-    cat = collections.Counter(i["category"] for i in items).most_common()
+            "f": MN[int(k[5:]) - 1] + " " + k[:4] + ".", "h": mc["hr"].get(k, 0), "s": mc["st"].get(k, 0),
+            "v": mc["hr"].get(k, 0) + mc["st"].get(k, 0)} for j, k in enumerate(months)]
     names = {x["id"]: x["name"] for x in sources}
     org = lambda i: re.sub(r"\s*\([^)]*\)$", "", names.get(i["source_id"], i["source"]))
-    src = collections.Counter(org(i) for i in items).most_common(10)
-    bycat = {}
-    for i in items:
-        bycat.setdefault(i["category"], collections.Counter())[org(i)] += 1
-    top = []
-    for k, p in TEME.items():
-        top.append((k, sum(1 for i in items if re.search(
-            p, (i.get("tr_title") or i["title"]) + " " + (i.get("tr_excerpt") or i.get("excerpt", "")), re.I))))
-    top.sort(key=lambda a: -a[1])
-    data = {"mon": mon, "cat": [{"l": a, "v": b} for a, b in cat], "src": [{"l": a, "v": b} for a, b in src],
-            "top": [{"l": a, "v": b} for a, b in top],
-            "pc": {c: [{"l": a, "v": b} for a, b in bycat[c].most_common()] for c, _ in cat}}
+    rows = lambda pairs: [{"l": a, "v": b} for a, b in pairs]
+    txt = lambda i: (i.get("tr_title") or i["title"]) + " " + (i.get("tr_excerpt") or i.get("excerpt", ""))
+    data = {"mon": mon}
+    for g, its in grp.items():
+        cat = collections.Counter(i["category"] for i in its).most_common()
+        bycat = {}
+        for i in its:
+            bycat.setdefault(i["category"], collections.Counter())[org(i)] += 1
+        top = sorted(((k, sum(1 for i in its if re.search(p, txt(i), re.I))) for k, p in TEME.items()), key=lambda a: -a[1])
+        data[g] = {"n": len(its), "cat": rows(cat), "src": rows(collections.Counter(org(i) for i in its).most_common(10)),
+                   "top": rows(top), "pc": {c: rows(bycat[c].most_common()) for c, _ in cat}}
     pct = lambda a: str(round(100 * a / n)) if n else "0"
-    rep = {"@N@": str(n), "@SA@": str(enabled), "@S30@": str(used30), "@S@": str(used), "@OD@": od, "@RAZ@": raz, "@M12@": "",
+    rep = {"@N@": str(n), "@SA@": str(enabled), "@S30@": str(used30), "@S@": str(used), "@OD@": od, "@RAZ@": raz, "@NH@": str(nh), "@NS@": str(n - nh), "@UH@": str(uh), "@US@": str(used - uh), "@VH@": str(vh), "@VS@": str(video - vh), "@M12@": "",
            "@VP@": pct(video), "@V@": str(video), "@TP@": pct(tr), "@T@": str(tr),
            "@DATA@": json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}
     out = TEMPLATE
     rep["@M12@"] = MF[int(months[0][5:]) - 1] + " " + months[0][:4] + ". – " + MF[int(months[-1][5:]) - 1] + " " + months[-1][:4] + "."
-    for k in ["@RAZ@", "@M12@", "@N@", "@SA@", "@S30@", "@S@", "@OD@", "@VP@", "@V@", "@TP@", "@T@", "@DATA@"]:
+    for k in ["@NH@", "@NS@", "@UH@", "@US@", "@VH@", "@VS@", "@RAZ@", "@M12@", "@N@", "@SA@", "@S30@", "@S@", "@OD@", "@VP@", "@V@", "@TP@", "@T@", "@DATA@"]:
         out = out.replace(k, rep[k])
     return out
 
@@ -88,6 +92,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 </script>
 <style>
 :root { --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5b5b63; --line:#e3e0d8; --accent:#0b5c8a; --chip:#eef3f6; --bar:#0b5c8a; --grid:#e8e5de; color-scheme:light; }
+:root { --bh:#0b5c8a; --bs:#c2560f; }
+:root[data-theme="dark"] { --bh:#5aa9d6; --bs:#f0a05a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bh:#5aa9d6; --bs:#f0a05a; } }
 :root[data-theme="dark"] { --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; --bar:#5aa9d6; --grid:#2a2d31; color-scheme:dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; --bar:#5aa9d6; --grid:#2a2d31; color-scheme:dark; } }
 * { box-sizing:border-box; }
@@ -118,8 +125,14 @@ details { margin-top:.6rem; font-size:.88rem; } summary { cursor:pointer; color:
 table { border-collapse:collapse; margin-top:.4rem; } td, th { padding:.15rem .7rem .15rem 0; text-align:left; } td+td { text-align:right; }
 .period { margin:.2rem 0 1rem; padding:.6rem .8rem; border-left:4px solid var(--accent); background:var(--chip); border-radius:6px; }
 .period small { color:var(--muted); }
+.split { display:grid; grid-template-columns:1fr; gap:1.2rem 2.5rem; } @media (min-width: 900px) { .split { grid-template-columns:1fr 1fr; } }
+.split h3, h3.grp { margin:0 0 .5rem; font-size:1.02rem; } h3.grp { font-size:1.12rem; color:var(--accent); margin:1.2rem 0 .7rem; padding-top:.8rem; border-top:1px solid var(--line); } h3.grp:first-of-type { border-top:0; padding-top:0; margin-top:.2rem; }
+.legend { display:flex; gap:1.2rem; flex-wrap:wrap; margin:-.4rem 0 .7rem; font-size:.9rem; } .legend span { display:inline-flex; align-items:center; gap:.4rem; }
+.legend i { width:14px; height:14px; border-radius:3px; display:inline-block; } .kh { background:var(--bh); } .ks { background:var(--bs); }
+.cols .c i.sh { background:var(--bh); border-radius:0; } .cols .c i.ss { background:var(--bs); border-radius:4px 4px 0 0; margin-bottom:2px; }
+.tile b.in { display:inline; font-size:1rem; color:var(--fg); }
 .note { color:var(--muted); font-size:.85rem; margin:.6rem 0 0; }
-@media (max-width: 600px) { #src .hb { grid-template-columns:1fr; gap:.1rem; } #src .hb .t { white-space:normal; margin-top:.4rem; } }
+@media (max-width: 600px) { .src .hb { grid-template-columns:1fr; gap:.1rem; } .src .hb .t { white-space:normal; margin-top:.4rem; } }
 .pcgrid { display:grid; grid-template-columns:1fr; gap:1.4rem 2.5rem; }
 @media (min-width: 900px) { .pcgrid { grid-template-columns:1fr 1fr; } }
 .pcc h3 { margin:0; font-size:1.02rem; } .pcc .sub { margin:0 0 .5rem; }
@@ -133,19 +146,19 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <p class="lead">Što portal prenosi: koliko vijesti, o čemu i odakle. Računa se iz vijesti koje su na portalu (najviše 2 godine unatrag) i osvježava se zajedno s vijestima.</p>
 <p class="period">Razdoblje: <b>@RAZ@</b><br><small>Sve brojke vrijede za ovo razdoblje, osim grafikona po mjesecima (zadnjih 12 mjeseci).</small></p>
 <div class="tiles">
-<div class="tile"><b>@N@</b><span>vijesti na portalu (@RAZ@)</span></div>
-<div class="tile"><b>@S@ <small>od @SA@</small></b><span>izvora dalo je barem jednu vijest (@RAZ@), od toga @S30@ u zadnjih 30 dana</span></div>
-<div class="tile"><b>@V@</b><span>videa (@VP@ %, @RAZ@), većinom na znakovnom jeziku</span></div>
-<div class="tile"><b>@T@</b><span>stranih vijesti prevedenih na hrvatski (@TP@ %, @RAZ@)</span></div>
+<div class="tile"><b>@N@</b><span>vijesti na portalu: <b class="in">@NH@</b> iz Hrvatske, <b class="in">@NS@</b> stranih</span></div>
+<div class="tile"><b>@S@ <small>od @SA@</small></b><span>izvora dalo je barem jednu vijest, od toga @S30@ u zadnjih 30 dana. Hrvatskih izvora @UH@, stranih @US@.</span></div>
+<div class="tile"><b>@V@</b><span>videa (@VP@ %), većinom na znakovnom jeziku: @VH@ hrvatskih, @VS@ stranih</span></div>
+<div class="tile"><b>@T@</b><span>stranih vijesti prevedenih na hrvatski (@TP@ %)</span></div>
 </div>
 <div class="cards">
-<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: @M12@</p><div id="mon"></div>
+<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: @M12@</p><p class="legend"><span><i class="kh"></i>Hrvatska</span><span><i class="ks"></i>Strano (regija i Europa)</span></p><div id="mon"></div>
 <p class="note">Rast od jeseni 2026. dijelom je zato što je portal tada dobio puno novih izvora, a ne samo zato što se više događalo.</p></section>
-<section class="card"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, @RAZ@</p><div id="cat"></div></section>
-<section class="card"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), @RAZ@</p><div id="top"></div></section>
+<section class="card wide"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="cat-hr"></div></div><div><h3>Strano (regija i Europa)</h3><div id="cat-st"></div></div></div></section>
+<section class="card wide"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="top-hr"></div></div><div><h3>Strano (regija i Europa)</h3><div id="top-st"></div></div></div></section>
 <section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Svi izvori u svakoj kategoriji, od najviše vijesti prema najmanje, @RAZ@</p>
-<div class="pcgrid" id="pc"></div></section>
-<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), @RAZ@</p><div id="src"></div></section>
+<h3 class="grp">Hrvatska</h3><div class="pcgrid" id="pc-hr"></div><h3 class="grp">Strano (regija i Europa)</h3><div class="pcgrid" id="pc-st"></div></section>
+<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="src-hr" class="src"></div></div><div><h3>Strano (regija i Europa)</h3><div id="src-st" class="src"></div></div></div></section>
 </div>
 <footer><p>Ova stranica ne broji posjetitelje i nema kolačića - brojke su samo o vijestima.</p></footer>
 </div><div id="tip" role="tooltip"></div>
@@ -164,10 +177,11 @@ function table(rows, h) { return '<details><summary>Prikaži kao tablicu</summar
   var box = document.getElementById('mon'), max = Math.max.apply(null, D.mon.map(function (r) { return r.v; }));
   var c = document.createElement('div'); c.className = 'cols';
   D.mon.forEach(function (r, k) { var d = document.createElement('div'); d.className = 'c hover';
-    d.innerHTML = (k === D.mon.length - 1 || r.v === max ? '<em>' + r.v + '</em>' : '') + '<i style="height:' + (100 * r.v / max) + '%"></i>';
-    d.setAttribute('aria-label', r.f + ': ' + r.v + ' vijesti'); hover(d, r.f + ': ' + r.v + ' vijesti'); c.appendChild(d); });
+    var lab = r.f + ': ' + r.v + ' vijesti (Hrvatska ' + r.h + ', strano ' + r.s + ')';
+    d.innerHTML = (k === D.mon.length - 1 || r.v === max ? '<em>' + r.v + '</em>' : '') + (r.s ? '<i class="ss" style="height:calc(' + (100 * r.s / max) + '% - 2px)"></i>' : '') + '<i class="sh" style="height:' + (100 * r.h / max) + '%"></i>';
+    d.setAttribute('aria-label', lab); hover(d, lab); c.appendChild(d); });
   box.appendChild(c);
-  box.insertAdjacentHTML('beforeend', '<div class="xl">' + D.mon.map(function (r) { return '<span>' + esc(r.l) + '</span>'; }).join('') + '</div>' + table(D.mon, 'Mjesec'));
+  box.insertAdjacentHTML('beforeend', '<div class="xl">' + D.mon.map(function (r) { return '<span>' + esc(r.l) + '</span>'; }).join('') + '</div>' + '<details><summary>Prikaži kao tablicu</summary><table><tr><th>Mjesec</th><th>Hrvatska</th><th>Strano</th><th>Ukupno</th></tr>' + D.mon.map(function (r) { return '<tr><td>' + esc(r.f) + '</td><td>' + r.h + '</td><td>' + r.s + '</td><td>' + r.v + '</td></tr>'; }).join('') + '</table></details>');
 })();
 function hbars(id, rows, h) {
   var box = document.getElementById(id), max = Math.max.apply(null, rows.map(function (r) { return r.v; })), g = document.createElement('div'); g.className = 'hb';
@@ -176,15 +190,15 @@ function hbars(id, rows, h) {
     hover(b, r.l + ': ' + r.v + ' vijesti'); g.appendChild(t); g.appendChild(b); });
   box.appendChild(g); box.insertAdjacentHTML('beforeend', table(rows, h));
 }
-hbars('cat', D.cat, 'Kategorija'); hbars('top', D.top, 'Tema'); hbars('src', D.src, 'Izvor');
-(function () {
-var C = D.pc, box = document.getElementById('pc');
+['hr', 'st'].forEach(function (g) {
+hbars('cat-' + g, D[g].cat, 'Kategorija'); hbars('top-' + g, D[g].top, 'Tema'); hbars('src-' + g, D[g].src, 'Izvor');
+var C = D[g].pc, box = document.getElementById('pc-' + g);
 Object.keys(C).forEach(function (c, k) {
   var rows = C[c], n = rows.reduce(function (a, r) { return a + r.v; }, 0), d = document.createElement('div');
-  d.className = 'pcc'; d.id = 'pc' + k;
+  d.className = 'pcc'; d.id = 'pc' + g + k;
   d.innerHTML = '<h3>' + esc(c) + '</h3><p class="sub">' + n + ' vijesti od ' + rows.length + ' izvora</p>';
   box.appendChild(d); hbars(d.id, rows, 'Izvor');
 });
-})();
+});
 </script></body></html>
 """
