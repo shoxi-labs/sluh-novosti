@@ -1,5 +1,34 @@
 [
  {
+  "id": "9b0eb72c6db08c85",
+  "title": "Več priložnosti v športu gluhih",
+  "link": "https://www.youtube.com/watch?v=-iPi3ZoFr2o",
+  "date": "2026-12-21T09:04:28+00:00",
+  "excerpt": "Bodo športni programi za gluhe končno bolj dostopni? Športna zveza gluhih Slovenije je v začetku decembra pripravila izobraževalno …",
+  "source": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "source_id": "yt-zveza-gns",
+  "category": "Regija",
+  "region": "regija",
+  "video": true,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00",
+  "tr_title": "Više prilika u sportu za gluhe",
+  "tr_excerpt": "Hoće li sportski programi za gluhe napokon postati pristupačniji? Početkom prosinca, Slovenijska federacija sportova za gluhe organizirala je edukativni …",
+  "tr_lang": "SL"
+ },
+ {
+  "id": "b49ac22c0288f529",
+  "title": "Pupovac za srpsku televiziju: 'Žele da Srbi u Hrvatskoj budu gluhi i nijemi'",
+  "link": "https://www.tportal.hr/vijesti/clanak/pupovac-za-srpsku-televiziju-zele-da-srbi-u-hrvatskoj-budu-gluhi-i-nijemi-foto-20261221",
+  "date": "2026-12-21T08:58:00+00:00",
+  "excerpt": "Predsjednik Samostalne demokratske srpske stranke (SDSS) Milorad Pupovac ocijenio je da povratak njegove stranke u vladajuću većinu …",
+  "source": "tportal",
+  "source_id": "tportal",
+  "category": "Mediji",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00"
+ },
+ {
   "id": "3f6d5cead5c9b799",
   "title": "Gluhi mačak Donut ušao u Guinnessovu knjigu s najglasnijim mjaukanjem",
   "link": "https://www.index.hr/ljubimci/clanak/gluhi-macak-donut-usao-u-guinnessovu-knjigu-s-najglasnijim-mjaukanjem/2870968.aspx",
@@ -5826,6 +5855,19 @@
   "first_seen": "2026-12-16T14:17:19.152473+00:00"
  },
  {
+  "id": "7e9abe45ec04630f",
+  "title": "Gostovanje u emisiji „Novi dan“ – predstava PULS",
+  "link": "https://ugks.ba/gostovanje-u-emisiji-novi-dan-predstava-puls/",
+  "date": "2025-10-31T08:37:32+00:00",
+  "excerpt": "U emisiji „Novi dan“ govorilo se o predstavi PULS, novom inkluzivnom projektu SARTR-a u režiji Ermina Brave. Ova predstava dokazuje da …",
+  "source": "Udruženje gluhih Kantona Sarajevo",
+  "source_id": "ugks",
+  "category": "Regija",
+  "region": "regija",
+  "video": false,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00"
+ },
+ {
   "id": "c98995194e3430f1",
   "title": "GLUHOSLIJEPE OSOBE U ZDRAVSTVU - dokumentacija u pristupačnom obliku",
   "link": "https://www.youtube.com/watch?v=F2vtc8WH7So",
@@ -6206,6 +6248,19 @@
   "first_seen": "2026-12-09T20:48:56.135818+00:00"
  },
  {
+  "id": "76e61710dde8cfc5",
+  "title": "Načelnik Srđan Mandić prisustvovao završnoj manifestaciji “Male škole znakovnog jezika” za odgajatelje JU “Djeca Sarajeva”",
+  "link": "https://ugks.ba/nacelnik-srdan-mandic-prisustvovao-zavrsnoj-manifestaciji-male-skole-znakovnog-jezika-za-odgajatelje-ju-djeca-sarajeva/",
+  "date": "2025-02-13T15:28:30+00:00",
+  "excerpt": "U prostorijama Društvenog centra Općine Centar Sarajevo, načelnik Srđan Mandić je prisustvovao završnoj manifestaciji projekta “Mala škola …",
+  "source": "Udruženje gluhih Kantona Sarajevo",
+  "source_id": "ugks",
+  "category": "Regija",
+  "region": "regija",
+  "video": false,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00"
+ },
+ {
   "id": "417be5a5407df1e4",
   "title": "Društvo prevoditelja HZJ dobilo vlastiti prostor – Konačno smo i to dočekali!",
   "link": "https://www.prevoditeljihzj.eu/novosti/drustvo-prevoditelja-hzj-dobilo-vlastiti-prostor-konacno-smo-i-to-docekali/",
@@ -6321,5 +6376,44 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-15T07:51:14.356214+00:00"
+ },
+ {
+  "id": "3dd1afc67380f077",
+  "title": "Intervju: Na kavi sa Sanjom Tarczay",
+  "link": "https://www.youtube.com/watch?v=ET-8FSVGiNc",
+  "date": "2025-01-06T13:18:28+00:00",
+  "excerpt": "",
+  "source": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
+  "source_id": "yt-uginzz",
+  "category": "Udruge",
+  "region": "hr",
+  "video": true,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00"
+ },
+ {
+  "id": "92aebdcbfa891174",
+  "title": "Godišnji izvještaj UGINZŽ-a za 2024. godinu",
+  "link": "https://www.youtube.com/watch?v=DcBA_TKECZk",
+  "date": "2024-12-24T12:41:38+00:00",
+  "excerpt": "",
+  "source": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
+  "source_id": "yt-uginzz",
+  "category": "Udruge",
+  "region": "hr",
+  "video": true,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00"
+ },
+ {
+  "id": "d3dc2b7fd44b619c",
+  "title": "Održana je prezentaciju UN Konvencije o pravima osoba s invaliditetom na znakovnom jeziku",
+  "link": "https://ugks.ba/odrzana-je-prezentaciju-un-konvencije-o-pravima-osoba-s-invaliditetom-na-znakovnom-jeziku/",
+  "date": "2024-12-24T08:36:18+00:00",
+  "excerpt": "Udruženje gluhih Kantona Sarajevo upriličilo je prezentaciju UN Konvencije o pravima osoba s invaliditetom na znakovnom jeziku. To je prvi …",
+  "source": "Udruženje gluhih Kantona Sarajevo",
+  "source_id": "ugks",
+  "category": "Regija",
+  "region": "regija",
+  "video": false,
+  "first_seen": "2026-12-21T09:10:42.682405+00:00"
  }
 ]
