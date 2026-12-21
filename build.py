@@ -655,10 +655,14 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
             + translate_link(it)
             + "</article>"
         )
+    def hr_sort_key(name: str) -> list:  # abeceda: c < č < ć, d < dž < đ, s < š, z < ž (velika i mala slova jednako)
+        order = {"č": "c~1", "ć": "c~2", "đ": "d~2", "š": "s~1", "ž": "z~1"}
+        t = re.sub(r"dž", "d~1", name.casefold())
+        return [order.get(ch, ch) for ch in t if ch.isalnum() or ch in "~ "]
     src_cats = [c for c in CATEGORY_ORDER if any(s["category"] == c for s in sources)]
     src_cats += sorted({s["category"] for s in sources} - set(src_cats))
     def src_items(c: str) -> str:  # svaki izvor jednom, iako ga čitamo na više načina
-        names = dict.fromkeys(s.get("display", s["name"]) for s in sources if s["category"] == c)
+        names = sorted(dict.fromkeys(s.get("display", s["name"]) for s in sources if s["category"] == c), key=hr_sort_key)
         site = {n: next(s["site"] for s in sources if s.get("display", s["name"]) == n) for n in names}
         return "".join(f'<li><a href="{e(site[n])}" rel="noopener">{e(n)}</a></li>' for n in names)
     src_list = "".join(
