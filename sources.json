@@ -142,6 +142,26 @@
       "enabled": true
     },
     {
+      "id": "sginzg",
+      "name": "Savez gluhih i nagluhih Grada Zagreba",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://sginzg.hr/",
+      "feed": "https://sginzg.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "ugso-osijek",
+      "name": "Udruga gluhoslijepih osoba grada Osijeka i Osječko-baranjske županije",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://www.ugsoosijek.org/novosti",
+      "feed": "https://www.ugsoosijek.org/novosti?format=rss",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "uginbpz",
       "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
       "category": "Udruge",
