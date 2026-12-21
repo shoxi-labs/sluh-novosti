@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "brojke.html"
+MF = "siječanj veljača ožujak travanj svibanj lipanj srpanj kolovoz rujan listopad studeni prosinac".split()
 MN = "sij velj ožu tra svi lip srp kol ruj lis stu pro".split()
 TEME = {"Znakovni jezik": r"znakovn|hzj|sign language", "Kohlearni implantat": r"kohlear|pužnic|cochlear|implant",
         "Slušna pomagala": r"slušn\w* (aparat|pomagal)|hearing aid", "Tumači i prevoditelji": r"tumač|prevoditelj|interpret",
@@ -29,7 +30,9 @@ def render(items: list[dict], sources: list[dict], now: datetime) -> str:
     d30 = (now - timedelta(days=30)).date().isoformat()
     used30 = len({i["source_id"] for i in items if i["date"][:10] >= d30})
     od = min((i["date"][:10] for i in items), default=now.date().isoformat())
-    od = "%d. %d. %s." % (int(od[8:]), int(od[5:7]), od[:4])
+    od = "%d.\u00a0%d.\u00a0%s." % (int(od[8:]), int(od[5:7]), od[:4])
+    do = "%d.\u00a0%d.\u00a0%d." % (now.day, now.month, now.year)
+    raz = od + " – " + do
     months, y, m = [], now.year, now.month
     for _ in range(12):
         months.append("%d-%02d" % (y, m))
@@ -54,11 +57,12 @@ def render(items: list[dict], sources: list[dict], now: datetime) -> str:
             "top": [{"l": a, "v": b} for a, b in top],
             "pc": {c: [{"l": a, "v": b} for a, b in bycat[c].most_common()] for c, _ in cat}}
     pct = lambda a: str(round(100 * a / n)) if n else "0"
-    rep = {"@N@": str(n), "@SA@": str(enabled), "@S30@": str(used30), "@S@": str(used), "@OD@": od,
+    rep = {"@N@": str(n), "@SA@": str(enabled), "@S30@": str(used30), "@S@": str(used), "@OD@": od, "@RAZ@": raz, "@M12@": "",
            "@VP@": pct(video), "@V@": str(video), "@TP@": pct(tr), "@T@": str(tr),
            "@DATA@": json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}
     out = TEMPLATE
-    for k in ["@N@", "@SA@", "@S30@", "@S@", "@OD@", "@VP@", "@V@", "@TP@", "@T@", "@DATA@"]:
+    rep["@M12@"] = MF[int(months[0][5:]) - 1] + " " + months[0][:4] + ". – " + MF[int(months[-1][5:]) - 1] + " " + months[-1][:4] + "."
+    for k in ["@RAZ@", "@M12@", "@N@", "@SA@", "@S30@", "@S@", "@OD@", "@VP@", "@V@", "@TP@", "@T@", "@DATA@"]:
         out = out.replace(k, rep[k])
     return out
 
@@ -112,6 +116,8 @@ h1 { margin:.8rem 0 .2rem; font-size:1.8rem; } .lead { margin:0 0 1.2rem; color:
 #tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); padding:.3rem .6rem; border-radius:6px; font-size:.85rem; display:none; z-index:9; }
 details { margin-top:.6rem; font-size:.88rem; } summary { cursor:pointer; color:var(--accent); min-height:32px; }
 table { border-collapse:collapse; margin-top:.4rem; } td, th { padding:.15rem .7rem .15rem 0; text-align:left; } td+td { text-align:right; }
+.period { margin:.2rem 0 1rem; padding:.6rem .8rem; border-left:4px solid var(--accent); background:var(--chip); border-radius:6px; }
+.period small { color:var(--muted); }
 .note { color:var(--muted); font-size:.85rem; margin:.6rem 0 0; }
 @media (max-width: 600px) { #src .hb { grid-template-columns:1fr; gap:.1rem; } #src .hb .t { white-space:normal; margin-top:.4rem; } }
 .pcgrid { display:grid; grid-template-columns:1fr; gap:1.4rem 2.5rem; }
@@ -125,20 +131,21 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <a class="back" href="./">← Vijesti</a> <a class="back" href="karta-vijesti.html">Karta vijesti →</a>
 <h1>Sluh novosti u brojkama</h1>
 <p class="lead">Što portal prenosi: koliko vijesti, o čemu i odakle. Računa se iz vijesti koje su na portalu (najviše 2 godine unatrag) i osvježava se zajedno s vijestima.</p>
+<p class="period">Razdoblje: <b>@RAZ@</b><br><small>Sve brojke vrijede za ovo razdoblje, osim grafikona po mjesecima (zadnjih 12 mjeseci).</small></p>
 <div class="tiles">
-<div class="tile"><b>@N@</b><span>vijesti na portalu (od @OD@)</span></div>
-<div class="tile"><b>@S@ <small>od @SA@</small></b><span>izvora dalo je barem jednu vijest (od @OD@), od toga @S30@ u zadnjih 30 dana</span></div>
-<div class="tile"><b>@V@</b><span>videa (@VP@ %), većinom na znakovnom jeziku</span></div>
-<div class="tile"><b>@T@</b><span>stranih vijesti prevedenih na hrvatski (@TP@ %)</span></div>
+<div class="tile"><b>@N@</b><span>vijesti na portalu (@RAZ@)</span></div>
+<div class="tile"><b>@S@ <small>od @SA@</small></b><span>izvora dalo je barem jednu vijest (@RAZ@), od toga @S30@ u zadnjih 30 dana</span></div>
+<div class="tile"><b>@V@</b><span>videa (@VP@ %, @RAZ@), većinom na znakovnom jeziku</span></div>
+<div class="tile"><b>@T@</b><span>stranih vijesti prevedenih na hrvatski (@TP@ %, @RAZ@)</span></div>
 </div>
 <div class="cards">
-<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci</p><div id="mon"></div>
+<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: @M12@</p><div id="mon"></div>
 <p class="note">Rast od jeseni 2026. dijelom je zato što je portal tada dobio puno novih izvora, a ne samo zato što se više događalo.</p></section>
-<section class="card"><h2>Po kategorijama</h2><p class="sub">Broj vijesti</p><div id="cat"></div></section>
-<section class="card"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema)</p><div id="top"></div></section>
-<section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Svi izvori u svakoj kategoriji, od najviše vijesti prema najmanje</p>
+<section class="card"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, @RAZ@</p><div id="cat"></div></section>
+<section class="card"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), @RAZ@</p><div id="top"></div></section>
+<section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Svi izvori u svakoj kategoriji, od najviše vijesti prema najmanje, @RAZ@</p>
 <div class="pcgrid" id="pc"></div></section>
-<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno)</p><div id="src"></div></section>
+<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), @RAZ@</p><div id="src"></div></section>
 </div>
 <footer><p>Ova stranica ne broji posjetitelje i nema kolačića - brojke su samo o vijestima.</p></footer>
 </div><div id="tip" role="tooltip"></div>
