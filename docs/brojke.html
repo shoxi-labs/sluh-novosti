@@ -15,6 +15,9 @@
 </script>
 <style>
 :root { --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5b5b63; --line:#e3e0d8; --accent:#0b5c8a; --chip:#eef3f6; --bar:#0b5c8a; --grid:#e8e5de; color-scheme:light; }
+:root { --bh:#0b5c8a; --bs:#c2560f; }
+:root[data-theme="dark"] { --bh:#5aa9d6; --bs:#f0a05a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bh:#5aa9d6; --bs:#f0a05a; } }
 :root[data-theme="dark"] { --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; --bar:#5aa9d6; --grid:#2a2d31; color-scheme:dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; --bar:#5aa9d6; --grid:#2a2d31; color-scheme:dark; } }
 * { box-sizing:border-box; }
@@ -45,8 +48,14 @@ details { margin-top:.6rem; font-size:.88rem; } summary { cursor:pointer; color:
 table { border-collapse:collapse; margin-top:.4rem; } td, th { padding:.15rem .7rem .15rem 0; text-align:left; } td+td { text-align:right; }
 .period { margin:.2rem 0 1rem; padding:.6rem .8rem; border-left:4px solid var(--accent); background:var(--chip); border-radius:6px; }
 .period small { color:var(--muted); }
+.split { display:grid; grid-template-columns:1fr; gap:1.2rem 2.5rem; } @media (min-width: 900px) { .split { grid-template-columns:1fr 1fr; } }
+.split h3, h3.grp { margin:0 0 .5rem; font-size:1.02rem; } h3.grp { font-size:1.12rem; color:var(--accent); margin:1.2rem 0 .7rem; padding-top:.8rem; border-top:1px solid var(--line); } h3.grp:first-of-type { border-top:0; padding-top:0; margin-top:.2rem; }
+.legend { display:flex; gap:1.2rem; flex-wrap:wrap; margin:-.4rem 0 .7rem; font-size:.9rem; } .legend span { display:inline-flex; align-items:center; gap:.4rem; }
+.legend i { width:14px; height:14px; border-radius:3px; display:inline-block; } .kh { background:var(--bh); } .ks { background:var(--bs); }
+.cols .c i.sh { background:var(--bh); border-radius:0; } .cols .c i.ss { background:var(--bs); border-radius:4px 4px 0 0; margin-bottom:2px; }
+.tile b.in { display:inline; font-size:1rem; color:var(--fg); }
 .note { color:var(--muted); font-size:.85rem; margin:.6rem 0 0; }
-@media (max-width: 600px) { #src .hb { grid-template-columns:1fr; gap:.1rem; } #src .hb .t { white-space:normal; margin-top:.4rem; } }
+@media (max-width: 600px) { .src .hb { grid-template-columns:1fr; gap:.1rem; } .src .hb .t { white-space:normal; margin-top:.4rem; } }
 .pcgrid { display:grid; grid-template-columns:1fr; gap:1.4rem 2.5rem; }
 @media (min-width: 900px) { .pcgrid { grid-template-columns:1fr 1fr; } }
 .pcc h3 { margin:0; font-size:1.02rem; } .pcc .sub { margin:0 0 .5rem; }
@@ -60,24 +69,24 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <p class="lead">Što portal prenosi: koliko vijesti, o čemu i odakle. Računa se iz vijesti koje su na portalu (najviše 2 godine unatrag) i osvježava se zajedno s vijestima.</p>
 <p class="period">Razdoblje: <b>24. 12. 2024. – 21. 12. 2026.</b><br><small>Sve brojke vrijede za ovo razdoblje, osim grafikona po mjesecima (zadnjih 12 mjeseci).</small></p>
 <div class="tiles">
-<div class="tile"><b>475</b><span>vijesti na portalu (24. 12. 2024. – 21. 12. 2026.)</span></div>
-<div class="tile"><b>62 <small>od 94</small></b><span>izvora dalo je barem jednu vijest (24. 12. 2024. – 21. 12. 2026.), od toga 38 u zadnjih 30 dana</span></div>
-<div class="tile"><b>119</b><span>videa (25 %, 24. 12. 2024. – 21. 12. 2026.), većinom na znakovnom jeziku</span></div>
-<div class="tile"><b>186</b><span>stranih vijesti prevedenih na hrvatski (39 %, 24. 12. 2024. – 21. 12. 2026.)</span></div>
+<div class="tile"><b>475</b><span>vijesti na portalu: <b class="in">278</b> iz Hrvatske, <b class="in">197</b> stranih</span></div>
+<div class="tile"><b>62 <small>od 94</small></b><span>izvora dalo je barem jednu vijest, od toga 38 u zadnjih 30 dana. Hrvatskih izvora 47, stranih 15.</span></div>
+<div class="tile"><b>119</b><span>videa (25 %), većinom na znakovnom jeziku: 67 hrvatskih, 52 stranih</span></div>
+<div class="tile"><b>186</b><span>stranih vijesti prevedenih na hrvatski (39 %)</span></div>
 </div>
 <div class="cards">
-<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: siječanj 2026. – prosinac 2026.</p><div id="mon"></div>
+<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: siječanj 2026. – prosinac 2026.</p><p class="legend"><span><i class="kh"></i>Hrvatska</span><span><i class="ks"></i>Strano (regija i Europa)</span></p><div id="mon"></div>
 <p class="note">Rast od jeseni 2026. dijelom je zato što je portal tada dobio puno novih izvora, a ne samo zato što se više događalo.</p></section>
-<section class="card"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, 24. 12. 2024. – 21. 12. 2026.</p><div id="cat"></div></section>
-<section class="card"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), 24. 12. 2024. – 21. 12. 2026.</p><div id="top"></div></section>
+<section class="card wide"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, 24. 12. 2024. – 21. 12. 2026.</p><div class="split"><div><h3>Hrvatska</h3><div id="cat-hr"></div></div><div><h3>Strano (regija i Europa)</h3><div id="cat-st"></div></div></div></section>
+<section class="card wide"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), 24. 12. 2024. – 21. 12. 2026.</p><div class="split"><div><h3>Hrvatska</h3><div id="top-hr"></div></div><div><h3>Strano (regija i Europa)</h3><div id="top-st"></div></div></div></section>
 <section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Svi izvori u svakoj kategoriji, od najviše vijesti prema najmanje, 24. 12. 2024. – 21. 12. 2026.</p>
-<div class="pcgrid" id="pc"></div></section>
-<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), 24. 12. 2024. – 21. 12. 2026.</p><div id="src"></div></section>
+<h3 class="grp">Hrvatska</h3><div class="pcgrid" id="pc-hr"></div><h3 class="grp">Strano (regija i Europa)</h3><div class="pcgrid" id="pc-st"></div></section>
+<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), 24. 12. 2024. – 21. 12. 2026.</p><div class="split"><div><h3>Hrvatska</h3><div id="src-hr" class="src"></div></div><div><h3>Strano (regija i Europa)</h3><div id="src-st" class="src"></div></div></div></section>
 </div>
 <footer><p>Ova stranica ne broji posjetitelje i nema kolačića - brojke su samo o vijestima.</p></footer>
 </div><div id="tip" role="tooltip"></div>
 <script>
-var D = {"mon": [{"l": "sij '26", "f": "sij 2026.", "v": 10}, {"l": "velj", "f": "velj 2026.", "v": 15}, {"l": "ožu", "f": "ožu 2026.", "v": 20}, {"l": "tra", "f": "tra 2026.", "v": 9}, {"l": "svi", "f": "svi 2026.", "v": 16}, {"l": "lip", "f": "lip 2026.", "v": 33}, {"l": "srp", "f": "srp 2026.", "v": 25}, {"l": "kol", "f": "kol 2026.", "v": 18}, {"l": "ruj", "f": "ruj 2026.", "v": 48}, {"l": "lis", "f": "lis 2026.", "v": 45}, {"l": "stu", "f": "stu 2026.", "v": 80}, {"l": "pro", "f": "pro 2026.", "v": 94}], "cat": [{"l": "Udruge", "v": 113}, {"l": "Europa", "v": 81}, {"l": "Regija", "v": 76}, {"l": "Sport", "v": 52}, {"l": "Mediji", "v": 49}, {"l": "Obrazovanje", "v": 48}, {"l": "Kultura", "v": 39}, {"l": "Prava i institucije", "v": 17}], "src": [{"l": "WFD - Svjetska federacija gluhih", "v": 34}, {"l": "Društvo gluhih in naglušnih Podravja Maribor", "v": 30}, {"l": "Hrvatsko društvo prevoditelja znakovnog jezika", "v": 30}, {"l": "Zveza gluhih in naglušnih Slovenije", "v": 25}, {"l": "IN portal", "v": 25}, {"l": "EDSO - Europska sportska organizacija gluhih", "v": 25}, {"l": "Savez Dodir", "v": 24}, {"l": "EUD - Europska unija gluhih", "v": 21}, {"l": "Kultura svima", "v": 19}, {"l": "Hrvatski savez gluhih i nagluhih", "v": 18}], "top": [{"l": "Sport", "v": 56}, {"l": "Znakovni jezik", "v": 50}, {"l": "Škola i obrazovanje", "v": 32}, {"l": "Prava i naknade", "v": 29}, {"l": "Kohlearni implantat", "v": 16}, {"l": "Djeca", "v": 14}, {"l": "Tumači i prevoditelji", "v": 12}, {"l": "Slušna pomagala", "v": 2}], "pc": {"Udruge": [{"l": "Savez Dodir", "v": 24}, {"l": "Hrvatski savez gluhih i nagluhih", "v": 18}, {"l": "Gluha televizija", "v": 14}, {"l": "Savez gluhih i nagluhih Grada Zagreba", "v": 12}, {"l": "Udruga gluhih i nagluhih Brodsko-posavske županije", "v": 11}, {"l": "Udruga gluhih i nagluhih Nova Gradiška", "v": 10}, {"l": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i Grada Vinkovaca", "v": 10}, {"l": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije", "v": 8}, {"l": "Udruga gluhih i nagluhih Zagrebačke županije", "v": 3}, {"l": "Udruga gluhoslijepih osoba grada Osijeka i Osječko-baranjske županije", "v": 2}, {"l": "Udruga Zaželi", "v": 1}], "Europa": [{"l": "WFD - Svjetska federacija gluhih", "v": 34}, {"l": "EUD - Europska unija gluhih", "v": 21}, {"l": "EFHOH - Europska federacija nagluhih", "v": 16}, {"l": "CIICA - međunarodna zajednica korisnika umjetne pužnice", "v": 10}], "Regija": [{"l": "Društvo gluhih in naglušnih Podravja Maribor", "v": 30}, {"l": "Zveza gluhih in naglušnih Slovenije", "v": 25}, {"l": "Društvo gluhih in naglušnih Koroške", "v": 10}, {"l": "Udruženje gluhih Kantona Sarajevo", "v": 7}, {"l": "Gradska organizacija gluvih Beograd", "v": 3}, {"l": "Klix.ba", "v": 1}], "Sport": [{"l": "EDSO - Europska sportska organizacija gluhih", "v": 25}, {"l": "ICSD - Deaflympics", "v": 15}, {"l": "Hrvatski deflimpijski odbor", "v": 12}], "Mediji": [{"l": "IN portal", "v": 20}, {"l": "Mirovina.hr", "v": 7}, {"l": "ICV - Informativni centar Virovitica", "v": 5}, {"l": "24sata", "v": 4}, {"l": "HRT", "v": 4}, {"l": "Index.hr", "v": 2}, {"l": "Slobodna Dalmacija", "v": 2}, {"l": "DubrovnikNet", "v": 2}, {"l": "tportal", "v": 1}, {"l": "Večernji list", "v": 1}, {"l": "Net.hr", "v": 1}], "Obrazovanje": [{"l": "Hrvatsko društvo prevoditelja znakovnog jezika", "v": 30}, {"l": "Centar Slava Raškaj Zagreb", "v": 17}, {"l": "Centar Slava Raškaj Rijeka", "v": 1}], "Kultura": [{"l": "Kultura svima", "v": 19}, {"l": "Udruga DLAN - kazalište i kultura Gluhih", "v": 10}, {"l": "Film svima - titlovi i pristupačnost filmova", "v": 6}, {"l": "Gradska knjižnica Rijeka", "v": 3}, {"l": "Filmaktiv", "v": 1}], "Prava i institucije": [{"l": "Poliklinika SUVAG", "v": 6}, {"l": "Pravobraniteljica za osobe s invaliditetom", "v": 5}, {"l": "IN portal", "v": 5}, {"l": "Grad Zagreb", "v": 1}]}}, tip = document.getElementById('tip');
+var D = {"mon": [{"l": "sij '26", "f": "sij 2026.", "h": 9, "s": 1, "v": 10}, {"l": "velj", "f": "velj 2026.", "h": 6, "s": 9, "v": 15}, {"l": "ožu", "f": "ožu 2026.", "h": 9, "s": 11, "v": 20}, {"l": "tra", "f": "tra 2026.", "h": 6, "s": 3, "v": 9}, {"l": "svi", "f": "svi 2026.", "h": 7, "s": 9, "v": 16}, {"l": "lip", "f": "lip 2026.", "h": 26, "s": 7, "v": 33}, {"l": "srp", "f": "srp 2026.", "h": 7, "s": 18, "v": 25}, {"l": "kol", "f": "kol 2026.", "h": 7, "s": 11, "v": 18}, {"l": "ruj", "f": "ruj 2026.", "h": 32, "s": 16, "v": 48}, {"l": "lis", "f": "lis 2026.", "h": 25, "s": 20, "v": 45}, {"l": "stu", "f": "stu 2026.", "h": 43, "s": 37, "v": 80}, {"l": "pro", "f": "pro 2026.", "h": 48, "s": 46, "v": 94}], "hr": {"n": 278, "cat": [{"l": "Udruge", "v": 113}, {"l": "Mediji", "v": 49}, {"l": "Obrazovanje", "v": 48}, {"l": "Kultura", "v": 39}, {"l": "Prava i institucije", "v": 17}, {"l": "Sport", "v": 12}], "src": [{"l": "Hrvatsko društvo prevoditelja znakovnog jezika", "v": 30}, {"l": "IN portal", "v": 25}, {"l": "Savez Dodir", "v": 24}, {"l": "Kultura svima", "v": 19}, {"l": "Hrvatski savez gluhih i nagluhih", "v": 18}, {"l": "Centar Slava Raškaj Zagreb", "v": 17}, {"l": "Gluha televizija", "v": 14}, {"l": "Hrvatski deflimpijski odbor", "v": 12}, {"l": "Savez gluhih i nagluhih Grada Zagreba", "v": 12}, {"l": "Udruga gluhih i nagluhih Brodsko-posavske županije", "v": 11}], "top": [{"l": "Znakovni jezik", "v": 27}, {"l": "Škola i obrazovanje", "v": 23}, {"l": "Sport", "v": 20}, {"l": "Djeca", "v": 11}, {"l": "Kohlearni implantat", "v": 9}, {"l": "Tumači i prevoditelji", "v": 8}, {"l": "Prava i naknade", "v": 8}, {"l": "Slušna pomagala", "v": 0}], "pc": {"Udruge": [{"l": "Savez Dodir", "v": 24}, {"l": "Hrvatski savez gluhih i nagluhih", "v": 18}, {"l": "Gluha televizija", "v": 14}, {"l": "Savez gluhih i nagluhih Grada Zagreba", "v": 12}, {"l": "Udruga gluhih i nagluhih Brodsko-posavske županije", "v": 11}, {"l": "Udruga gluhih i nagluhih Nova Gradiška", "v": 10}, {"l": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i Grada Vinkovaca", "v": 10}, {"l": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije", "v": 8}, {"l": "Udruga gluhih i nagluhih Zagrebačke županije", "v": 3}, {"l": "Udruga gluhoslijepih osoba grada Osijeka i Osječko-baranjske županije", "v": 2}, {"l": "Udruga Zaželi", "v": 1}], "Mediji": [{"l": "IN portal", "v": 20}, {"l": "Mirovina.hr", "v": 7}, {"l": "ICV - Informativni centar Virovitica", "v": 5}, {"l": "24sata", "v": 4}, {"l": "HRT", "v": 4}, {"l": "Index.hr", "v": 2}, {"l": "Slobodna Dalmacija", "v": 2}, {"l": "DubrovnikNet", "v": 2}, {"l": "tportal", "v": 1}, {"l": "Večernji list", "v": 1}, {"l": "Net.hr", "v": 1}], "Obrazovanje": [{"l": "Hrvatsko društvo prevoditelja znakovnog jezika", "v": 30}, {"l": "Centar Slava Raškaj Zagreb", "v": 17}, {"l": "Centar Slava Raškaj Rijeka", "v": 1}], "Kultura": [{"l": "Kultura svima", "v": 19}, {"l": "Udruga DLAN - kazalište i kultura Gluhih", "v": 10}, {"l": "Film svima - titlovi i pristupačnost filmova", "v": 6}, {"l": "Gradska knjižnica Rijeka", "v": 3}, {"l": "Filmaktiv", "v": 1}], "Prava i institucije": [{"l": "Poliklinika SUVAG", "v": 6}, {"l": "Pravobraniteljica za osobe s invaliditetom", "v": 5}, {"l": "IN portal", "v": 5}, {"l": "Grad Zagreb", "v": 1}], "Sport": [{"l": "Hrvatski deflimpijski odbor", "v": 12}]}}, "st": {"n": 197, "cat": [{"l": "Europa", "v": 81}, {"l": "Regija", "v": 76}, {"l": "Sport", "v": 40}], "src": [{"l": "WFD - Svjetska federacija gluhih", "v": 34}, {"l": "Društvo gluhih in naglušnih Podravja Maribor", "v": 30}, {"l": "Zveza gluhih in naglušnih Slovenije", "v": 25}, {"l": "EDSO - Europska sportska organizacija gluhih", "v": 25}, {"l": "EUD - Europska unija gluhih", "v": 21}, {"l": "EFHOH - Europska federacija nagluhih", "v": 16}, {"l": "ICSD - Deaflympics", "v": 15}, {"l": "Društvo gluhih in naglušnih Koroške", "v": 10}, {"l": "CIICA - međunarodna zajednica korisnika umjetne pužnice", "v": 10}, {"l": "Udruženje gluhih Kantona Sarajevo", "v": 7}], "top": [{"l": "Sport", "v": 36}, {"l": "Znakovni jezik", "v": 23}, {"l": "Prava i naknade", "v": 21}, {"l": "Škola i obrazovanje", "v": 9}, {"l": "Kohlearni implantat", "v": 7}, {"l": "Tumači i prevoditelji", "v": 4}, {"l": "Djeca", "v": 3}, {"l": "Slušna pomagala", "v": 2}], "pc": {"Europa": [{"l": "WFD - Svjetska federacija gluhih", "v": 34}, {"l": "EUD - Europska unija gluhih", "v": 21}, {"l": "EFHOH - Europska federacija nagluhih", "v": 16}, {"l": "CIICA - međunarodna zajednica korisnika umjetne pužnice", "v": 10}], "Regija": [{"l": "Društvo gluhih in naglušnih Podravja Maribor", "v": 30}, {"l": "Zveza gluhih in naglušnih Slovenije", "v": 25}, {"l": "Društvo gluhih in naglušnih Koroške", "v": 10}, {"l": "Udruženje gluhih Kantona Sarajevo", "v": 7}, {"l": "Gradska organizacija gluvih Beograd", "v": 3}, {"l": "Klix.ba", "v": 1}], "Sport": [{"l": "EDSO - Europska sportska organizacija gluhih", "v": 25}, {"l": "ICSD - Deaflympics", "v": 15}]}}}, tip = document.getElementById('tip');
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function hover(el, text) {
   el.tabIndex = 0;
@@ -91,10 +100,11 @@ function table(rows, h) { return '<details><summary>Prikaži kao tablicu</summar
   var box = document.getElementById('mon'), max = Math.max.apply(null, D.mon.map(function (r) { return r.v; }));
   var c = document.createElement('div'); c.className = 'cols';
   D.mon.forEach(function (r, k) { var d = document.createElement('div'); d.className = 'c hover';
-    d.innerHTML = (k === D.mon.length - 1 || r.v === max ? '<em>' + r.v + '</em>' : '') + '<i style="height:' + (100 * r.v / max) + '%"></i>';
-    d.setAttribute('aria-label', r.f + ': ' + r.v + ' vijesti'); hover(d, r.f + ': ' + r.v + ' vijesti'); c.appendChild(d); });
+    var lab = r.f + ': ' + r.v + ' vijesti (Hrvatska ' + r.h + ', strano ' + r.s + ')';
+    d.innerHTML = (k === D.mon.length - 1 || r.v === max ? '<em>' + r.v + '</em>' : '') + (r.s ? '<i class="ss" style="height:calc(' + (100 * r.s / max) + '% - 2px)"></i>' : '') + '<i class="sh" style="height:' + (100 * r.h / max) + '%"></i>';
+    d.setAttribute('aria-label', lab); hover(d, lab); c.appendChild(d); });
   box.appendChild(c);
-  box.insertAdjacentHTML('beforeend', '<div class="xl">' + D.mon.map(function (r) { return '<span>' + esc(r.l) + '</span>'; }).join('') + '</div>' + table(D.mon, 'Mjesec'));
+  box.insertAdjacentHTML('beforeend', '<div class="xl">' + D.mon.map(function (r) { return '<span>' + esc(r.l) + '</span>'; }).join('') + '</div>' + '<details><summary>Prikaži kao tablicu</summary><table><tr><th>Mjesec</th><th>Hrvatska</th><th>Strano</th><th>Ukupno</th></tr>' + D.mon.map(function (r) { return '<tr><td>' + esc(r.f) + '</td><td>' + r.h + '</td><td>' + r.s + '</td><td>' + r.v + '</td></tr>'; }).join('') + '</table></details>');
 })();
 function hbars(id, rows, h) {
   var box = document.getElementById(id), max = Math.max.apply(null, rows.map(function (r) { return r.v; })), g = document.createElement('div'); g.className = 'hb';
@@ -103,14 +113,14 @@ function hbars(id, rows, h) {
     hover(b, r.l + ': ' + r.v + ' vijesti'); g.appendChild(t); g.appendChild(b); });
   box.appendChild(g); box.insertAdjacentHTML('beforeend', table(rows, h));
 }
-hbars('cat', D.cat, 'Kategorija'); hbars('top', D.top, 'Tema'); hbars('src', D.src, 'Izvor');
-(function () {
-var C = D.pc, box = document.getElementById('pc');
+['hr', 'st'].forEach(function (g) {
+hbars('cat-' + g, D[g].cat, 'Kategorija'); hbars('top-' + g, D[g].top, 'Tema'); hbars('src-' + g, D[g].src, 'Izvor');
+var C = D[g].pc, box = document.getElementById('pc-' + g);
 Object.keys(C).forEach(function (c, k) {
   var rows = C[c], n = rows.reduce(function (a, r) { return a + r.v; }, 0), d = document.createElement('div');
-  d.className = 'pcc'; d.id = 'pc' + k;
+  d.className = 'pcc'; d.id = 'pc' + g + k;
   d.innerHTML = '<h3>' + esc(c) + '</h3><p class="sub">' + n + ' vijesti od ' + rows.length + ' izvora</p>';
   box.appendChild(d); hbars(d.id, rows, 'Izvor');
 });
-})();
+});
 </script></body></html>
