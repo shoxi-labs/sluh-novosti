@@ -822,6 +822,38 @@
       "translate": "SL"
     },
     {
+      "id": "dgnp-mb",
+      "name": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://www.dgnp-mb.si/",
+      "feed": "https://www.dgnp-mb.si/feed/",
+      "filter": false,
+      "translate": "SL",
+      "enabled": true
+    },
+    {
+      "id": "dgn-koroske",
+      "name": "Društvo gluhih in naglušnih Koroške (slovenski)",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://dgn-koroske.si/",
+      "feed": "https://dgn-koroske.si/feed/",
+      "filter": false,
+      "translate": "SL",
+      "enabled": true
+    },
+    {
+      "id": "ugks",
+      "name": "Udruženje gluhih Kantona Sarajevo",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://ugks.ba/",
+      "feed": "https://ugks.ba/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "gogb",
       "name": "Gradska organizacija gluvih Beograd (GOGB)",
       "category": "Regija",

@@ -18,13 +18,19 @@ from pathlib import Path
 DAYS = 3
 LABEL = "izvor-ne-radi"
 HEALTH = Path(__file__).resolve().parent / "data" / "izvori-stanje.json"
+# Mjesečni pregled: prvog u mjesecu zapis s izvorima koji QUIET_DAYS dana nisu ništa objavili
+# (npr. udruga je promijenila stranicu, a stara se i dalje otvara). MONTHLY_REPORT=1: odmah (proba).
+QUIET_DAYS = 60
+REPORT_LABEL = "pregled-izvora"
+LAST_POST = Path(__file__).resolve().parent / "data" / "izvori-zadnje.json"
+SOURCES = Path(__file__).resolve().parent / "sources.json"
 API = "https://api.github.com/repos/" + os.environ.get("GITHUB_REPOSITORY", "")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ASSIGNEE = os.environ.get("ALERT_ASSIGNEE", "").strip()
 
 
-def open_issue(title: str, body: str) -> dict:
-    data = {"title": title, "body": body, "labels": [LABEL]}
+def open_issue(title: str, body: str, label: str = LABEL) -> dict:
+    data = {"title": title, "body": body, "labels": [label]}
     if ASSIGNEE:
         data["assignees"] = [ASSIGNEE]  # dodijeljeni dobije e-mail i kad ne prati repozitorij
     return gh("POST", "/issues", data)
@@ -88,7 +94,51 @@ def main() -> int:
         iss = open_issue(f"Izvor ne radi: {h['name']}", body)
         print(f"Otvoren #{iss['number']} ({sid}).")
     print(f"Izvora koji ne rade: {len(health)}")
+    monthly_report(now, health)
     return 0
+
+
+def monthly_report(now: datetime, health: dict) -> None:
+    """Prvog u mjesecu (ili uz MONTHLY_REPORT=1) zapis s izvorima koji dugo nisu ništa objavili."""
+    forced = os.environ.get("MONTHLY_REPORT") == "1"
+    if now.day != 1 and not forced:
+        return
+    month = f"{now:%m/%Y}"
+    title = f"Mjesečni pregled izvora: {month}"
+    try:
+        gh("POST", "/labels", {"name": REPORT_LABEL, "color": "0b5c8a", "description": "Mjesečni pregled izvora"})
+    except Exception:
+        pass
+    old = gh("GET", f"/issues?state=all&labels={REPORT_LABEL}&per_page=100") or []
+    if any(i["title"] == title for i in old) and not forced:
+        return  # ovaj mjesec već poslan
+    cfg = json.loads(SOURCES.read_text(encoding="utf-8"))
+    sources = [s for s in (cfg["sources"] if isinstance(cfg, dict) else cfg) if s.get("enabled", True)]
+    last = json.loads(LAST_POST.read_text(encoding="utf-8")) if LAST_POST.exists() else {}
+    quiet, never = [], []
+    for s in sources:
+        if s["id"] in health or "-pretraga" in s["id"] or re.search(r"[?&](s|q|search|query)=", s.get("feed", "")):
+            continue  # izvori koji ne rade imaju svoj zapis; tražilice smiju dugo biti bez pogodaka
+        if s["id"] not in last:
+            never.append(s)
+            continue
+        day = datetime.fromisoformat(last[s["id"]]).replace(tzinfo=timezone.utc)
+        if (now - day).days >= QUIET_DAYS:
+            quiet.append((day, s))
+    quiet.sort(key=lambda x: x[0])
+    lines = [f"Izvori bez nove objave više od {QUIET_DAYS} dana (stranica se otvara, ali nema ničega novog):", ""]
+    lines += [f"- **{s['name']}** - zadnja objava {d:%d. %m. %Y.} - {s.get('site', '')}" for d, s in quiet] or ["- nema takvih izvora"]
+    if never:
+        lines += ["", "Izvori za koje još nema podatka o zadnjoj objavi (novi izvor ili feed bez datuma):", ""]
+        lines += [f"- {s['name']} - {s.get('site', '')}" for s in never]
+    lines += ["", "Što napraviti: otvorite stranicu izvora. Ako udruga samo rijetko objavljuje, ne treba ništa. "
+              "Ako ima novu stranicu ili su vijesti na drugoj adresi, javite to Claudeu da se izvor popravi.",
+              "", "Zapis za prošli mjesec zatvara se sam."]
+    for i in old:
+        if i["state"] == "open":
+            gh("PATCH", f"/issues/{i['number']}", {"state": "closed", "state_reason": "completed"})
+    iss = open_issue(title, "\n".join(lines), REPORT_LABEL)
+    print(f"Mjesečni pregled #{iss['number']}: {len(quiet)} tihih izvora.")
 
 
 if __name__ == "__main__":

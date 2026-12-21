@@ -13,6 +13,10 @@ on:
         description: "Pošalji probno upozorenje o izvoru (e-mail)"
         type: boolean
         default: false
+      monthly_report:
+        description: "Pošalji mjesečni pregled izvora odmah (e-mail)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -67,6 +71,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ALERT_ASSIGNEE: Ksorn   # komu stiže e-mail (korisničko ime na GitHubu)
           TEST_ALERT: ${{ inputs.test_alert && '1' || '' }}
+          MONTHLY_REPORT: ${{ inputs.monthly_report && '1' || '' }}
         run: python check_sources.py || echo "Provjera izvora nije uspjela - vijesti su svejedno osvježene."
 
       - name: Pošalji obavijesti

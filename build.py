@@ -39,6 +39,7 @@ WEB3FORMS_KEY = "ee25ac18-e898-4596-97db-908cd84966c2"
 PUSH_WORKER_URL = "https://sluh-novosti.shoxilabs-dev.workers.dev"      # npr. "https://sluh-novosti.korisnik.workers.dev"
 KNOWN = ROOT / "data" / "izvori-poznati.json"  # izvori koji su već bar jednom pročitani
 HEALTH = ROOT / "data" / "izvori-stanje.json"  # od kada koji izvor ne radi (za check_sources.py)
+LAST_POST = ROOT / "data" / "izvori-zadnje.json"  # dan najnovije objave svakog izvora (mjesečni pregled, check_sources.py)
 NEW_ITEMS = ROOT / ".new-items.json"  # nove vijesti ovog osvježavanja, za push/send.py
 
 MAX_AGE_DAYS = 730      # starije vijesti se ne prikazuju
@@ -443,6 +444,7 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=MAX_AGE_DAYS)
     status = []
+    last_post = load_json(LAST_POST, {})
 
     for src in sources:
         try:
@@ -459,6 +461,9 @@ def main() -> int:
             status.append({"id": src["id"], "ok": False, "new": 0,
                            "error": "Stranica se otvara, ali na njoj nije pronađena nijedna objava (možda je promijenjena adresa ili izgled stranice)."})
             continue
+        newest = max((d for d in (parse_date(e["date"]) for e in entries) if d and d <= now + timedelta(days=1)), default=None)
+        if newest:  # najnovija objava u feedu (prije filtra) - za mjesečni pregled izvora koji dugo ništa ne objavljuju
+            last_post[src["id"]] = max(last_post.get(src["id"], ""), newest.date().isoformat())
         new = 0
         for e in entries:
             if not e["title"] or not e["link"] or JUNK_TITLE.search(e["title"]):
@@ -538,6 +543,8 @@ def main() -> int:
     fresh.sort(key=lambda i: i["date"], reverse=True)
     NEW_ITEMS.write_text(json.dumps(fresh, ensure_ascii=False), encoding="utf-8")
     write_health(status, sources, now)
+    ids = {s["id"] for s in sources}
+    LAST_POST.write_text(json.dumps({k: v for k, v in last_post.items() if k in ids}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     known = sorted(known_sources | {st["id"] for st in status if st["ok"]})
     KNOWN.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"Ukupno vijesti: {len(unique)}, novih za obavijest: {len(fresh)}")
