@@ -114,10 +114,12 @@ details { margin-top:.6rem; font-size:.88rem; } summary { cursor:pointer; color:
 table { border-collapse:collapse; margin-top:.4rem; } td, th { padding:.15rem .7rem .15rem 0; text-align:left; } td+td { text-align:right; }
 .note { color:var(--muted); font-size:.85rem; margin:.6rem 0 0; }
 @media (max-width: 600px) { #src .hb { grid-template-columns:1fr; gap:.1rem; } #src .hb .t { white-space:normal; margin-top:.4rem; } }
-.chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .9rem; }
-.chips button { font:inherit; font-size:.9rem; font-weight:600; min-height:40px; padding:.2rem .85rem; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
-.chips button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--bg); }
-.more-src { font-size:.85rem; color:var(--muted); margin:.5rem 0 0; }
+.pcgrid { display:grid; grid-template-columns:1fr; gap:1.4rem 2.5rem; }
+@media (min-width: 900px) { .pcgrid { grid-template-columns:1fr 1fr; } }
+.pcc h3 { margin:0; font-size:1.02rem; } .pcc .sub { margin:0 0 .5rem; }
+.pcc .hb { grid-template-columns:minmax(7rem, 55%) 1fr; }
+.pcc .hb .t { white-space:normal; line-height:1.25; padding:.15rem 0; }
+@media (max-width: 600px) { .pcc .hb { grid-template-columns:1fr; gap:.1rem; } .pcc .hb .t { white-space:normal; margin-top:.4rem; } }
 footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 </style></head><body><div class="wrap">
 <a class="back" href="./">← Vijesti</a> <a class="back" href="karta-vijesti.html">Karta vijesti →</a>
@@ -134,8 +136,8 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <p class="note">Rast od jeseni 2026. dijelom je zato što je portal tada dobio puno novih izvora, a ne samo zato što se više događalo.</p></section>
 <section class="card"><h2>Po kategorijama</h2><p class="sub">Broj vijesti</p><div id="cat"></div></section>
 <section class="card"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema)</p><div id="top"></div></section>
-<section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Odaberite kategoriju</p>
-<div class="chips" id="pc-chips" role="group" aria-label="Kategorija"></div><div id="pc"></div></section>
+<section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Svi izvori u svakoj kategoriji, od najviše vijesti prema najmanje</p>
+<div class="pcgrid" id="pc"></div></section>
 <section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno)</p><div id="src"></div></section>
 </div>
 <footer><p>Ova stranica ne broji posjetitelje i nema kolačića - brojke su samo o vijestima.</p></footer>
@@ -169,19 +171,13 @@ function hbars(id, rows, h) {
 }
 hbars('cat', D.cat, 'Kategorija'); hbars('top', D.top, 'Tema'); hbars('src', D.src, 'Izvor');
 (function () {
-var C = D.pc, chips = document.getElementById('pc-chips'), box = document.getElementById('pc');
-function show(c) {
-  chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === c); });
-  var rows = C[c], rest = rows.slice(8), n = rows.reduce(function (a, r) { return a + r.v; }, 0);
-  box.innerHTML = '';
-  hbars('pc', rows.slice(0, 8), 'Izvor');
-  box.insertAdjacentHTML('afterbegin', '<p class="sub">' + n + ' vijesti od ' + rows.length + ' izvora</p>');
-  if (rest.length) box.insertAdjacentHTML('beforeend', '<p class="more-src">Još ' + rest.length + ' izvora s ukupno ' + rest.reduce(function (a, r) { return a + r.v; }, 0) + ' vijesti (vidi tablicu).</p>');
-  var t = box.querySelector('details'); if (t) t.outerHTML = table(rows, 'Izvor');
-}
-Object.keys(C).forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.textContent = c;
-  b.addEventListener('click', function () { show(c); }); chips.appendChild(b); });
-if (Object.keys(C).length) show(Object.keys(C)[0]);
+var C = D.pc, box = document.getElementById('pc');
+Object.keys(C).forEach(function (c, k) {
+  var rows = C[c], n = rows.reduce(function (a, r) { return a + r.v; }, 0), d = document.createElement('div');
+  d.className = 'pcc'; d.id = 'pc' + k;
+  d.innerHTML = '<h3>' + esc(c) + '</h3><p class="sub">' + n + ' vijesti od ' + rows.length + ' izvora</p>';
+  box.appendChild(d); hbars(d.id, rows, 'Izvor');
+});
 })();
 </script></body></html>
 """
