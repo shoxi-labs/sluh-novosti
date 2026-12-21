@@ -260,6 +260,23 @@ def read_source(src: dict) -> list[dict]:
         return [{"title": html.unescape(strip_html(p["title"]["rendered"])), "link": p["link"],
                  "date": p["date_gmt"] + "+00:00", "summary": p.get("excerpt", {}).get("rendered", ""), "origin": ""}
                 for p in posts]
+    if src.get("hrt_page"):  # HRT radio: stranica rubrike bez živog RSS-a - popis članaka je u __NEXT_DATA__
+        page = fetch(src["hrt_page"]).decode("utf-8", "replace")
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+        if not m:
+            raise ValueError("na stranici nema popisa članaka (__NEXT_DATA__)")
+        out, stack = [], [json.loads(m.group(1))]
+        while stack:  # članci su objekti s naslovom, adresom i datumom objave
+            o = stack.pop()
+            if isinstance(o, dict):
+                if o.get("displayText") and o.get("url") and o.get("originalPublishedUtc"):
+                    out.append({"title": html.unescape(o["displayText"]).strip(), "link": o["url"],
+                                "date": re.sub(r"\.\d+Z$", "+00:00", o["originalPublishedUtc"]).replace("Z", "+00:00"),
+                                "summary": o.get("leadIn") or "", "origin": ""})
+                stack.extend(o.values())
+            elif isinstance(o, list):
+                stack.extend(o)
+        return list({e["link"]: e for e in out}.values())
     if src.get("youtube"):  # YouTube kanal: javni RSS kanala (naslov i poveznica)
         url = src["youtube"]
         if "/feeds/" not in url:  # adresa kanala (@ime) - pronađi ID kanala

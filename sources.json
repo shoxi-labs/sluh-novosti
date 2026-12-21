@@ -1,5 +1,5 @@
 {
-  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom). extra_keywords = dodatni izrazi za filtar samo tog izvora (npr. gradske naknade). exclude_keywords = vijesti tog izvora koje se preskaču (po naslovu). translate: \"EN\" / \"SL\" (jezik izvora) = uz vijesti tipka „Prevedi na hrvatski” sa strojnim prijevodom naslova i sažetka (DeepL, ključ DEEPL_API_KEY) - za izvore na stranom jeziku.",
+  "_napomena": "filter: false = sve vijesti izvora; true = samo s ključnim riječima iz keywords.json (include); \"strict\" = samo sa strožim popisom (strict) - za novinske portale. enabled: false = izvor isključen. region: hr = Hrvatska, eu = Europa/svijet. display = ime koje se prikazuje (više izvora s istim display vide se u popisu izvora samo jednom). extra_keywords = dodatni izrazi za filtar samo tog izvora (npr. gradske naknade). exclude_keywords = vijesti tog izvora koje se preskaču (po naslovu). hrt_page = stranica HRT-ova radija bez živog RSS-a (članci se čitaju iz stranice). translate: \"EN\" / \"SL\" (jezik izvora) = uz vijesti tipka „Prevedi na hrvatski” sa strojnim prijevodom naslova i sažetka (DeepL, ključ DEEPL_API_KEY) - za izvore na stranom jeziku.",
   "sources": [
     {
       "id": "dodir",
@@ -478,8 +478,8 @@
       "display": "HRT",
       "category": "Mediji",
       "region": "hr",
-      "site": "https://vijesti.hrt.hr/",
-      "feed": "https://feed.hrt.hr/sljeme/latest.xml",
+      "site": "https://radio.hrt.hr/radio-sljeme/vijesti",
+      "hrt_page": "https://radio.hrt.hr/radio-sljeme/vijesti",
       "filter": "strict",
       "enabled": true
     },
