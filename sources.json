@@ -964,7 +964,7 @@
       "site": "https://eudy.info/",
       "feed": "https://eudy.info/feed/",
       "filter": false,
-      "enabled": true,
+      "enabled": false,
       "translate": "EN"
     },
     {
