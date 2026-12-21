@@ -43,7 +43,7 @@ LAST_POST = ROOT / "data" / "izvori-zadnje.json"  # dan najnovije objave svakog 
 NEW_ITEMS = ROOT / ".new-items.json"  # nove vijesti ovog osvježavanja, za push/send.py
 
 MAX_AGE_DAYS = 730      # starije vijesti se ne prikazuju
-MAX_ITEMS = 400         # koliko vijesti se najviše čuva
+MAX_ITEMS = 600         # koliko vijesti se najviše čuva
 EXCERPT_CHARS = 140     # duljina izvatka (kratko - samo sažetak, cijeli tekst je na izvoru)
 TIMEOUT = 25
 USER_AGENT = "SluhNovosti/1.0 (+RSS agregator, nekomercijalni)"
