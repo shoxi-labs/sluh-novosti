@@ -741,6 +741,17 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 #ios-hint p {{ margin:.2rem 0; color:inherit; }}
 #ios-hint ol {{ margin:.3rem 0 .4rem; padding-left:1.3rem; }}
 #ios-hint li {{ margin:.3rem 0; }}
+#ih-play {{ margin:.3rem 0 .5rem; font:inherit; font-weight:700; padding:.5rem 1rem; min-height:44px; border-radius:999px;
+  border:2px solid var(--hint-line); background:var(--bg); color:var(--fg); cursor:pointer; display:inline-flex; align-items:center; gap:.45rem; }}
+#ih-play svg {{ width:18px; height:18px; }}
+#ih-anim {{ margin:.4rem 0 .6rem; text-align:center; }}
+#ih-anim[hidden] {{ display:none; }}
+#ih-anim svg.phone {{ width:210px; max-width:70%; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 4px 10px rgba(0,0,0,.25)); }}
+.ih-ctl {{ display:flex; justify-content:center; gap:.5rem; margin-top:.6rem; flex-wrap:wrap; }}
+.ih-ctl button {{ font:inherit; font-size:.9rem; font-weight:600; padding:.35rem .8rem; min-height:40px; border-radius:999px;
+  border:1px solid var(--hint-line); background:var(--bg); color:var(--fg); cursor:pointer; }}
+#ih-safari li.now {{ background:var(--bg); border-left:4px solid var(--hint-line); margin-left:-.6rem; padding:.2rem .4rem .2rem .45rem; border-radius:0 8px 8px 0; }}
+#ih-play[hidden] {{ display:none; }}
 #ios-hint .ih-more {{ font-size:.85rem; color:var(--muted); }}
 #ios-hint ol[hidden], #ios-hint p[hidden] {{ display:none; }}
 #ih-close {{ margin-top:.5rem; font:inherit; font-weight:600; padding:.4rem 1rem; border-radius:999px; border:1px solid var(--line);
@@ -890,6 +901,62 @@ html {{ scroll-behavior:smooth; }}
 </div>
 <div class="ios-hint" id="ios-hint" role="region" aria-label="Kako dodati na početni zaslon" hidden>
 <p class="ih-t"><b>Kako dodati na početni zaslon</b></p>
+<button type="button" id="ih-play" aria-expanded="false" aria-controls="ih-anim"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Pogledaj kako - animacija</span></button>
+<div id="ih-anim" hidden>
+<svg class="phone" viewBox="0 0 200 410" role="img" aria-label="Animacija: Dijeli, Dodaj na početni zaslon, Dodaj">
+<defs><clipPath id="ih-sheetclip"><rect x="8" y="110" width="184" height="292" rx="14"/></clipPath><clipPath id="scr"><rect x="8" y="8" width="184" height="394" rx="26"/></clipPath>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7fd6"/><stop offset="1" stop-color="#c76bb0"/></linearGradient></defs>
+<rect x="0" y="0" width="200" height="410" rx="32" fill="#1c1c1e"/>
+<g clip-path="url(#scr)">
+ <!-- Safari -->
+ <g id="a-page"><rect x="8" y="8" width="184" height="394" fill="#fbfaf7"/>
+  <rect x="8" y="8" width="184" height="30" fill="#f2f2f2"/>
+  <rect x="18" y="44" width="164" height="34" rx="6" fill="#0b5c8a"/><text x="100" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">Sluh novosti</text>
+  <rect x="18" y="88" width="164" height="44" rx="6" fill="#eef3f6"/><rect x="18" y="140" width="164" height="54" rx="6" fill="#eef3f6"/><rect x="18" y="202" width="164" height="54" rx="6" fill="#eef3f6"/><rect x="18" y="264" width="164" height="54" rx="6" fill="#eef3f6"/>
+  <g><rect x="8" y="330" width="184" height="72" fill="#f2f2f2"/>
+   <rect x="22" y="338" width="156" height="22" rx="11" fill="#e3e3e8"/><text x="100" y="353" text-anchor="middle" font-size="9" fill="#555" font-family="system-ui,sans-serif">shoxi-labs.github.io</text>
+   <g fill="none" stroke="#0a7aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 372l-6 6 6 6"/><path d="M62 372l6 6-6 6"/>
+    <g transform="translate(91 367)"><path d="M9 11V0M5.5 3.5L9 0l3.5 3.5"/><path d="M5 6H3v12h12V6h-2"/></g>
+    <path d="M128 372h12v14h-12z"/><rect x="156" y="371" width="12" height="12" rx="2"/></g></g>
+ </g>
+ <!-- Dijeli -->
+ <g id="a-sheet"><rect x="8" y="8" width="184" height="394" fill="#000" opacity=".25"/>
+  <g id="a-sheet-in"><rect x="8" y="110" width="184" height="310" rx="14" fill="#f2f2f7"/>
+   <g clip-path="url(#ih-sheetclip)"><g id="a-list">
+    <image href="icons/icon-192.png" x="18" y="122" width="26" height="26"/><text x="52" y="139" font-size="10" font-weight="700" fill="#111" font-family="system-ui,sans-serif">Sluh novosti</text>
+    <g fill="#ccd"><circle cx="34" cy="178" r="14" fill="#34c759"/><circle cx="76" cy="178" r="14" fill="#0a84ff"/><circle cx="118" cy="178" r="14" fill="#ff9f0a"/><circle cx="160" cy="178" r="14" fill="#8e8e93"/></g>
+    <g font-family="system-ui,sans-serif" font-size="10" fill="#111">
+     <rect x="16" y="206" width="168" height="168" rx="10" fill="#fff"/>
+     <text x="26" y="226">Kopiraj</text><line x1="26" y1="234" x2="184" y2="234" stroke="#e5e5ea"/>
+     <text x="26" y="254">Dodaj u popis za čitanje</text><line x1="26" y1="262" x2="184" y2="262" stroke="#e5e5ea"/>
+     <text x="26" y="282">Dodaj u Favorite</text><line x1="26" y1="290" x2="184" y2="290" stroke="#e5e5ea"/>
+     <text x="26" y="310">Pronađi na stranici</text><line x1="26" y1="318" x2="184" y2="318" stroke="#e5e5ea"/>
+     <rect id="a-row" x="16" y="319" width="168" height="27" fill="#fff4cc" opacity="0"/>
+     <text x="26" y="337" font-weight="700">Dodaj na početni zaslon</text>
+     <rect x="166" y="327" width="12" height="12" rx="3" fill="none" stroke="#111" stroke-width="1.4"/><path d="M172 330v6M169 333h6" stroke="#111" stroke-width="1.4"/>
+     <line x1="26" y1="346" x2="184" y2="346" stroke="#e5e5ea"/>
+     <text x="26" y="366">Označi</text></g>
+   </g></g></g></g>
+ <!-- Dodaj -->
+ <g id="a-add"><rect x="8" y="8" width="184" height="394" fill="#f2f2f7"/>
+  <g font-family="system-ui,sans-serif" font-size="10"><text x="18" y="50" fill="#0a7aff">Odustani</text>
+   
+   <rect id="a-addbtn" x="152" y="38" width="34" height="18" rx="9" fill="#fff4cc" opacity="0"/><text x="182" y="50" text-anchor="end" font-weight="700" fill="#0a7aff">Dodaj</text>
+   <rect x="16" y="70" width="168" height="64" rx="10" fill="#fff"/><image href="icons/icon-192.png" x="26" y="80" width="44" height="44"/>
+   <text x="80" y="98" fill="#111" font-size="11">Sluh novosti</text><line x1="80" y1="104" x2="176" y2="104" stroke="#e5e5ea"/>
+   <text x="80" y="118" fill="#8e8e93" font-size="8">shoxi-labs.github.io</text></g></g>
+ <!-- Početni zaslon -->
+ <g id="a-home"><rect x="8" y="8" width="184" height="394" fill="url(#wall)"/>
+  <g id="a-grid"></g>
+  <g id="a-new"><image href="icons/icon-192.png" x="-17" y="-17" width="34" height="34"/></g>
+  <text id="a-newlbl" font-size="7" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">Sluh novosti</text></g>
+ <!-- prst -->
+ <g id="a-tap"><circle r="11" fill="#fff" fill-opacity=".55" stroke="#333" stroke-width="2"/><circle id="a-ring" r="11" fill="none" stroke="#fff" stroke-width="3" opacity="0"/></g>
+</g>
+</svg>
+<div class="ih-ctl"><button type="button" id="ih-prev">‹ Korak</button><button type="button" id="ih-pause">Pauza</button><button type="button" id="ih-next">Korak ›</button></div>
+</div>
 <ol id="ih-safari">
 <li>Dodirnite <b>Dijeli</b> <svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> - u Safariju je na dnu ekrana. Ako ga ne vidite, prvo dodirnite <b>⋯</b> (tri točke).</li>
 <li>Pomaknite popis prema dolje i odaberite <b>Dodaj na početni zaslon</b>.</li>
@@ -1051,10 +1118,79 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
       document.getElementById('ih-inapp').hidden = !inApp;
       document.getElementById('ih-safari').hidden = inApp || other;
       document.getElementById('ih-chrome').hidden = inApp || !other;
+      document.getElementById('ih-play').hidden = inApp || other; if ((inApp || other) && window.ihAnimReset) ihAnimReset();
       hint.hidden = false; hint.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }});
     }}
   }});
-  document.getElementById('ih-close').addEventListener('click', function () {{ document.getElementById('ios-hint').hidden = true; }});
+  document.getElementById('ih-close').addEventListener('click', function () {{ if (window.ihAnimReset) ihAnimReset(); document.getElementById('ios-hint').hidden = true; }});
+(function () {{
+  var play = document.getElementById('ih-play'), box = document.getElementById('ih-anim');
+  if (!play || !box) return;
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var steps = document.querySelectorAll('#ih-safari li');
+  var page = $('a-page'), sheet = $('a-sheet'), sheetIn = $('a-sheet-in'), list = $('a-list'), row = $('a-row'),
+      add = $('a-add'), addBtn = $('a-addbtn'), home = $('a-home'), nw = $('a-new'), lbl = $('a-newlbl'), tap = $('a-tap'), ring = $('a-ring');
+  /* ikone na početnom zaslonu */
+  var cols = ['#ff9f0a','#34c759','#0a84ff','#ff375f','#5e5ce6','#64d2ff','#ffd60a','#30d158','#bf5af2','#ff453a','#8e8e93'], g = '';
+  for (var i = 0; i < 12; i++) {{ if (i === 11) continue;
+    var x = 22 + (i % 4) * 42, y = 40 + Math.floor(i / 4) * 54;
+    g += '<rect x="' + x + '" y="' + y + '" width="34" height="34" rx="8" fill="' + cols[i] + '"/>'; }}
+  $('a-grid').innerHTML = g;
+  var NX = 22 + 3 * 42 + 17, NY = 40 + 2 * 54 + 17; lbl.setAttribute('x', NX); lbl.setAttribute('y', NY + 27);
+  var T = 13, START = [0, 3.2, 8], t = 0, last = 0, running = false, plays = 0, raf = 0;
+  /* put prsta: [vrijeme, x, y, dodir] */
+  var path = [[0,150,250],[1.4,100,375,1],[2.6,100,375],[3.6,140,300],[5.6,110,273,1],[7,110,273],[8.4,140,140],[9.6,170,47,1],[10.8,170,47]];
+  function lerp(a, b, k) {{ return a + (b - a) * k; }}
+  function ease(k) {{ return k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k); }}
+  function finger(t) {{
+    for (var i = 0; i < path.length - 1; i++) if (t < path[i + 1][0]) {{
+      var a = path[i], b = path[i + 1], k = ease((t - a[0]) / (b[0] - a[0]));
+      return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+    }} var z = path[path.length - 1]; return [z[1], z[2]];
+  }}
+  function tapAt(t) {{ var r = 0; path.forEach(function (p) {{ if (p[3] && t >= p[0] && t < p[0] + .6) r = (t - p[0]) / .6; }}); return r; }}
+  function show(el, on) {{ el.style.display = on ? '' : 'none'; }}
+  function draw(t) {{
+    var s = t < START[1] ? 0 : t < START[2] ? 1 : 2;
+    steps.forEach(function (li, i) {{ li.classList.toggle('now', i === s); }});
+    show(page, t < 8.2); show(sheet, t >= 2.1 && t < 8.2); show(add, t >= 7.8 && t < 10.4); show(home, t >= 10.2);
+    sheetIn.setAttribute('transform', 'translate(0 ' + (1 - ease((t - 2.1) / .7)) * 300 + ')');
+    list.setAttribute('transform', 'translate(0 ' + (-60 * ease((t - 3.4) / 1.2)) + ')');
+    row.setAttribute('opacity', t >= 5.6 && t < 8 ? 1 : 0);
+    addBtn.setAttribute('opacity', t >= 9.6 && t < 10.4 ? 1 : 0);
+    var k = ease((t - 10.6) / .5), sc = .2 + .8 * k + .15 * Math.sin(Math.PI * k);
+    nw.setAttribute('transform', 'translate(' + NX + ' ' + NY + ') scale(' + (t < 10.6 ? 0 : sc) + ')'); lbl.setAttribute('opacity', k);
+    var f = finger(t), r = tapAt(t); tap.setAttribute('transform', 'translate(' + f[0] + ' ' + f[1] + ')');
+    tap.setAttribute('opacity', t >= 10.3 ? 0 : 1); ring.setAttribute('r', 11 + 14 * r); ring.setAttribute('opacity', r ? 1 - r : 0);
+  }}
+  function frame(now) {{
+    if (!running) return;
+    t += Math.min(.1, (now - last) / 1000); last = now;
+    if (t >= T) {{ plays++; if (plays >= 2) {{ t = T - .01; draw(t); stop(); return; }} t = 0; }}
+    draw(t); raf = requestAnimationFrame(frame);
+  }}
+  function start() {{ running = true; last = performance.now(); $('ih-pause').textContent = 'Pauza'; raf = requestAnimationFrame(frame); }}
+  function stop() {{ running = false; cancelAnimationFrame(raf); $('ih-pause').textContent = t >= T - .1 ? 'Ponovi' : 'Nastavi'; }}
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* bez animacija: svaki korak kao mirna slika */
+  var STILL = [1.5, 5.7, 9.7, 12.9];
+  function jump(dir) {{
+    var s = still ? STILL.indexOf(STILL.reduce(function (a, b) {{ return Math.abs(b - t) < Math.abs(a - t) ? b : a; }})) : (t < START[1] ? 0 : t < START[2] ? 1 : t < 10.4 ? 2 : 3);
+    s = Math.max(0, Math.min(3, s + dir));
+    t = still ? STILL[s] : (s === 3 ? 10.4 : START[s]); plays = 0; draw(t);
+    if (!still && running) last = performance.now();
+  }}
+  window.ihAnimReset = function () {{ if (!box.hidden) play.click(); }};
+  play.addEventListener('click', function () {{
+    var open = box.hidden; box.hidden = !open; play.setAttribute('aria-expanded', open);
+    play.querySelector('span').textContent = open ? 'Sakrij animaciju' : 'Pogledaj kako - animacija';
+    if (open) {{ t = still ? STILL[0] : 0; plays = 0; draw(t); if (!still) start(); else $('ih-pause').hidden = true; }}
+    else {{ stop(); steps.forEach(function (li) {{ li.classList.remove('now'); }}); }}
+  }});
+  $('ih-pause').addEventListener('click', function () {{ if (running) stop(); else {{ if (t >= T - .1) {{ t = 0; plays = 0; }} start(); }} }});
+  $('ih-prev').addEventListener('click', function () {{ jump(-1); }});
+  $('ih-next').addEventListener('click', function () {{ jump(1); }});
+}})();
   window.addEventListener('appinstalled', function () {{ installBtn.hidden = true; }});
   /* iPad se od iPadOS 13 predstavlja kao Mac - prepozna se po dodiru */
   var appleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
