@@ -152,6 +152,16 @@
       "enabled": true
     },
     {
+      "id": "ugng",
+      "name": "Udruga gluhih i nagluhih Nova Gradiška",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://ugng.hr/category/vijesti/",
+      "feed": "https://ugng.hr/category/vijesti/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "ugso-osijek",
       "name": "Udruga gluhoslijepih osoba grada Osijeka i Osječko-baranjske županije",
       "category": "Udruge",

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "karta-vijesti.html"
 
 EXTRA = {"Vukovar": (19.0, 45.35), "Koprivnica": (16.83, 46.16), "Velika Gorica": (16.07, 45.71), "Gospić": (15.37, 44.55)}
-SRC = {"sginzg": "Zagreb", "uginbpz": "Slavonski Brod", "uoos-vsz": "Vinkovci", "uoos-bjelovar": "Bjelovar", "ugso-osijek": "Osijek"}
+SRC = {"sginzg": "Zagreb", "uginbpz": "Slavonski Brod", "uoos-vsz": "Vinkovci", "uoos-bjelovar": "Bjelovar", "ugso-osijek": "Osijek", "ugng": "Nova Gradiška"}
 PAT = {"Zagreb": r"zagreb\w*", "Split": r"\bsplit(u|a|om)?\b", "Rijeka": r"\brijek\w*|\brijeci\b", "Osijek": r"osije[kč]\w*",
        "Zadar": r"\bzad(a|r)\w*", "Pula": r"\bpul(a|i|e|u)\b", "Varaždin": r"varažd\w*", "Bjelovar": r"bjelovar\w*", "Karlovac": r"karlov\w*",
        "Slavonski Brod": r"slavonsk\w* brod\w*", "Šibenik": r"šibenik\w*", "Dubrovnik": r"dubrovn\w*", "Sisak": r"\bsis(ak|ku|ka)\b",
