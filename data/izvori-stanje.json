@@ -1,14 +1,170 @@
 {
- "dgnp-mb": {
-  "error": "The read operation timed out",
-  "fail_since": "2026-12-21T10:59+00:00",
-  "name": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
-  "site": "https://www.dgnp-mb.si/"
+ "deflimpijski": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Hrvatski deflimpijski odbor",
+  "site": "https://www.deflimpijski.hr/"
+ },
+ "dgn-koroske": {
+  "error": "not well-formed (invalid token): line 1, column 119",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Društvo gluhih in naglušnih Koroške (slovenski)",
+  "site": "https://dgn-koroske.si/"
+ },
+ "dlan": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
+ "dodir": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Savez Dodir",
+  "site": "https://dodir.hr/"
+ },
+ "dubrovniknet-pretraga": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "DubrovnikNet (pretraga)",
+  "site": "https://www.dubrovniknet.hr/"
+ },
+ "dubrovniknet-puznica": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "DubrovnikNet (pretraga: pužnica)",
+  "site": "https://www.dubrovniknet.hr/"
  },
  "gogb": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-21T09:27+00:00",
   "name": "Gradska organizacija gluvih Beograd (GOGB)",
   "site": "https://gogb.org.rs/novosti/"
+ },
+ "hsgn": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih",
+  "site": "https://hsgn.hr/"
+ },
+ "hzsr": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Hrvatski zavod za socijalni rad",
+  "site": "https://socskrb.hr/novosti/"
+ },
+ "in-portal": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal - portal osoba s invaliditetom",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-cestarina": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (pretraga: cestarina)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-dodatak": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (inkluzivni dodatak)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-iskaznica": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (pretraga: iskaznica)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-kohlear": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (pretraga: kohlear)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-parkiraliste": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (pretraga: parkirališna karta)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-pretraga": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (pretraga)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-puznica": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "IN portal (pretraga: pužnica)",
+  "site": "https://in-portal.hr/"
+ },
+ "posi": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Pravobraniteljica za osobe s invaliditetom",
+  "site": "https://posi.hr/"
+ },
+ "posi-pretraga": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Pravobraniteljica za osobe s invaliditetom (inkluzivni dodatak)",
+  "site": "https://posi.hr/"
+ },
+ "prevoditelji-hzj": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+  "site": "https://www.prevoditeljihzj.eu/novosti/"
+ },
+ "rtvslo": {
+  "error": "IncompleteRead(14958 bytes read, 3 more expected)",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "RTV Slovenija",
+  "site": "https://www.rtvslo.si/"
+ },
+ "sginzg": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Savez gluhih i nagluhih Grada Zagreba",
+  "site": "https://sginzg.hr/"
+ },
+ "suvag": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Poliklinika SUVAG",
+  "site": "https://www.suvag.hr/category/nekategorizirano"
+ },
+ "uginbpz": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
+ },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
+ },
+ "uoos-vsz": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i Grada Vinkovaca",
+  "site": "https://uoos-vsz.hr/"
+ },
+ "zazeli": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Udruga Zaželi",
+  "site": "https://zazeli.hr/"
+ },
+ "zveza-gns": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-21T11:23+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (slovenski)",
+  "site": "https://zveza-gns.si/"
  }
 }
