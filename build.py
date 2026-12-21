@@ -703,10 +703,10 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
 (function () {{ try {{ var z = parseFloat(localStorage.getItem('slova')); if (z >= 80 && z <= 160) document.documentElement.style.fontSize = z + '%'; }} catch (e) {{}} }})();
 </script>
 <style>
-:root {{ --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5b5b63; --line:#e3e0d8; --accent:#0b5c8a; --chip:#eef3f6; color-scheme:light; }}
-:root[data-theme="dark"] {{ --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; color-scheme:dark; }}
+:root {{ --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5b5b63; --line:#e3e0d8; --accent:#0b5c8a; --chip:#eef3f6; --hint-bg:#fff4cc; --hint-line:#b7791f; color-scheme:light; }}
+:root[data-theme="dark"] {{ --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; --hint-bg:#3a3218; --hint-line:#e0b54a; color-scheme:dark; }}
 @media (prefers-color-scheme: dark) {{
-  :root:not([data-theme="light"]) {{ --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; color-scheme:dark; }}
+  :root:not([data-theme="light"]) {{ --bg:#16181b; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --chip:#22282e; --hint-bg:#3a3218; --hint-line:#e0b54a; color-scheme:dark; }}
 }}
 * {{ box-sizing:border-box; }}
 body {{ margin:0; background:var(--bg); color:var(--fg); font:1.125rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
@@ -737,7 +737,7 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 .intro li {{ margin:.25rem 0; }}
 .intro a {{ color:var(--accent); font-weight:600; }}
 .ios-hint {{ margin:.8rem 0 0; padding:.7rem .9rem; border-radius:10px; background:var(--chip); font-size:.95rem; }}
-#ios-hint {{ border:2px solid var(--accent); color:var(--fg); }}
+#ios-hint {{ border:2px solid var(--hint-line); background:var(--hint-bg); color:var(--fg); }}
 #ios-hint p {{ margin:.2rem 0; color:inherit; }}
 #ios-hint ol {{ margin:.3rem 0 .4rem; padding-left:1.3rem; }}
 #ios-hint li {{ margin:.3rem 0; }}
