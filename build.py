@@ -24,6 +24,7 @@ from pathlib import Path
 
 import karta
 import karta_vijesti
+import brojke
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "items.json"
@@ -551,6 +552,7 @@ def main() -> int:
     (DOCS / "index.html").write_text(render_html(unique, sources, now), encoding="utf-8")
     karta.write()
     karta_vijesti.write(unique, now.date().isoformat())
+    brojke.write(unique, sources, now)
     (DOCS / "feed.xml").write_text(render_feed(unique[:50], now), encoding="utf-8")
     sw = DOCS / "sw.js"
     if sw.exists():
@@ -1009,6 +1011,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <aside><h2>Kategorije</h2><nav aria-label="Kategorije">{chips}</nav>
 <a class="to-sources" href="#izvori">Izvori <span aria-hidden="true">↓</span></a>
 <a class="to-sources" href="karta-vijesti.html">Karta vijesti <span aria-hidden="true">→</span></a>
+<a class="to-sources" href="brojke.html">Brojke <span aria-hidden="true">→</span></a>
 <a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
 <main>
 <p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
