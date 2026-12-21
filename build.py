@@ -43,7 +43,7 @@ LAST_POST = ROOT / "data" / "izvori-zadnje.json"  # dan najnovije objave svakog 
 NEW_ITEMS = ROOT / ".new-items.json"  # nove vijesti ovog osvježavanja, za push/send.py
 
 MAX_AGE_DAYS = 730      # starije vijesti se ne prikazuju
-MAX_ITEMS = 600         # koliko vijesti se najviše čuva
+MAX_ITEMS = 1000        # koliko vijesti se najviše čuva
 EXCERPT_CHARS = 140     # duljina izvatka (kratko - samo sažetak, cijeli tekst je na izvoru)
 TIMEOUT = 25
 USER_AGENT = "SluhNovosti/1.0 (+RSS agregator, nekomercijalni)"
@@ -859,6 +859,11 @@ html {{ scroll-behavior:smooth; }}
   box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer; }}
 #gore[hidden] {{ display:none; }}
 @media (min-width: 1000px) {{ #gore {{ display:none; }} }}
+.more {{ grid-column:1 / -1; text-align:center; margin:1.2rem 0 2rem; }}
+.more[hidden] {{ display:none; }}
+.more-count {{ color:var(--muted); margin:0 0 .6rem; font-size:.95rem; }}
+#more {{ font:inherit; font-weight:600; font-size:1.05rem; padding:.8rem 1.6rem; min-height:48px; border-radius:999px; border:2px solid var(--accent); background:var(--bg); color:var(--accent); cursor:pointer; }}
+#more:hover {{ background:var(--accent); color:#fff; }}
 </style>
 </head>
 <body>
@@ -937,7 +942,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
 <main>
 <p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
-{"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p>
+{"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p><div class="more" id="more-box" hidden><p class="more-count" id="more-count"></p><button type="button" id="more">Pogledaj više vijesti</button></div>
 </main>
 </div>
 <footer>
@@ -1122,8 +1127,13 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
   /* hrvatski prijevod stranih vijesti - traženje "gluhi" nađe i "deaf" */
   var trTexts = Array.prototype.map.call(articles, function (a) {{ return fold((a.getAttribute('data-tr-t') || '') + ' ' + (a.getAttribute('data-tr-e') || '')); }});
   var active = document.querySelector('nav button[aria-pressed="true"]') || buttons[0];
+  /* Pogledaj više: u kategoriji prvo 30 najnovijih (Hrvatska 40), svaki dodir još toliko; pretraga pokazuje sve */
+  var moreBox = document.getElementById('more-box'), moreBtn = document.getElementById('more'), moreCount = document.getElementById('more-count');
+  var stepFor = function (b) {{ return b.getAttribute('data-region') === 'hr' && !b.hasAttribute('data-video') ? 40 : 30; }};
+  var limit = 0;
   var apply = function () {{
-    var words = fold(q.value).split(/\\s+/).filter(Boolean), shown = 0, viaTr = false;
+    var words = fold(q.value).split(/\\s+/).filter(Boolean), shown = 0, viaTr = false, extra = 0;
+    if (!limit) limit = stepFor(active);
     var cat = active.getAttribute('data-cat'), region = active.getAttribute('data-region'), video = active.hasAttribute('data-video');
     buttons.forEach(function (x) {{ x.setAttribute('aria-pressed', !words.length && x === active ? 'true' : 'false'); }});
     articles.forEach(function (a, i) {{
@@ -1134,7 +1144,7 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
         ? !(inOwn || inTr)   /* traži u svim kategorijama */
         : (region ? (a.getAttribute('data-region') !== region || (video && !a.hasAttribute('data-video')))
                   : (!!cat && a.getAttribute('data-cat') !== cat));
-      if (!a.hidden) shown++;
+      if (!a.hidden) {{ shown++; if (!words.length && shown > limit) {{ a.hidden = true; extra++; }} }}
     }});
     if (window.trBar) window.trBar();
     qClear.hidden = !q.value;
@@ -1142,13 +1152,24 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
     found.textContent = words.length ? (shown ? 'Pronađeno: ' + shown + ' (u svim kategorijama' + (viaTr ? ', i u prijevodima' : '') + ')' : '') : '';
     emptyEl.textContent = words.length ? 'Nema vijesti za "' + q.value.trim() + '".' : emptyText;
     emptyEl.hidden = shown > 0;
+    moreBox.hidden = !extra;
+    if (extra) {{ moreCount.textContent = 'Prikazano ' + (shown - extra) + ' od ' + shown + ' vijesti';
+      moreBtn.textContent = 'Pogledaj više vijesti (još ' + Math.min(stepFor(active), extra) + ')'; }}
   }};
   buttons.forEach(function (b) {{
-    b.addEventListener('click', function () {{ active = b; q.value = ''; apply(); }});
+    b.addEventListener('click', function () {{ active = b; q.value = ''; limit = 0; apply(); }});
   }});
   q.addEventListener('input', apply);
+  moreBtn.addEventListener('click', function () {{
+    var vis = function () {{ return Array.prototype.filter.call(articles, function (x) {{ return !x.hidden; }}); }};
+    var before = vis().length;
+    limit += stepFor(active); apply();
+    var next = vis()[before], l = next && next.querySelector('h2 a');
+    if (l) l.focus({{ preventScroll: true }});
+  }});
   q.addEventListener('keydown', function (ev) {{ if (ev.key === 'Escape') {{ q.value = ''; apply(); }} }});
   qClear.addEventListener('click', function () {{ q.value = ''; apply(); q.focus(); }});
+  apply();  /* od početka samo prvih 30 (Hrvatska 40) */
 
   /* Strane vijesti prikazane su prevedene; tipka vrati izvornik, drugi dodir opet prijevod */
   var setTr = function (art, on) {{
