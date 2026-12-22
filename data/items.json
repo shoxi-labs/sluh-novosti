@@ -1655,6 +1655,19 @@
   "first_seen": "2026-12-07T10:12:16.500314+00:00"
  },
  {
+  "id": "499cf2b1bbbe65d2",
+  "title": "Kad dopis postane razumljiv: podrška gluhim i nagluhim osobama",
+  "link": "https://zazeli.hr/kad-dopis-postane-razumljiv-podrska-gluhim-i-nagluhim-osobama/",
+  "date": "2026-11-26T09:42:23+00:00",
+  "excerpt": "Služben dopis, račun, poruka koja izgleda sumnjivo. Kad je tekst složen, i obična stvar može postati prepreka. Zato u programu „Zaželi …",
+  "source": "Udruga Zaželi",
+  "source_id": "zazeli",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-22T11:23:14.667994+00:00"
+ },
+ {
   "id": "f38b5ff17cf38157",
   "title": "EFHOH contributes to discussions on accessibility at the European Accessibility Summit 2026",
   "link": "https://efhoh.org/2026/11/efhoh-contributes-to-discussions-on-accessibility-at-the-european-accessibility-summit-2026/",
@@ -5255,8 +5268,8 @@
   "region": "regija",
   "video": false,
   "first_seen": "2026-12-09T23:05:13.198489+00:00",
-  "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za tumače 1'",
-  "tr_excerpt": "POZIV NA PREZENTACIJU STRUČNOG IZDANJA 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
+  "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za prevoditelje 1'",
+  "tr_excerpt": "POZIV NA PREZENTACIJU STRUČNE PUBLIKACIJE 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
   "tr_lang": "SL"
  },
  {
