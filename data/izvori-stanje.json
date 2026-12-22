@@ -1,14 +1,146 @@
 {
+ "deflimpijski": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Hrvatski deflimpijski odbor",
+  "site": "https://www.deflimpijski.hr/"
+ },
+ "dlan": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
+ "dodir": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Savez Dodir",
+  "site": "https://dodir.hr/"
+ },
  "gogb": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-22T13:23+00:00",
   "name": "Gradska organizacija gluvih Beograd (GOGB)",
   "site": "https://gogb.org.rs/novosti/"
  },
+ "hsgn": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih",
+  "site": "https://hsgn.hr/"
+ },
+ "hzsr": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Hrvatski zavod za socijalni rad",
+  "site": "https://socskrb.hr/novosti/"
+ },
+ "in-portal": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal - portal osoba s invaliditetom",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-cestarina": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (pretraga: cestarina)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-dodatak": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (inkluzivni dodatak)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-iskaznica": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (pretraga: iskaznica)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-kohlear": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (pretraga: kohlear)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-parkiraliste": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (pretraga: parkirališna karta)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-pretraga": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (pretraga)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-puznica": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "IN portal (pretraga: pužnica)",
+  "site": "https://in-portal.hr/"
+ },
+ "posi": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Pravobraniteljica za osobe s invaliditetom",
+  "site": "https://posi.hr/"
+ },
+ "posi-pretraga": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Pravobraniteljica za osobe s invaliditetom (inkluzivni dodatak)",
+  "site": "https://posi.hr/"
+ },
+ "sginzg": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Savez gluhih i nagluhih Grada Zagreba",
+  "site": "https://sginzg.hr/"
+ },
+ "suvag": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Poliklinika SUVAG",
+  "site": "https://www.suvag.hr/category/nekategorizirano"
+ },
+ "uginbpz": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
+ },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
+ },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
+ },
+ "uoos-vsz": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i Grada Vinkovaca",
+  "site": "https://uoos-vsz.hr/"
+ },
+ "zazeli": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Udruga Zaželi",
+  "site": "https://zazeli.hr/"
+ },
+ "zveza-gns": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-22T14:23+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (slovenski)",
+  "site": "https://zveza-gns.si/"
  }
 }
