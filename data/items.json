@@ -558,6 +558,22 @@
   "first_seen": "2026-12-15T09:23:11.325841+00:00"
  },
  {
+  "id": "8b722f62d4d50bc0",
+  "title": "Media Accreditation – Winter Deaflympics 2027",
+  "link": "https://www.deaflympics.com/news/media-accreditation-winter-deaflympics-2027",
+  "date": "2026-12-15T12:00:00+00:00",
+  "excerpt": "",
+  "source": "ICSD - Deaflympics (engleski)",
+  "source_id": "deaflympics",
+  "category": "Sport",
+  "region": "eu",
+  "video": false,
+  "first_seen": "2026-12-11T09:44:47.532267+00:00",
+  "tr_title": "Akreditacija za medije – Zimske Deaflympics 2027.",
+  "tr_excerpt": "",
+  "tr_lang": "EN"
+ },
+ {
   "id": "3d287fa42203da94",
   "title": "Dan invalidov, pravice vsak dan",
   "link": "https://www.youtube.com/watch?v=41uZtXGsV60",
@@ -2176,22 +2192,6 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-06T17:51:03.509361+00:00"
- },
- {
-  "id": "8b722f62d4d50bc0",
-  "title": "Media Accreditation – Winter Deaflympics 2027",
-  "link": "https://www.deaflympics.com/news/media-accreditation-winter-deaflympics-2027",
-  "date": "2026-11-15T12:00:00+00:00",
-  "excerpt": "",
-  "source": "ICSD - Deaflympics (engleski)",
-  "source_id": "deaflympics",
-  "category": "Sport",
-  "region": "eu",
-  "video": false,
-  "first_seen": "2026-12-11T09:44:47.532267+00:00",
-  "tr_title": "Akreditacija za medije – Zimske Deaflympics 2027.",
-  "tr_excerpt": "",
-  "tr_lang": "EN"
  },
  {
   "id": "517506a5004059c8",
@@ -5308,7 +5308,7 @@
   "video": false,
   "first_seen": "2026-12-09T23:05:13.198489+00:00",
   "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za tumače 1'",
-  "tr_excerpt": "POZIV NA PREDSTAVLJANJE SPECIJALISTIČKE PUBLIKACIJE 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
+  "tr_excerpt": "POZIV NA PREZENTACIJU STRUČNE PUBLIKACIJE 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
   "tr_lang": "SL"
  },
  {
