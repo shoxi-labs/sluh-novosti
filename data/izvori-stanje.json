@@ -1,9 +1,9 @@
 {
- "slava-raskaj": {
-  "error": "HTTP Error 500: Internal Server Error",
-  "fail_since": "2026-12-22T12:23+00:00",
-  "name": "Centar Slava Raškaj Zagreb",
-  "site": "https://centar-sraskaj-zg.skole.hr/"
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-22T13:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
  },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
