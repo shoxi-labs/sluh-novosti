@@ -29,6 +29,12 @@
   "name": "Filmaktiv (YouTube, samo videi o gluhima i na znakovnom jeziku)",
   "site": "https://www.youtube.com/channel/UCSV1TuTVNPAwwJl3TCs5S-Q"
  },
+ "yt-gkrijeka": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-22T06:48+00:00",
+  "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/@GKRijeka"
+ },
  "yt-gluhatv": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-22T06:23+00:00",
@@ -58,5 +64,11 @@
   "fail_since": "2026-12-22T06:23+00:00",
   "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
+ },
+ "yt-zveza-gns": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-22T06:48+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
  }
 }
