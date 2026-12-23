@@ -744,7 +744,7 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 .intro li {{ margin:.25rem 0; }}
 .intro a {{ color:var(--accent); font-weight:600; }}
 .ios-hint {{ margin:.8rem 0 0; padding:.7rem .9rem; border-radius:10px; background:var(--chip); font-size:.95rem; }}
-#srcbar {{ grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .8rem; margin:0 0 1rem; padding:.6rem .8rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); }}
+#srcbar {{ grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .8rem; margin:0 0 1rem; }}
 #srcbar[hidden] {{ display:none; }}
 #srcbar label {{ font-weight:700; font-size:.95rem; }}
 #srcbar select {{ font:inherit; flex:1 1 16rem; max-width:32rem; min-width:0; min-height:44px; padding:.4rem 2.6rem .4rem .7rem; border-radius:10px; border:1px solid var(--line); color:var(--fg); -webkit-appearance:none; appearance:none; cursor:pointer; background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center / 1rem; }}
