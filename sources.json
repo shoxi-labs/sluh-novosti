@@ -81,7 +81,8 @@
       "feed": "",
       "filter": "strict",
       "enabled": true,
-      "html_links": "mrosp\\.gov\\.hr/vijesti/[^/?#]+/\\d+"
+      "html_links": "mrosp\\.gov\\.hr/vijesti/[^/?#]+/\\d+",
+      "html_fetch_text": true
     },
     {
       "id": "hzsr",
