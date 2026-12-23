@@ -646,6 +646,7 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
     for it in items:
         rows.append(
             f'<article data-cat="{e(it["category"])}" data-region="{e(it.get("region", "hr"))}"'
+            + f' data-src="{e(re.sub(r"\s*\([^)]*\)$", "", it["source"]))}"'
             + (' data-video="1"' if it.get("video") else "")
             + (" hidden" if hr_default and it.get("region", "hr") != "hr" else "") + tr_attrs(it) + ">"
             '<div class="mrow">'
@@ -743,6 +744,11 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 .intro li {{ margin:.25rem 0; }}
 .intro a {{ color:var(--accent); font-weight:600; }}
 .ios-hint {{ margin:.8rem 0 0; padding:.7rem .9rem; border-radius:10px; background:var(--chip); font-size:.95rem; }}
+#srcbar {{ margin:0 0 1rem; padding:.7rem .8rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); }}
+#srcbar[hidden] {{ display:none; }}
+#srcbar label {{ display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; flex-wrap:wrap; font-weight:700; font-size:.95rem; margin:0 0 .45rem; }}
+#srcbar label small {{ font-weight:400; color:var(--muted); }}
+#srcbar select {{ font:inherit; width:100%; min-height:44px; padding:.4rem .6rem; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }}
 #ios-hint {{ border:2px solid var(--hint-line); background:var(--hint-bg); color:var(--fg); }}
 #ios-hint p {{ margin:.2rem 0; color:inherit; }}
 #ios-hint ol {{ margin:.3rem 0 .4rem; padding-left:1.3rem; }}
@@ -1016,6 +1022,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <a class="to-sources" href="brojke.html">Brojke <span aria-hidden="true">→</span></a>
 <a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
 <main>
+<div id="srcbar" hidden><label for="src-sel"><span>Izvor</span> <small id="src-info"></small></label><select id="src-sel"></select></div>
 <p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
 {"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p><div class="more" id="more-box" hidden><p class="more-count" id="more-count"></p><button type="button" id="more">Pogledaj više vijesti</button></div>
 </main>
@@ -1262,6 +1269,8 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
   var articles = document.querySelectorAll('article');
   var q = document.getElementById('q'), qClear = document.getElementById('q-clear'), found = document.getElementById('found');
   var emptyEl = document.getElementById('empty'), emptyText = emptyEl.textContent;
+  /* Filter po izvoru: u svim kategorijama osim Hrvatske i Sve (padajući popis iznad vijesti) */
+  var srcBar = document.getElementById('srcbar'), srcSel = document.getElementById('src-sel'), srcInfo = document.getElementById('src-info'), srcVal = '';
   /* mala slova i bez kvačica (č→c, đ→d...), da "cesto" nađe i "često" */
   var fold = function (t) {{ return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd'); }};
   /* bez teksta poveznice "Prevedi na hrvatski", da traženje "hrvatski" ne nađe sve strane vijesti */
@@ -1280,6 +1289,7 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
     var words = fold(q.value).split(/\\s+/).filter(Boolean), shown = 0, viaTr = false, extra = 0;
     if (!limit) limit = stepFor(active);
     var cat = active.getAttribute('data-cat'), region = active.getAttribute('data-region'), video = active.hasAttribute('data-video');
+    var useSrc = !words.length && !srcBar.hidden && srcVal;
     buttons.forEach(function (x) {{ x.setAttribute('aria-pressed', !words.length && x === active ? 'true' : 'false'); }});
     articles.forEach(function (a, i) {{
       var inOwn = words.every(function (w) {{ return texts[i].indexOf(w) !== -1; }});
@@ -1289,10 +1299,12 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
         ? !(inOwn || inTr)   /* traži u svim kategorijama */
         : (region ? (a.getAttribute('data-region') !== region || (video && !a.hasAttribute('data-video')))
                   : (!!cat && a.getAttribute('data-cat') !== cat));
+      if (useSrc && !a.hidden && a.getAttribute('data-src') !== srcVal) a.hidden = true;
       if (!a.hidden) {{ shown++; if (!words.length && shown > limit) {{ a.hidden = true; extra++; }} }}
     }});
     if (window.trBar) window.trBar();
     qClear.hidden = !q.value;
+    if (srcBar.dataset.ok) srcBar.hidden = !!words.length;
     found.hidden = !words.length;
     found.textContent = words.length ? (shown ? 'Pronađeno: ' + shown + ' (u svim kategorijama' + (viaTr ? ', i u prijevodima' : '') + ')' : '') : '';
     emptyEl.textContent = words.length ? 'Nema vijesti za "' + q.value.trim() + '".' : emptyText;
@@ -1301,8 +1313,27 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
     if (extra) {{ moreCount.textContent = 'Prikazano ' + (shown - extra) + ' od ' + shown + ' vijesti';
       moreBtn.textContent = 'Pogledaj više vijesti (još ' + Math.min(stepFor(active), extra) + ')'; }}
   }};
+  var buildSrc = function () {{
+    var region = active.getAttribute('data-region'), cat = active.getAttribute('data-cat');
+    srcVal = ''; srcBar.hidden = true; delete srcBar.dataset.ok;
+    if ((region === 'hr' && !active.hasAttribute('data-video')) || cat === '') return;
+    var cnt = {{}}, tot = 0;
+    articles.forEach(function (a) {{
+      var inCat = region ? (a.getAttribute('data-region') === region && (!active.hasAttribute('data-video') || a.hasAttribute('data-video')))
+                         : a.getAttribute('data-cat') === cat;
+      if (inCat) {{ var s = a.getAttribute('data-src'); cnt[s] = (cnt[s] || 0) + 1; tot++; }}
+    }});
+    var list = Object.keys(cnt).sort(function (x, y) {{ return cnt[y] - cnt[x] || x.localeCompare(y, 'hr'); }});
+    if (list.length < 2) return;
+    srcSel.innerHTML = '';
+    srcSel.add(new Option('Svi izvori (' + tot + ')', ''));
+    list.forEach(function (s) {{ srcSel.add(new Option(s + ' (' + cnt[s] + ')', s)); }});
+    srcInfo.textContent = list.length + ' izvora u kategoriji ' + active.querySelector('.t').textContent;
+    srcBar.dataset.ok = '1'; srcBar.hidden = false;
+  }};
+  srcSel.addEventListener('change', function () {{ srcVal = srcSel.value; limit = 0; apply(); }});
   buttons.forEach(function (b) {{
-    b.addEventListener('click', function () {{ active = b; q.value = ''; limit = 0; apply(); }});
+    b.addEventListener('click', function () {{ active = b; q.value = ''; limit = 0; buildSrc(); apply(); }});
   }});
   q.addEventListener('input', apply);
   moreBtn.addEventListener('click', function () {{
