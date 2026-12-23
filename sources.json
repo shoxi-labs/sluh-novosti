@@ -85,6 +85,58 @@
       "html_fetch_text": true
     },
     {
+      "id": "vlada",
+      "name": "Vlada Republike Hrvatske",
+      "site": "https://vlada.gov.hr/vijesti/8",
+      "feed": "",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true,
+      "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
+      "html_fetch_text": true,
+      "display": "Vlada Republike Hrvatske"
+    },
+    {
+      "id": "vlada-pretraga",
+      "name": "Vlada Republike Hrvatske (pretraga)",
+      "site": "https://vlada.gov.hr/vijesti/8?pojam=gluh&datumod=&datumdo=&tip=0&tip2=0&tema=0&profil=0",
+      "feed": "",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true,
+      "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
+      "html_fetch_text": true,
+      "display": "Vlada Republike Hrvatske"
+    },
+    {
+      "id": "vlada-dodatak",
+      "name": "Vlada Republike Hrvatske (inkluzivni dodatak)",
+      "site": "https://vlada.gov.hr/vijesti/8?pojam=inkluzivnog+dodatka&datumod=&datumdo=&tip=0&tip2=0&tema=0&profil=0",
+      "feed": "",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true,
+      "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
+      "html_fetch_text": true,
+      "display": "Vlada Republike Hrvatske"
+    },
+    {
+      "id": "vlada-jednokratno",
+      "name": "Vlada Republike Hrvatske (vaučer)",
+      "site": "https://vlada.gov.hr/vijesti/8?pojam=vau%C4%8Der&datumod=&datumdo=&tip=0&tip2=0&tema=0&profil=0",
+      "feed": "",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true,
+      "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
+      "html_fetch_text": true,
+      "display": "Vlada Republike Hrvatske"
+    },
+    {
       "id": "hzsr",
       "name": "Hrvatski zavod za socijalni rad",
       "category": "Prava i institucije",
