@@ -281,6 +281,16 @@
       "enabled": true
     },
     {
+      "id": "generacija",
+      "name": "Generacija.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "site": "https://generacija.hr/",
+      "feed": "https://generacija.hr/feed/",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "mirovina-novosti",
       "name": "Mirovina.hr (novosti)",
       "display": "Mirovina.hr",
