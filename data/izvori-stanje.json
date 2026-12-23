@@ -1,9 +1,51 @@
 {
+ "dgn-koroske": {
+  "error": "not well-formed (invalid token): line 1, column 119",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Društvo gluhih in naglušnih Koroške (slovenski)",
+  "site": "https://dgn-koroske.si/"
+ },
+ "dgnp-mb": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
+  "site": "https://www.dgnp-mb.si/"
+ },
+ "dlan": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
+ "prevoditelji-hzj": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+  "site": "https://www.prevoditeljihzj.eu/novosti/"
+ },
+ "sginzg": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Savez gluhih i nagluhih Grada Zagreba",
+  "site": "https://sginzg.hr/"
+ },
+ "uginbpz": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
+ },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
+ },
+ "yt-dodir": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Savez Dodir (YouTube)",
+  "site": "https://www.youtube.com/user/udrugadodir"
  },
  "yt-edso": {
   "error": "HTTP Error 503: Service Unavailable",
@@ -29,6 +71,12 @@
   "name": "Gluha televizija (YouTube)",
   "site": "https://www.youtube.com/@GluhaTelevizija"
  },
+ "yt-hsgn": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
+  "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
+ },
  "yt-kulturasvima": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-23T04:23+00:00",
@@ -46,5 +94,11 @@
   "fail_since": "2026-12-23T04:23+00:00",
   "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
+ },
+ "yt-zveza-gns": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-23T06:23+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
  }
 }
