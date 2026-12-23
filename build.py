@@ -834,6 +834,21 @@ html {{ scroll-behavior:smooth; }}
   border:1px dashed var(--line); border-radius:10px; color:var(--accent); text-decoration:none; font-size:.95rem; }}
 .to-sources:hover, .to-sources:focus {{ border-style:solid; border-color:var(--accent); }}
 @media (min-width: 1000px) {{ .to-sources {{ display:flex; justify-content:space-between; margin-top:.8rem; }} }}
+.to-sources .sm {{ display:none; }}
+@media (max-width: 999px) {{
+  .linkrow {{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.35rem; margin:.2rem 0 .8rem; }}
+  .linkrow .to-sources {{ margin:0; justify-content:center; text-align:center; line-height:1.15; padding:.3rem .4rem; }}
+  .linkrow .to-sources .ar {{ display:none; }}
+}}
+@media (max-width: 600px) {{
+  .linkrow {{ gap:.3rem; }}
+  .linkrow .to-sources {{ font-size:.82rem; padding:.25rem .3rem; }}
+  .to-sources .lg {{ display:none; }}
+  .to-sources .sm {{ display:inline; }}
+  #srcbar {{ flex-wrap:nowrap; }}
+  #srcbar select {{ flex:1 1 auto; }}
+  #srcbar small {{ display:none; }}
+}}
 .contact-box {{ scroll-margin-top:1rem; max-width:40rem; margin:2.2rem 0 1.8rem; padding:1.2rem 1.3rem 1.3rem;
   background:var(--chip); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; }}
 .guide summary {{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:44px; }}
@@ -1017,10 +1032,12 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <p class="found" id="found" role="status" aria-live="polite" hidden></p>
 <div class="layout">
 <aside><h2>Kategorije</h2><nav aria-label="Kategorije">{chips}</nav>
+<div class="linkrow">
 <a class="to-sources" href="#izvori">Izvori <span aria-hidden="true">↓</span></a>
-<a class="to-sources" href="karta-vijesti.html">Karta vijesti <span aria-hidden="true">→</span></a>
-<a class="to-sources" href="brojke.html">Brojke <span aria-hidden="true">→</span></a>
-<a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
+<a class="to-sources" href="karta-vijesti.html">Karta vijesti <span class="ar" aria-hidden="true">→</span></a>
+<a class="to-sources" href="brojke.html">Brojke <span class="ar" aria-hidden="true">→</span></a>
+<a class="to-sources" href="karta.html" aria-label="Karta udruga HSGN-a"><span class="lg">Karta udruga HSGN-a</span><span class="sm" aria-hidden="true">Udruge HSGN</span> <span class="ar" aria-hidden="true">→</span></a>
+</div></aside>
 <main>
 <div id="srcbar" hidden><label for="src-sel">Izvor</label><select id="src-sel"></select><small id="src-info"></small></div>
 <p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
