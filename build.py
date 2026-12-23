@@ -249,11 +249,15 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
 def article_text(raw: bytes) -> str:
     """Samo tekst članka (bez izbornika i podnožja) - za provjeru ključnih riječi."""
     page = raw.decode("utf-8", "replace")
-    m = (re.search(r'<article\b.*?</article>', page, re.S | re.I)
+    # Vlada RH (vlada.gov.hr): samo tekst članka, bez izbornika i "Povezanih vijesti" (koje spominju druge teme)
+    m = (re.search(r'<div class="article-content".*?(?=<div class="(?:doc-list-wrapper|gallery-wrapper|similar-news))', page, re.S | re.I)
+         or re.search(r'<article\b.*?</article>', page, re.S | re.I)
          or re.search(r'<main\b.*?</main>', page, re.S | re.I)
          or re.search(r'<div[^>]+class="[^"]*(?:entry-content|post-content|elementor-widget-theme-post-content)[^"]*".*?</div>\s*</div>', page, re.S | re.I)
          # stranice ministarstava (gov.hr): članak je u article_left, a desno je stupac article_right
-         or re.search(r'<div class="article_left".*?(?=<div class="article_right")', page, re.S | re.I))
+         or re.search(r'<div class="article_left".*?(?=<div class="article_right")', page, re.S | re.I)
+         # Grad Zagreb (zagreb.hr): tekst je u <div id="opis">, iza njega su tipke za dijeljenje
+         or re.search(r'<div id="opis".*?(?=<div class="actions_container)', page, re.S | re.I))
     return strip_html(m.group(0)) if m else ""
 
 
