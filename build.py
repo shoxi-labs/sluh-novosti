@@ -744,11 +744,11 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 .intro li {{ margin:.25rem 0; }}
 .intro a {{ color:var(--accent); font-weight:600; }}
 .ios-hint {{ margin:.8rem 0 0; padding:.7rem .9rem; border-radius:10px; background:var(--chip); font-size:.95rem; }}
-#srcbar {{ margin:0 0 1rem; padding:.7rem .8rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); }}
+#srcbar {{ grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .8rem; margin:0 0 1rem; padding:.6rem .8rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); }}
 #srcbar[hidden] {{ display:none; }}
-#srcbar label {{ display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; flex-wrap:wrap; font-weight:700; font-size:.95rem; margin:0 0 .45rem; }}
-#srcbar label small {{ font-weight:400; color:var(--muted); }}
-#srcbar select {{ font:inherit; width:100%; min-height:44px; padding:.4rem .6rem; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }}
+#srcbar label {{ font-weight:700; font-size:.95rem; }}
+#srcbar select {{ font:inherit; flex:1 1 16rem; max-width:32rem; min-width:0; min-height:44px; padding:.4rem .6rem; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }}
+#srcbar small {{ color:var(--muted); font-size:.9rem; }}
 #ios-hint {{ border:2px solid var(--hint-line); background:var(--hint-bg); color:var(--fg); }}
 #ios-hint p {{ margin:.2rem 0; color:inherit; }}
 #ios-hint ol {{ margin:.3rem 0 .4rem; padding-left:1.3rem; }}
@@ -1022,7 +1022,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <a class="to-sources" href="brojke.html">Brojke <span aria-hidden="true">→</span></a>
 <a class="to-sources" href="karta.html">Karta udruga HSGN-a <span aria-hidden="true">→</span></a></aside>
 <main>
-<div id="srcbar" hidden><label for="src-sel"><span>Izvor</span> <small id="src-info"></small></label><select id="src-sel"></select></div>
+<div id="srcbar" hidden><label for="src-sel">Izvor</label><select id="src-sel"></select><small id="src-info"></small></div>
 <p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
 {"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p><div class="more" id="more-box" hidden><p class="more-count" id="more-count"></p><button type="button" id="more">Pogledaj više vijesti</button></div>
 </main>
