@@ -834,7 +834,7 @@ article p {{ margin:.2rem 0; }}
   .topbar #srcbar {{ min-width:0; flex-wrap:nowrap; }}
   .topbar #srcbar select {{ max-width:none; width:100%; min-width:12rem; }}
   .topbar .trbar {{ flex:0 1 auto; margin:0; }}
-  .topbar #srcbar:not([hidden]) ~ .trbar:not([hidden]) {{ margin-left:auto; }}
+  .topbar .trbar {{ order:-1; }}
   .topbar:has(.trbar:not([hidden])) #src-info {{ display:none; }}
 }}
 .trbar {{ grid-column:1 / -1; align-self:start; display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; margin:0 0 .9rem; padding:.55rem .8rem;
