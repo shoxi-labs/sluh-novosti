@@ -113,24 +113,6 @@
       "html_fetch_text": true
     },
     {
-      "id": "zagreb-jednokratno",
-      "name": "Grad Zagreb (starije vijesti)",
-      "category": "Prava i institucije",
-      "region": "hr",
-      "site": "https://zagreb.hr/Clanak.aspx?kategorija=17&page=2",
-      "feed": "",
-      "html_links": "zagreb\\.hr/[^?#]+/\\d{5,}/?$",
-      "filter": "strict",
-      "enabled": true,
-      "html_need_date": true,
-      "extra_keywords": [
-        "doplat\\w* za pomoć i njeg",
-        "osobn\\w* invalidnin"
-      ],
-      "html_fetch_text": true,
-      "display": "Grad Zagreb"
-    },
-    {
       "id": "suvag",
       "name": "Poliklinika SUVAG",
       "category": "Prava i institucije",
