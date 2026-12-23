@@ -201,6 +201,19 @@
   "first_seen": "2026-12-21T13:07:27.279788+00:00"
  },
  {
+  "id": "a6d5e530a32a5a3e",
+  "title": "Veća prava, više sati podrške i gotovo dvostruko veća ulaganja u osobnu asistenciju",
+  "link": "https://mrosp.gov.hr/vijesti/veca-prava-vise-sati-podrske-i-gotovo-dvostruko-veca-ulaganja-u-osobnu-asistenciju/14235",
+  "date": "2026-12-21T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
+  "source_id": "mrosp",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-23T11:00:58.060731+00:00"
+ },
+ {
   "id": "90b7458541c240d3",
   "title": "Božićno druženje i godišnji sastanak članova",
   "link": "https://ugng.hr/bozicno-druzenje-i-godisnji-sastanak-clanova/",
@@ -402,6 +415,19 @@
   "tr_title": "Mjesečni pregled rada ZDGNS-a",
   "tr_excerpt": "Dobrodošli u novi program \"Mjesečni pregled rada\". Donosimo vam najvažnije događaje, projekte i aktivnosti Federacije udruga gluhih i …",
   "tr_lang": "SL"
+ },
+ {
+  "id": "83d2ddead25c2558",
+  "title": "Ministar Ružić najavio jednako povećanje cijene usluge osobne asistencije za 27,3 posto za sve kategorije",
+  "link": "https://mrosp.gov.hr/vijesti/ministar-ruzic-najavio-jednako-povecanje-cijene-usluge-osobne-asistencije-za-27-3-posto-za-sve-kategorije/14232",
+  "date": "2026-12-17T12:00:00+00:00",
+  "excerpt": "",
+  "source": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
+  "source_id": "mrosp",
+  "category": "Prava i institucije",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-23T11:00:58.060731+00:00"
  },
  {
   "id": "84e84bd4494466df",
@@ -5333,8 +5359,8 @@
   "region": "regija",
   "video": false,
   "first_seen": "2026-12-09T23:05:13.198489+00:00",
-  "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za prevoditelje 1'",
-  "tr_excerpt": "POZIV NA PREZENTACIJU STRUČNOG IZDANJA 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
+  "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za tumače 1'",
+  "tr_excerpt": "POZIV NA PREZENTACIJU STRUČNE PUBLIKACIJE 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
   "tr_lang": "SL"
  },
  {
