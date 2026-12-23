@@ -805,7 +805,7 @@ nav button {{ font:inherit; font-size:.8rem; line-height:1.2; padding:.55rem .2r
   nav button[data-cat=""] {{ margin-bottom:.5rem; }}
 }}
 nav button[aria-pressed="true"] {{ background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600; }}
-main {{ display:grid; grid-template-columns:minmax(0, 1fr); column-gap:2.5rem; }}
+main {{ display:grid; grid-template-columns:minmax(0, 1fr); column-gap:2.5rem; align-content:start; }}
 @media (min-width: 900px) {{ main {{ grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); }} }}
 article {{ padding:1.1rem 0; border-bottom:1px solid var(--line); overflow-wrap:break-word; }}
 article[hidden] {{ display:none; }}
@@ -868,7 +868,7 @@ html {{ scroll-behavior:smooth; }}
   .to-sources .lg {{ display:none; }}
   .to-sources .sm {{ display:inline; }}
   #srcbar {{ flex-wrap:nowrap; }}
-  #srcbar select {{ flex:1 1 auto; }}
+  #srcbar select {{ flex:1 1 auto; min-height:40px; padding-top:.1rem; padding-bottom:.1rem; }}
   #srcbar small {{ display:none; }}
 }}
 .contact-box {{ scroll-margin-top:1rem; max-width:40rem; margin:2.2rem 0 1.8rem; padding:1.2rem 1.3rem 1.3rem;
