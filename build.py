@@ -733,6 +733,16 @@ header h1 {{ margin:0; font-size:2rem; letter-spacing:-.01em; }}
 #push[aria-pressed="true"] {{ border-color:var(--accent); color:var(--accent); font-weight:600; }}
 .intro {{ margin:1rem 0 0; padding:.9rem 1.1rem; border-left:4px solid var(--accent); background:var(--chip); border-radius:0 10px 10px 0; font-size:.95rem; }}
 .intro p {{ margin:.25rem 0; }}
+.intro-x, .intro-open, header .sub-s {{ display:none; }}
+@media (max-width: 600px) {{
+  header .sub-l {{ display:none; }}
+  header .sub-s {{ display:inline; white-space:nowrap; font-size:min(1.05rem, 4.7vw); }}
+  .intro {{ position:relative; padding-right:3rem; }}
+  .intro-x {{ display:block; position:absolute; top:.35rem; right:.35rem; width:44px; height:44px; border:0; border-radius:50%; background:none; color:var(--muted); font:inherit; font-size:1.3rem; cursor:pointer; }}
+  .intro-x:hover, .intro-x:focus-visible {{ color:var(--fg); background:var(--bg); }}
+  .intro-off .intro {{ display:none; }}
+  .intro-off .intro-open {{ display:inline-flex; align-items:center; gap:.4rem; margin:1rem 0 0; min-height:44px; padding:.35rem .8rem; border:1px solid var(--line); border-radius:10px; background:var(--chip); color:var(--accent); font:inherit; font-weight:600; font-size:.95rem; cursor:pointer; }}
+}}
 .intro details {{ margin-top:.3rem; }}
 .intro summary {{ cursor:pointer; color:var(--accent); font-weight:600; min-height:44px; display:inline-flex; align-items:center; gap:.5rem;
   margin-top:.3rem; padding:.3rem .9rem; border:1px solid var(--accent); border-radius:10px; list-style:none; }}
@@ -815,6 +825,18 @@ article p {{ margin:.2rem 0; }}
 .trb:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
 .trnote {{ display:block; margin:-.15rem 0 .25rem; font-size:.82rem; color:var(--muted); }}
 .trnote[hidden], .trfull[hidden], .trbar[hidden] {{ display:none; }}
+.topbar {{ grid-column:1 / -1; }}
+@media (min-width: 1000px) {{
+  /* Računalo: Izvor i traka prijevoda u istom retku */
+  .topbar {{ display:flex; align-items:center; gap:.6rem 1.2rem; flex-wrap:wrap; }}
+  .topbar:has(> :not([hidden])) {{ margin:0 0 .9rem; }}
+  .topbar #srcbar {{ flex:1 1 22rem; margin:0; }}
+  .topbar #srcbar {{ min-width:0; flex-wrap:nowrap; }}
+  .topbar #srcbar select {{ max-width:none; width:100%; min-width:12rem; }}
+  .topbar .trbar {{ flex:0 1 auto; margin:0; }}
+  .topbar #srcbar:not([hidden]) ~ .trbar:not([hidden]) {{ margin-left:auto; }}
+  .topbar:has(.trbar:not([hidden])) #src-info {{ display:none; }}
+}}
 .trbar {{ grid-column:1 / -1; align-self:start; display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; margin:0 0 .9rem; padding:.55rem .8rem;
   border:1px solid var(--line); border-radius:12px; font-size:.88rem; color:var(--muted); }}
 .trbar button {{ font:inherit; font-weight:600; color:var(--accent); background:none; border:0; padding:0; cursor:pointer;
@@ -909,7 +931,7 @@ html {{ scroll-behavior:smooth; }}
 <header>
 <div>
 <h1>{SITE_TITLE}</h1>
-<p>{SITE_SUBTITLE}</p>
+<p><span class="sub-l">{SITE_SUBTITLE}</span><span class="sub-s" aria-hidden="true">Za gluhe, nagluhe, gluhoslijepe i obitelji</span></p>
 </div>
 <div class="tools">
 <button type="button" id="push" hidden aria-pressed="false">
@@ -1000,7 +1022,8 @@ Dodirnite <b>⋯</b> gore ili dolje desno i odaberite <b>Otvori u Safariju</b> (
 <button type="button" id="ih-close">U redu</button>
 </div>
 </header>
-<section class="intro" aria-label="O portalu">
+<section class="intro" id="intro" aria-label="O portalu">
+<button type="button" class="intro-x" id="intro-x" aria-label="Sakrij uvod" title="Sakrij uvod">✕</button>
 <p><b>Vijesti s drugih stranica, na jednom mjestu</b> - samo o sluhu: o gluhima, nagluhima i gluhoslijepima, o znakovnom jeziku i slušnim pomagalima. Cijeli tekst je uvijek na stranici izvora.
 <b>Ima i videa:</b> pratimo YouTube kanale udruga, mnogi su na znakovnom jeziku. Prepoznaju se po oznaci <b>▶ Video</b>.
 Vijesti iz {AGE_TEXT}, najnovije prve; osvježava se svaki sat.</p>
@@ -1023,6 +1046,16 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 </ul>
 </details>
 </section>
+<button type="button" class="intro-open" id="intro-open" aria-controls="intro"><span aria-hidden="true">ℹ️</span> O portalu <span aria-hidden="true">▾</span></button>
+<script>
+/* Mobitel: uvod se može sakriti; izbor se pamti samo u pregledniku (localStorage). */
+(function () {{
+  var r = document.documentElement, x = document.getElementById('intro-x'), o = document.getElementById('intro-open');
+  try {{ if (localStorage.getItem('uvod') === 'skriven') r.classList.add('intro-off'); }} catch (e) {{}}
+  x.addEventListener('click', function () {{ r.classList.add('intro-off'); try {{ localStorage.setItem('uvod', 'skriven'); }} catch (e) {{}} o.focus(); }});
+  o.addEventListener('click', function () {{ r.classList.remove('intro-off'); try {{ localStorage.removeItem('uvod'); }} catch (e) {{}} x.focus(); }});
+}})();
+</script>
 <p class="ios-hint" id="push-msg" hidden></p>
 <div class="search" role="search">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1039,8 +1072,10 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <a class="to-sources" href="karta.html" aria-label="Karta udruga HSGN-a"><span class="lg">Karta udruga HSGN-a</span><span class="sm" aria-hidden="true">Udruge HSGN</span> <span class="ar" aria-hidden="true">→</span></a>
 </div></aside>
 <main>
+<div class="topbar">
 <div id="srcbar" hidden><label for="src-sel">Izvor</label><select id="src-sel"></select><small id="src-info"></small></div>
 <p class="trbar" id="trbar" hidden><span id="trbar-t">🌐 Strane vijesti su strojno prevedene</span> <button type="button" id="trbar-b">Prikaži sve izvornike</button></p>
+</div>
 {"".join(rows).replace(chr(8211), "-")}<p class="empty" id="empty"{"" if not rows else " hidden"}>U ovoj kategoriji još nema vijesti.</p><div class="more" id="more-box" hidden><p class="more-count" id="more-count"></p><button type="button" id="more">Pogledaj više vijesti</button></div>
 </main>
 </div>
