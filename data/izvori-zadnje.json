@@ -27,7 +27,7 @@
  "hrt-osijek": "2026-12-23",
  "hrt-pula": "2026-12-23",
  "hrt-rijeka": "2026-12-23",
- "hrt-sljeme": "2026-12-22",
+ "hrt-sljeme": "2026-12-23",
  "hrt-split": "2026-12-18",
  "hrt-sport": "2026-12-23",
  "hrt-sport-sve": "2026-12-23",
@@ -95,6 +95,7 @@
  "yt-wfd": "2026-11-30",
  "yt-zveza-gns": "2026-12-23",
  "zagreb": "2026-12-23",
+ "zagreb-jednokratno": "2026-12-16",
  "zazeli": "2026-12-16",
  "zveza-gns": "2026-11-10"
 }
