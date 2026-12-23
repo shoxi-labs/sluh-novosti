@@ -1048,12 +1048,13 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 </section>
 <button type="button" class="intro-open" id="intro-open" aria-controls="intro"><span aria-hidden="true">ℹ️</span> O portalu <span aria-hidden="true">▾</span></button>
 <script>
-/* Mobitel: uvod se može sakriti; izbor se pamti samo u pregledniku (localStorage). */
+/* Mobitel: uvod je zadano zatvoren; ako ga netko otvori, to se pamti samo u pregledniku (localStorage). */
 (function () {{
   var r = document.documentElement, x = document.getElementById('intro-x'), o = document.getElementById('intro-open');
-  try {{ if (localStorage.getItem('uvod') === 'skriven') r.classList.add('intro-off'); }} catch (e) {{}}
+  var otv = false; try {{ otv = localStorage.getItem('uvod') === 'otvoren'; }} catch (e) {{}}
+  if (!otv) r.classList.add('intro-off');
   x.addEventListener('click', function () {{ r.classList.add('intro-off'); try {{ localStorage.setItem('uvod', 'skriven'); }} catch (e) {{}} o.focus(); }});
-  o.addEventListener('click', function () {{ r.classList.remove('intro-off'); try {{ localStorage.removeItem('uvod'); }} catch (e) {{}} x.focus(); }});
+  o.addEventListener('click', function () {{ r.classList.remove('intro-off'); try {{ localStorage.setItem('uvod', 'otvoren'); }} catch (e) {{}} x.focus(); }});
 }})();
 </script>
 <p class="ios-hint" id="push-msg" hidden></p>
