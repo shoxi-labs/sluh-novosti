@@ -95,7 +95,8 @@
       "enabled": true,
       "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
       "html_fetch_text": true,
-      "display": "Vlada Republike Hrvatske"
+      "display": "Vlada Republike Hrvatske",
+      "max_text": 12000
     },
     {
       "id": "vlada-pretraga",
@@ -108,7 +109,8 @@
       "enabled": true,
       "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
       "html_fetch_text": true,
-      "display": "Vlada Republike Hrvatske"
+      "display": "Vlada Republike Hrvatske",
+      "max_text": 12000
     },
     {
       "id": "vlada-dodatak",
@@ -121,7 +123,8 @@
       "enabled": true,
       "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
       "html_fetch_text": true,
-      "display": "Vlada Republike Hrvatske"
+      "display": "Vlada Republike Hrvatske",
+      "max_text": 12000
     },
     {
       "id": "vlada-jednokratno",
@@ -134,7 +137,8 @@
       "enabled": true,
       "html_links": "vlada\\.gov\\.hr/(?!europska-hrvatska|uvjeti|sluzbenik|financijski|zakoni|programi|popisi|najcesca|pristup|izjava|javna|govori|najave|oecd)[a-z0-9-]{15,}/\\d{5}$",
       "html_fetch_text": true,
-      "display": "Vlada Republike Hrvatske"
+      "display": "Vlada Republike Hrvatske",
+      "max_text": 12000
     },
     {
       "id": "hzsr",

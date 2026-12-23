@@ -498,6 +498,8 @@ def main() -> int:
                 continue  # samo vijesti na latinici
             if any(re.search(p, e["title"], re.I) for p in src.get("exclude_keywords", ())):
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
+            if src.get("max_text") and len(e.get("body", "")) > src["max_text"]:
+                continue  # predug članak (npr. sažetak cijele sjednice Vlade) - tema je obično samo usputna
             if src.get("filter") and not relevant(f"{e['title']}\n{summary}\n{e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):
                 if src.get("youtube"):
                     log(f"[{src['id']}] preskočen video (nije o gluhima): {e['title'][:70]}")
