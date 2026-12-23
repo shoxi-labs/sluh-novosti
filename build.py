@@ -1190,6 +1190,7 @@ Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš pregledni
   play.addEventListener('click', function () {{
     var open = box.hidden; box.hidden = !open; play.setAttribute('aria-expanded', open);
     play.querySelector('span').textContent = open ? 'Sakrij animaciju' : 'Pogledaj kako - animacija';
+    play.querySelector('path').setAttribute('d', open ? 'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z' : 'M8 5v14l11-7z');
     if (open) {{ t = still ? STILL[0] : 0; plays = 0; draw(t); if (!still) start(); else $('ih-pause').hidden = true; }}
     else {{ stop(); steps.forEach(function (li) {{ li.classList.remove('now'); }}); }}
   }});
