@@ -194,6 +194,26 @@
       "enabled": true
     },
     {
+      "id": "ugno-pozega",
+      "name": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://ugno-pozega.hr/novosti/",
+      "feed": "https://ugno-pozega.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
+      "id": "ugn-dubrovnik",
+      "name": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://www.udrugagluhihdubrovnik.com/blog",
+      "feed": "https://www.udrugagluhihdubrovnik.com/blog-feed.xml",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "uoos-bjelovar",
       "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
       "category": "Udruge",
