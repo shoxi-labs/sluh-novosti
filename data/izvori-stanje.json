@@ -1,26 +1,8 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-24T17:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
- },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
- },
- "yt-gkrijeka": {
-  "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-  "fail_since": "2026-12-24T17:23+00:00",
-  "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
-  "site": "https://www.youtube.com/@GKRijeka"
- },
- "yt-zveza-gns": {
-  "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-  "fail_since": "2026-12-24T17:23+00:00",
-  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
-  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
  }
 }
