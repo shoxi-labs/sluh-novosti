@@ -1,5 +1,37 @@
 [
  {
+  "id": "3957141a39d9b3de",
+  "title": "Božič",
+  "link": "https://www.dgnp-mb.si/2026/12/24/bozic/",
+  "date": "2026-12-24T08:09:52+00:00",
+  "excerpt": "",
+  "source": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
+  "source_id": "dgnp-mb",
+  "category": "Regija",
+  "region": "regija",
+  "video": false,
+  "first_seen": "2026-12-24T08:23:14.163985+00:00",
+  "tr_title": "Božić",
+  "tr_excerpt": "",
+  "tr_lang": "SL"
+ },
+ {
+  "id": "5c456b6acf08df24",
+  "title": "Grinch in skrivnost treh božičnih zvezd",
+  "link": "https://www.youtube.com/watch?v=kvHCzhalsgo",
+  "date": "2026-12-24T08:00:26+00:00",
+  "excerpt": "Pet let po zadnji dogodivščini se Grinch, Greta in njun sin Lepi odpravijo na zasneženo Roglo, kjer jih čaka nova, nepričakovana …",
+  "source": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "source_id": "yt-zveza-gns",
+  "category": "Regija",
+  "region": "regija",
+  "video": true,
+  "first_seen": "2026-12-24T08:23:14.163985+00:00",
+  "tr_title": "Grinč i tajna triju božićnih zvijezda",
+  "tr_excerpt": "Pet godina nakon njihove posljednje avanture, Grinch, Greta i njihov sin Lepi kreću na snijegom prekrivenu Roglu, gdje ih čeka nešto novo, neočekivano…",
+  "tr_lang": "SL"
+ },
+ {
   "id": "63d026b71a112a5c",
   "title": "Skupaj smo močnejši – ponosni na leto 2026",
   "link": "https://www.youtube.com/watch?v=JXP9Dqb7nm0",
