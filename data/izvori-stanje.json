@@ -11,11 +11,23 @@
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
  },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-24T06:23+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
+ },
  "yt-dodir": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-24T02:23+00:00",
   "name": "Savez Dodir (YouTube)",
   "site": "https://www.youtube.com/user/udrugadodir"
+ },
+ "yt-edso": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-24T06:23+00:00",
+  "name": "EDSO - Europska sportska organizacija gluhih (YouTube, engleski)",
+  "site": "https://www.youtube.com/@edsodeaf"
  },
  "yt-filmaktiv": {
   "error": "HTTP Error 503: Service Unavailable",
@@ -41,10 +53,28 @@
   "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
   "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
  },
+ "yt-kulturasvima": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-24T06:23+00:00",
+  "name": "Kultura svima (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/@Kulturasvima"
+ },
  "yt-uginzz": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-24T02:23+00:00",
   "name": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
   "site": "https://www.youtube.com/@UGiNZ%C5%BD"
+ },
+ "yt-wfd": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-24T06:23+00:00",
+  "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
+  "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
+ },
+ "yt-zveza-gns": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-24T06:23+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
  }
 }
