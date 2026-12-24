@@ -1137,6 +1137,32 @@
   "first_seen": "2026-12-10T17:18:15.081179+00:00"
  },
  {
+  "id": "fbfaec2085d39eba",
+  "title": "POZIVNICA",
+  "link": "https://ugno-pozega.hr/2026/12/pozivnica/",
+  "date": "2026-12-10T10:30:57+00:00",
+  "excerpt": "",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
+  "id": "382c48c925a8174b",
+  "title": "Predsjednik naše Udruge Ibro Huseljić imenovan u Povjerenstvo za osobe sinvaliditetom Grada Požege",
+  "link": "https://ugno-pozega.hr/2026/12/predsjednik-nase-udruge-ibro-huseljic-imenovan-u-povjerenstvo-za-osobe-sinvaliditetom-grada-pozege/",
+  "date": "2026-12-10T10:29:05+00:00",
+  "excerpt": "Povodom Međunarodnog dana osoba s invaliditetom, u Gradskoj vijećnici GradaPožege 3. prosinca 2026., službeno je osnovano Povjerenstvo za …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "7cf923457c4183d0",
   "title": "Hiše vse dražje, sanje o lastnem domu vse bolj oddaljene",
   "link": "https://www.youtube.com/watch?v=El7b30ywiTc",
@@ -1311,6 +1337,32 @@
   "first_seen": "2026-12-14T11:38:51.346998+00:00"
  },
  {
+  "id": "f7b1e5a09d9bf9c0",
+  "title": "Naši predstavnici na 105. obljetnici i Izbornoj skupštini HSGN u Zagrebu",
+  "link": "https://ugno-pozega.hr/2026/12/nasi-predstavnici-na-105-obljetnici-i-izbornoj-skupstini-hsgn-u-zagrebu/",
+  "date": "2026-12-08T09:32:10+00:00",
+  "excerpt": "Naši su predstavnici, predsjednik udruge Ibro Huseljić i dopredsjednik Vlado Deanović, boravili u Zagrebu 30. studenoga i 1. prosinca, gdje …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
+  "id": "0bfb7786587c6bf5",
+  "title": "Naša Udruga uz 190 godina požeške bolnice",
+  "link": "https://ugno-pozega.hr/2026/12/nasa-udruga-uz-190-godina-pozeske-bolnice/",
+  "date": "2026-12-08T09:25:27+00:00",
+  "excerpt": "U svečanom ozračju obljetnice koja nadilazi granice jedne ustanove i jednog grada, u Požegi je održan znanstveno-stručni simpozij „Jubilej …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "cf66f8640d369a12",
   "title": "Poliklinika SUVAG obilježila 65 godina rada",
   "link": "https://vijesti.hrt.hr/hrvatska/poliklinika-suvag-obiljezila-65-godina-rada-13048159",
@@ -1353,6 +1405,19 @@
   "tr_title": "Slovenski sajam knjiga obara rekorde",
   "tr_excerpt": "U Ljubljanskom sajmištu i kongresnom centru krajem studenog održan je iznimno popularni 42. slovenski sajam knjiga, a ove je godine ponovno …",
   "tr_lang": "SL"
+ },
+ {
+  "id": "5ee0ac8b0988c91a",
+  "title": "Obilježavanje Međunarodnog dana osoba s invaliditetom 2026.",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/obilje%C5%BEavanje-me%C4%91unarodnog-dana-osoba-s-invaliditetom-2026",
+  "date": "2026-12-07T08:30:51+00:00",
+  "excerpt": "Iako se Međunarodni dan osoba s invaliditetom obilježava 3. prosinca, ove godine obilježen je nekoliko dana kasnije, 7. prosinca, u …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "3d4ba97740e055ac",
@@ -1496,6 +1561,19 @@
   "tr_title": "Almir Bešić, koji je gluh, nastavio bi raditi do umirovljenja.",
   "tr_excerpt": "Iza svježe pečenog kruha i mirisnih peciva mogu se kriti fascinantne životne priče. Jedna takva priča je ona o Almiru Bešiću …",
   "tr_lang": "SL"
+ },
+ {
+  "id": "b92adb61ea925b1e",
+  "title": "Održana Redovna Skupština Udruge za 2026.",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/odr%C5%BEana-redovna-skup%C5%A1tina-udruge-za-2026",
+  "date": "2026-12-04T07:44:00+00:00",
+  "excerpt": "U petak 4. prosinca u hotelu Hilton Imperial održana je redovna Skupština Udruge gluhih i nagluhih Dubrovačko-neretvanske županije. …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "b02c0f8ed496d7c9",
@@ -1657,6 +1735,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-20T10:55:33.601092+00:00"
+ },
+ {
+  "id": "9bf6b2d4445e8ece",
+  "title": "Obilježavanje 105 godina Hrvatskog saveza gluhih i nagluhih",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/obilje%C5%BEavanje105-godina-hrvatskog-saveza-gluhih-i-nagluhih",
+  "date": "2026-12-02T09:57:47+00:00",
+  "excerpt": "Početak tjedna bio je posebno uzbudljiv za predsjednicu naše Udruge Ivonu Katušić i stručnu suradnicu Tajanu Biškupić Andolšek. Pred njima …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "40dd2dc098e98d51",
@@ -1875,6 +1966,19 @@
   "tr_lang": "EN"
  },
  {
+  "id": "c79761a5fbaa953f",
+  "title": "Zajedno obilježavamo Međunarodni dan osoba s invaliditetom s Gradom",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/zajedno-obilje%C5%BEavamo-me%C4%91unarodni-dan-osoba-s-invaliditetom-s-gradom",
+  "date": "2026-11-27T10:49:39+00:00",
+  "excerpt": "Povodom Međunarodnog dana osoba s invaliditetom, koji se obilježava 3. prosinca, Grad Dubrovnik ove je godine ukazao povjerenje našoj …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "af9023da1730a72f",
   "title": "Održan 4. međunarodni InclusiVET webinar o univerzalnom dizajnu za učenje",
   "link": "https://centar-sraskaj-zg.skole.hr/odrzan-4-medunarodni-inclusivet-webinar-o-univerzalnom-dizajnu-za-ucenje/",
@@ -1902,6 +2006,19 @@
   "tr_title": "Od učenja do djelovanja: gluhe žene liderice u Južnoj Africi završile WFD mentorski program",
   "tr_excerpt": "Nijeme žene liderice iz šest zemalja južne Afrike sastale su se na završnoj sesiji mentorskog programa WFD-a \"Od učenja do djelovanja\". …",
   "tr_lang": "EN"
+ },
+ {
+  "id": "55face5209433315",
+  "title": "Božićna radionica izrade ukrasa od filca",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/bo%C5%BEi%C4%87na-radionica-izrade-ukrasa-od-filca",
+  "date": "2026-11-27T08:28:50+00:00",
+  "excerpt": "U prostorijama Udruge 27. studenoga održana je tradicionalna kreativna božićna radionica, ovog puta izrade ukrasa od filca. U ugodnom i …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "1d9372f309f57a83",
@@ -1976,6 +2093,19 @@
   "tr_title": "EFHOH sudjeluje u raspravama o inkluzivnom demokratskom sudjelovanju u Europskoj uniji",
   "tr_excerpt": "12. studenog EFHOH je bila zastupljena našom voditeljicom projekta, Ritom Crespo, na događaju \"Jačanje uključivog demokratskog sudjelovanja …\"",
   "tr_lang": "EN"
+ },
+ {
+  "id": "11dd85c471313f33",
+  "title": "Pokazno-terenska vježba civilne zaštite: sigurnost i komunikacija s osobama s invaliditetom",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/pokazno-terenska-vje%C5%BEba-civilne-za%C5%A1tite-sigurnost-i-komunikacija-s-osobama-s-invaliditetom",
+  "date": "2026-11-26T08:24:28+00:00",
+  "excerpt": "U srijedu, 25. studenoga 2026. godine, održana je pokazno-terenska vježba Područne službe civilne zaštite Dubrovnik, u koordinaciji s …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "a3f28ad5fa75da17",
@@ -2150,6 +2280,19 @@
   "tr_title": "CIICA zauzeta na Svjetskom forumu o sluhu i WHO-u u Ženevi",
   "tr_excerpt": "Članovi Upravnog odbora CIICA-e i koordinatorica Sue Archbold pridružili su se više od 200 delegata na Svjetskom forumu o sluhu pri WHO-u u Ženevi (17.–19. studenoga) …",
   "tr_lang": "EN"
+ },
+ {
+  "id": "3277393f92cb2392",
+  "title": "Predavanje o mentalnom zdravlju, dobroj komunikaciji i brizi o sebi",
+  "link": "https://ugno-pozega.hr/2026/11/predavanje-o-mentalnom-zdravlju-dobroj-komunikaciji-i-brizi-o-sebi/",
+  "date": "2026-11-23T00:32:13+00:00",
+  "excerpt": "Dana 20. listopada 2026. godine u prostorijama udruge održano je edukativno predavanje natemu mentalnog zdravlja, dobre komunikacije i …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "6dd51e09869fedee",
@@ -2389,6 +2532,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-05T17:31:03.771759+00:00"
+ },
+ {
+  "id": "3bdbf75e81fe9e20",
+  "title": "Dodijeljene zahvalnice sudionicima 17. Dubrovačke trpeze – prikupljeno 20.289,99 eura udrugu gluhih i udrugu slijepih!",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/dodijeljene-zahvalnice-sudionicima-17-dubrova%C4%8Dke-trpeze-prikupljeno-20-289-99-eura-udrugu-gluhih",
+  "date": "2026-11-16T09:10:15+00:00",
+  "excerpt": "U hotelu Rixos Premium Dubrovnik održana je svečana dodjela zahvalnica sudionicima 17. Dubrovačke trpeze, humanitarne gastronomske …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "adf0d278e24318cd",
@@ -2749,6 +2905,19 @@
   "tr_lang": "EN"
  },
  {
+  "id": "44b18a73b53ca105",
+  "title": "Dubrovnik pristupačniji za sve – prepreke je potrebno prepoznati na terenu",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/dubrovnik-pristupa%C4%8Dniji-za-sve-prepreke-je-potrebno-prepoznati-na-terenu",
+  "date": "2026-11-06T09:02:02+00:00",
+  "excerpt": "U sklopu projekta „Accessible Cities for All“, mreže usmjerene na stvaranje pristupačnijih gradova za sve građane, koji provodi Dubrovačka …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "cb3c99b39942127f",
   "title": "Presentation in the Balkan Seminar",
   "link": "https://wfdeaf.org/presentation-in-the-balkan-seminar/",
@@ -3007,6 +3176,19 @@
   "first_seen": "2026-12-05T17:52:43.790068+00:00"
  },
  {
+  "id": "495d59a314aca050",
+  "title": "Sudjelovanje u online fokus grupi za izradu standarda zanimanja komunikacijski posrednik za gluhe",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/sudjelovanje-u-online-fokus-grupi-za-izradu-standarda-zanimanja-komunikacijski-posrednik-za-gluhe",
+  "date": "2026-10-28T08:02:50+00:00",
+  "excerpt": "U ponedjeljak, 27. listopada 2026. godine, održana je online fokus grupa u sklopu procesa izrade standarda zanimanja komunikacijski …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "8515c3f1f4c4e7e1",
   "title": "Inkluzivni Vlak u snijegu u Puli",
   "link": "https://filmsvima.com/novosti/2026/inkluzivni-vlak-u-snijegu-u-puli-5727/",
@@ -3146,6 +3328,19 @@
   "first_seen": "2026-12-21T10:59:49.286301+00:00"
  },
  {
+  "id": "86386b2a74ad2ce9",
+  "title": "Promocija Monografije Udruge u Kneževom dvoru",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/promocija-monografije-udruge-u-kne%C5%BEevom-dvoru",
+  "date": "2026-10-20T09:37:54+00:00",
+  "excerpt": "U nedjelju, 18. listopada 2026. godine, u prekrasnom ambijentu Kneževa dvora u Pridvorju održana je promocija Monografije „Više od tišine” …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "a15a47932c0e8f52",
   "title": "NAŠ GLAS JAN-MAR 2026 DSO projekt",
   "link": "https://www.dgnp-mb.si/2026/10/20/nas-glas-jan-mar-2026-dso-projekt/",
@@ -3258,6 +3453,19 @@
   "tr_lang": "SL"
  },
  {
+  "id": "cc30670b790d6bd9",
+  "title": "Naša Udruga dio humanitarne priče 17. Dubrovačke trpeze",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/na%C5%A1a-udruga-dio-humanitarne-pri%C4%8De-17-dubrova%C4%8Dke-trpeze",
+  "date": "2026-10-16T22:00:00+00:00",
+  "excerpt": "Stradun je i ove godine bio mjesto susreta, druženja i uživanja u bogatstvu dubrovačke gastronomije. Sedamnaesta Dubrovačka trpeza, održana …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "da5515f4296ab0bd",
   "title": "Rare archive footage",
   "link": "https://www.youtube.com/shorts/f0SxMinn7Jg",
@@ -3274,6 +3482,19 @@
   "tr_lang": "EN"
  },
  {
+  "id": "d30508c03520e5d2",
+  "title": "Online edukacija o povezivanju aplikacija SocSkrb i REKOSS",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/online-edukacija-o-povezivanju-aplikacija-socskrb-i-rekoss",
+  "date": "2026-10-16T07:49:48+00:00",
+  "excerpt": "U četvrtak, 15. listopada 2026. godine, održana je online edukacija putem platforme Microsoft Teams o povezivanju aplikacija SocSkrb i …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "a3f2f252be4a9891",
   "title": "Armin Lišić razvio Clarity za lakšu komunikaciju gluhih osoba",
   "link": "https://in-portal.hr/armin-lisic-razvio-clarity-za-laksu-komunikaciju-gluhih-osoba/",
@@ -3285,6 +3506,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-09T23:01:27.705366+00:00"
+ },
+ {
+  "id": "cce8f353434c8d41",
+  "title": "Online sastanak sa HZSR o provedbi usluge osobne asistencije i utvrđenim problemima",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/online-sastanak-sa-hzsr-o-provedbi-usluge-osobne-asistencije-i-utvr%C4%91enim-problemima",
+  "date": "2026-10-14T22:00:00+00:00",
+  "excerpt": "U srijedu, 14. listopada 2026. godine, održan je online sastanak predstavnika Hrvatskog zavoda za socijalni rad, Ministarstva rada …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "574b96a40f088c4e",
@@ -3368,6 +3602,19 @@
   "tr_title": "Jačanje zagovaranja kojim upravljaju gluhi u Nigeriji i Zimbabveu",
   "tr_excerpt": "Kao dio projekta Prava u akciji: snažne povezane OPD-ove za inkluzivno zagovaranje, uz podršku CBM-a, Svjetske federacije gluhih …",
   "tr_lang": "EN"
+ },
+ {
+  "id": "ac29a9bb0cc5307b",
+  "title": "Promocija Monografije u Pridvorju",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/promocija-monografije-u-pridvorju",
+  "date": "2026-10-09T08:42:57+00:00",
+  "excerpt": "Dragi članovi i prijatelji! S velikim vas zadovoljstvom pozivamo na promociju naše Monografije povodom 65 godina djelovanja Udruge, koja će …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "4a17437ad78255ab",
@@ -3541,6 +3788,58 @@
   "first_seen": "2026-12-16T19:43:21.201166+00:00"
  },
  {
+  "id": "42082dcdb0df58ef",
+  "title": "Redovni treninzi u novoobnovljenoj kuglani",
+  "link": "https://ugno-pozega.hr/2026/10/redovni-treninzi-u-novoobnovljenoj-kuglani/",
+  "date": "2026-10-05T10:33:43+00:00",
+  "excerpt": "Sa jesenskim danima članovi naše Udruge započeli su redovne treninge unovoobnovljenoj Kuglani u Požegi. Sa novom sezonom očekujemo i nove …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
+  "id": "9cf14ad78d13c965",
+  "title": "„Ruke koje govore “",
+  "link": "https://ugno-pozega.hr/2026/10/ruke-koje-govore/",
+  "date": "2026-10-05T10:29:27+00:00",
+  "excerpt": "izvješće edukacija škola Brestovac Preuzmi",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
+  "id": "7ea690d4fd6bc4f7",
+  "title": "Susret u Dubrovniku: u posjet nam stigli članovi Udruge gluhih i nagluhih Bjelovarsko-bilogorske županije",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/susret-u-dubrovniku-u-posjet-nam-stigli-%C4%8Dlanovi-udruge-gluhih-i-nagluhih-bjelovarsko-bilogorske-%C5%BEup",
+  "date": "2026-10-05T09:29:48+00:00",
+  "excerpt": "U subotu, 3. listopada 2026., bilo nam je posebno drago ugostiti članove Udruge gluhih i nagluhih Bjelovarsko-bilogorske županije koji su …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
+  "id": "67df29a88bd57ca1",
+  "title": "Projekcija filma „Koke“ uz hrvatski znakovni jezik i inkluzivne titlove",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/projekcija-filma-koke-uz-hrvatski-znakovni-jezik-i-inkluzivne-titlove",
+  "date": "2026-10-02T12:05:20+00:00",
+  "excerpt": "U sklopu ovogodišnjeg festivalskog programa održat će se projekcija filma „Koke“, redatelja Igora Jelinovića, u okviru projekta Film svima …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "34661b72be642c86",
   "title": "Sportska oprema za korisnike projekta „Zdravlje bez barijera – dostupne socijalne i zdravstvene usluge za osobe oštećenog sluha”",
   "link": "https://uoos-vsz.hr/sportska-oprema-za-korisnike-projekta-zdravlje-bez-barijera-dostupne-socijalne-i-zdravstvene-usluge-za-osobe-ostecenog-sluha/",
@@ -3625,6 +3924,19 @@
   "tr_lang": "EN"
  },
  {
+  "id": "ee1c68cd47a488fc",
+  "title": "Obilježavanje Međunarodnog tjedna gluhih na Placi",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/obilje%C5%BEavanje-me%C4%91unarodnog-tjedna-gluhih-na-placi",
+  "date": "2026-09-30T08:44:29+00:00",
+  "excerpt": "Iako se tijekom cijele godine trudimo biti vidljivi i aktivni u zajednici, Međunarodni tjedan gluhih uvijek je posebna prilika da izađemo …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "aeba6873f8275504",
   "title": "Human Rights Through Sign Languages: 75 Years of Deaf Advocacy",
   "link": "https://www.youtube.com/watch?v=CPbJwA6V8Ew",
@@ -3639,6 +3951,32 @@
   "tr_title": "Ljudska prava kroz znakovne jezike: 75 godina zagovaranja gluhih",
   "tr_excerpt": "Kako bi obilježila svoju 75. obljetnicu, Svjetska federacija gluhih predstavlja 30-minutni film, Ljudska prava kroz znakovne jezike: 75 godina …",
   "tr_lang": "EN"
+ },
+ {
+  "id": "a392fa8c39899cd1",
+  "title": "Održana radionica o ulozi bjelančevina u prehrani i očuvanju mišićne mase",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/odr%C5%BEana-radionica-o-ulozi-bjelan%C4%8Devina-u-prehrani-i-o%C4%8Duvanju-mi%C5%A1i%C4%87ne-mase",
+  "date": "2026-09-30T06:37:59+00:00",
+  "excerpt": "U životu nikad ne prestajemo učiti i usvajati nove spoznaje, a svakako su najvažnije one koje se tiču nas osobno. Zdravlje je nešto čemu …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
+  "id": "f9c1f06072e98948",
+  "title": "Znakovi zahvalnosti „NAŠ DAN“",
+  "link": "https://ugno-pozega.hr/2026/09/znakovi-zahvalnosti-nas-dan/",
+  "date": "2026-09-29T10:31:18+00:00",
+  "excerpt": "Udruga je uspješno provela projekt „Znakovi zahvalnosti – NAŠ DAN“, koji je odobren ifinancijski podržan od strane Požeško-slavonske …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "be1987f31b02f31f",
@@ -3668,6 +4006,19 @@
   "tr_title": "Članovi Koruške udruge gluhih na Sajmu za gluhe u Ljubljani",
   "tr_excerpt": "U subotu, 26. rujna 2026., članovi Koruške udruge za gluhe i nagluhe sudjelovali su u proslavama na Pogačarjev trg u Ljubljani …",
   "tr_lang": "SL"
+ },
+ {
+  "id": "72b34ebb69bef2bc",
+  "title": "Udruga svečano proslavila 70. obljetnicu rada",
+  "link": "https://ugno-pozega.hr/2026/09/udruga-svecano-proslavila-70-obljetnicu-rada/",
+  "date": "2026-09-28T07:02:15+00:00",
+  "excerpt": "25. rujna 2026. – Udruga gluhih i nagluhih osoba Grada Požege i Županije Požeško-slavonske svečano je proslavila 70. obljetnicu uspješnog …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "9dd37c5a9f7f87f4",
@@ -3796,6 +4147,19 @@
   "first_seen": "2026-12-14T11:38:51.346998+00:00"
  },
  {
+  "id": "beabb509465be73a",
+  "title": "Mreža znanja HSGN: O položaju komunikacijskih posrednika u sustavu osobne asistenciji",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/mre%C5%BEa-znanja-hsgn-o-polo%C5%BEaju-komunikacijskih-posrednika-u-sustavu-osobne-asistenciji",
+  "date": "2026-09-24T07:27:36+00:00",
+  "excerpt": "Predstavnice naše Udruge sudjelovale su na online radionici Hrvatskog saveza gluhih i nagluhih „Mreža znanja HSGN – Zakon o osobnoj …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
+ },
+ {
   "id": "97436093ad290361",
   "title": "Opening Ceremony of the 75th Anniversary of the World Federation of the Deaf – Italian Parliament",
   "link": "https://wfdeaf.org/opening-ceremony-of-the-75th-anniversary-of-the-world-federation-of-the-deaf-italian-parliament/",
@@ -3823,6 +4187,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-05T18:34:53.130040+00:00"
+ },
+ {
+  "id": "8cdf16a9e7570fe7",
+  "title": "Čuvajmo mišićnu masu – jer snaga je važna u svakoj životnoj dobi!",
+  "link": "https://www.udrugagluhihdubrovnik.com/post/%C4%8Duvajmo-mi%C5%A1i%C4%87nu-masu-jer-snaga-je-va%C5%BEna-u-svakoj-%C5%BEivotnoj-dobi",
+  "date": "2026-09-23T08:41:16+00:00",
+  "excerpt": "Pozivamo naše članove na zanimljivo i korisno predavanje „Uloga bjelančevina u prehrani i očuvanju mišićne mase“. Saznajte zašto su …",
+  "source": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
+  "source_id": "ugn-dubrovnik",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "367b2c006f4be53d",
@@ -4030,6 +4407,19 @@
   "region": "hr",
   "video": false,
   "first_seen": "2026-12-16T19:43:21.201166+00:00"
+ },
+ {
+  "id": "18f6df0edf33cce9",
+  "title": "Udruga sudjelovala na Početnoj konferenciji trogodišnjeg programa „Inkluzivni forum“",
+  "link": "https://ugno-pozega.hr/2026/09/udruga-sudjelovala-na-pocetnoj-konferenciji-trogodisnjeg-programa-inkluzivni-forum/",
+  "date": "2026-09-15T09:48:48+00:00",
+  "excerpt": "Udruga je 9. rujna 2026. sudjelovala putem Zoom platforme na Početnoj konferenciji programa „Inkluzivni forum“ Udruga je 9. rujna 2026. …",
+  "source": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
+  "source_id": "ugno-pozega",
+  "category": "Udruge",
+  "region": "hr",
+  "video": false,
+  "first_seen": "2026-12-24T13:22:33.949830+00:00"
  },
  {
   "id": "056bacfb2025898e",
@@ -7222,19 +7612,6 @@
   "title": "Intervju: Na kavi sa Sanjom Tarczay",
   "link": "https://www.youtube.com/watch?v=ET-8FSVGiNc",
   "date": "2025-01-06T13:18:28+00:00",
-  "excerpt": "",
-  "source": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
-  "source_id": "yt-uginzz",
-  "category": "Udruge",
-  "region": "hr",
-  "video": true,
-  "first_seen": "2026-12-21T09:10:42.682405+00:00"
- },
- {
-  "id": "92aebdcbfa891174",
-  "title": "Godišnji izvještaj UGINZŽ-a za 2024. godinu",
-  "link": "https://www.youtube.com/watch?v=DcBA_TKECZk",
-  "date": "2024-12-24T12:41:38+00:00",
   "excerpt": "",
   "source": "Udruga gluhih i nagluhih Zagrebačke županije (YouTube)",
   "source_id": "yt-uginzz",
