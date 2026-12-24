@@ -184,6 +184,16 @@
       "enabled": true
     },
     {
+      "id": "ugniz",
+      "name": "Udruga gluhih i nagluhih Istarske županije",
+      "category": "Udruge",
+      "region": "hr",
+      "site": "https://ugniz.hr/300f0-web-agency-news/",
+      "feed": "https://ugniz.hr/feed/",
+      "filter": false,
+      "enabled": true
+    },
+    {
       "id": "uoos-bjelovar",
       "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
       "category": "Udruge",
