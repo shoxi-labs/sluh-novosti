@@ -1,9 +1,45 @@
 {
+ "dgnp-mb": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-25T12:23+00:00",
+  "name": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
+  "site": "https://www.dgnp-mb.si/"
+ },
+ "dlan": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-25T12:23+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-25T12:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ },
  "index-sport": {
   "error": "HTTP Error 500: Internal Server Error",
   "fail_since": "2026-12-25T02:23+00:00",
   "name": "Index.hr (sport)",
   "site": "https://www.index.hr/sport"
+ },
+ "prevoditelji-hzj": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-25T12:23+00:00",
+  "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+  "site": "https://www.prevoditeljihzj.eu/novosti/"
+ },
+ "sginzg": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-25T12:23+00:00",
+  "name": "Savez gluhih i nagluhih Grada Zagreba",
+  "site": "https://sginzg.hr/"
+ },
+ "uginbpz": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-25T12:23+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
  },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
