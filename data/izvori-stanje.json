@@ -53,12 +53,6 @@
   "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
   "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
  },
- "yt-kulturasvima": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-25T02:23+00:00",
-  "name": "Kultura svima (YouTube, samo videi o gluhima i na znakovnom jeziku)",
-  "site": "https://www.youtube.com/@Kulturasvima"
- },
  "yt-uginzz": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-25T03:23+00:00",
