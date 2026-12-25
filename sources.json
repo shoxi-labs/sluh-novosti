@@ -764,6 +764,17 @@
       "translate": "EN"
     },
     {
+      "id": "eurociu",
+      "name": "EURO-CIU - Europsko udruženje korisnika umjetne pužnice (engleski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://eurociu.eu/",
+      "feed": "https://eurociu.eu/feed/",
+      "filter": false,
+      "enabled": true,
+      "translate": "EN"
+    },
+    {
       "id": "eud",
       "name": "EUD - Europska unija gluhih (engleski)",
       "category": "Europa",
