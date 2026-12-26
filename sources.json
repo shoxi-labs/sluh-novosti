@@ -931,6 +931,37 @@
       "translate": "EN"
     },
     {
+      "id": "cisic",
+      "name": "CISIC - francuska udruga korisnika umjetne pužnice (francuski)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://www.cisic.fr/informer/actualites/",
+      "feed": "",
+      "filter": false,
+      "enabled": true,
+      "html_links": "^https://www\\.cisic\\.fr/[^/?#]+/$",
+      "html_need_date": true,
+      "html_heading": true,
+      "html_fetch_text": true,
+      "html_fetch_max": 5,
+      "exclude_keywords": [
+        "oticon"
+      ],
+      "translate": "FR"
+    },
+    {
+      "id": "schnecke",
+      "name": "Schnecke - njemački časopis o umjetnoj pužnici (njemački)",
+      "category": "Europa",
+      "region": "eu",
+      "site": "https://www.schnecke-online.de/",
+      "feed": "",
+      "reader": "schnecke",
+      "filter": false,
+      "enabled": true,
+      "translate": "DE"
+    },
+    {
       "id": "eud",
       "name": "EUD - Europska unija gluhih (engleski)",
       "category": "Europa",
@@ -1099,6 +1130,17 @@
       "region": "regija",
       "site": "https://gogb.org.rs/novosti/",
       "feed": "https://gogb.org.rs/feed/",
+      "filter": false,
+      "skip_cyrillic": true,
+      "enabled": true
+    },
+    {
+      "id": "ooki",
+      "name": "OOKI - Organizacija osoba s umjetnom pužnicom (Srbija)",
+      "category": "Regija",
+      "region": "regija",
+      "site": "https://ooki.rs/novosti/",
+      "feed": "https://ooki.rs/feed/",
       "filter": false,
       "skip_cyrillic": true,
       "enabled": true

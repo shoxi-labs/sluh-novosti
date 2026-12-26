@@ -191,6 +191,11 @@ HR_MONTHS = {m: i + 1 for i, m in enumerate(["siječ", "velj", "ožuj", "trav", 
 HR_DATE = re.compile(r"\b(\d{1,2})\.\s*(siječ|velj|ožuj|trav|svib|lip|srp|kolov|ruj|listop|stud|prosin)[a-zčćšž]*\.?\s+(20\d\d)", re.I)
 
 
+FR_MONTHS = {m: i + 1 for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                                             "septembre", "octobre", "novembre", "décembre"])}
+FR_DATE = re.compile(r"\b(\d{1,2})(?:er)?\s+(" + "|".join(FR_MONTHS) + r")\s+(20\d\d)\b", re.I)
+
+
 def find_date(s: str) -> tuple[int, str]:
     """Prvi datum u tekstu (05.12.2026., 5. prosinca 2026., 5 December 2026, December 5, 2026) koji nije u
     budućnosti (to je obično rok, a ne datum objave): (mjesto u tekstu, ISO datum) ili (-1, "")."""
@@ -201,6 +206,8 @@ def find_date(s: str) -> tuple[int, str]:
         found.append((m.start(), int(m.group(3)), int(m.group(2)), int(m.group(1))))
     for m in HR_DATE.finditer(s):
         found.append((m.start(), int(m.group(3)), HR_MONTHS[m.group(2).lower()], int(m.group(1))))
+    for m in FR_DATE.finditer(s):
+        found.append((m.start(), int(m.group(3)), FR_MONTHS[m.group(2).lower()], int(m.group(1))))
     for m in EN_DATE.finditer(s):
         if m.group(1):
             found.append((m.start(), int(m.group(3)), EN_MONTHS[m.group(2).lower()[:3]], int(m.group(1))))
@@ -214,7 +221,8 @@ def find_date(s: str) -> tuple[int, str]:
     return -1, ""
 
 
-def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = False) -> list[dict]:
+def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = False,
+                    heading: bool = False) -> list[dict]:
     """Za stranice bez RSS-a: vijesti su poveznice čija adresa odgovara izrazu link_re.
     Datum se traži u tekstu oko poveznice (npr. 05.12.2026.). Krhko - ako stranica promijeni izgled,
     izvor javi grešku (prazan popis) i check_sources.py otvori zapis."""
@@ -230,6 +238,9 @@ def parse_html_list(raw: bytes, page_url: str, link_re: str, need_date: bool = F
         title = inner[:dpos] if dpos >= 15 else EN_DATE.sub(" ", HTML_DATE.sub(
             lambda d: d.group(0) if re.search(r"[-–]\s?$", inner[max(0, d.start() - 2):d.start()]) else " ", inner))
         title = re.sub(r"\s+", " ", title).strip(" -|·")
+        head = re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>", m.group(2), re.I | re.S)
+        if head and heading:  # poveznica je cijela kartica - naslov je u <h3> unutar nje
+            title = re.sub(r"\s+", " ", strip_html(head.group(1))).strip()
         start = anchors[k - 1].end() if k else max(0, m.start() - 400)
         if len(title) < 15 and k + 1 < len(anchors) and anchors[k + 1].group(1) == m.group(1):
             continue  # npr. slika s poveznicom - naslov je u sljedećoj poveznici na isti članak
@@ -260,6 +271,51 @@ def article_text(raw: bytes) -> str:
          # Grad Zagreb (zagreb.hr): tekst je u <div id="opis">, iza njega su tipke za dijeljenje
          or re.search(r'<div id="opis".*?(?=<div class="actions_container)', page, re.S | re.I))
     return strip_html(m.group(0)) if m else ""
+
+
+SCHNECKE_TOPIC = re.compile(r"gehörlos|\btaub|schwerhörig|hörgerät|hörhilf|hörverb|hörimplant|hörbehind|hörverlust|hörakust|hörschäd"
+                            r"|hörbeeintr|hörminder|hörlösung|cochlea|\bCI\b|gebärden|tinnitus|\bHNO\b", re.I)
+SCHNECKE_MAKERS = re.compile(r"med-?el\b|\bcochlear\b|sonova|oticon|advanced bionics|phonak|amplifon|\bGN\b|starkey|signia|widex", re.I)
+
+
+def read_schnecke(src: dict) -> list[dict]:
+    """Schnecke-Online (časopis o umjetnoj pužnici, bez RSS-a). Dvije vrste vijesti:
+    1. stranice "Meldungen ... <godina>" s više kratkih vijesti, svaka završava s "Quelle: ..., 27.11.26"
+    2. pojedini članci s datumom u adresi (/politik/260728_...).
+    Rubrika Technik i vijesti proizvođača preskaču se."""
+    from urllib.parse import quote
+    home = fetch(src["site"]).decode("utf-8", "replace")
+    links = [u for u in dict.fromkeys(re.findall(r'href="(https://www\.schnecke-online\.de/themen/[^"#?]+)"', home)) if "/technik/" not in u]
+    out = []
+    for url in [u for u in links if re.search(r"/meldungen-[^/]*20\d\d$", u)][:4]:
+        page = fetch(url).decode("utf-8", "replace")
+        page = page[max(page.find('class="eTiger-fulltext'), 0):]
+        parts = re.split(r"<(h[23])[^>]*>(.*?)</h[23]>", page, flags=re.S | re.I)[4:]  # bez uvodnog naslova stranice
+        title = body = ""
+        for tag, head, text in zip(parts[0::3], parts[1::3], parts[2::3]):
+            if not title or tag.lower() == "h2":  # novi naslov; <h3> usred vijesti je samo podnaslov
+                title, body = re.sub(r"\s+", " ", strip_html(head)).strip(), ""
+            body += " " + strip_html(re.sub(r"(?s)<em>.*?</em>", " ", text))  # bez potpisa slika
+            q = re.search(r"Quellen?:(.{0,200}?)(\d{1,2})\.\s?(\d{1,2})\.\s?(?:20)?(\d\d)\b", body, re.S)
+            if not q:
+                continue
+            news = re.sub(r"\s+", " ", body[:q.start()]).strip()
+            if SCHNECKE_TOPIC.search(title + " " + news) and not SCHNECKE_MAKERS.search(q.group(1)):
+                slug = re.sub(r"\W+", "-", title.lower()).strip("-")[:60]
+                out.append({"title": title, "summary": news, "origin": "",
+                            "link": f"{url}?meldung={quote(slug)}#:~:text={quote(title, safe='').replace('-', '%2D')}",
+                            "date": f"20{q.group(4)}-{int(q.group(3)):02d}-{int(q.group(2)):02d}T12:00:00+00:00"})
+            title = body = ""
+    dated = [(u, m) for u in links if (m := re.search(r"/(?:20)?(\d\d)(\d\d)(\d\d)[_-]", u))]
+    for url, m in dated[:5]:
+        page = fetch(url).decode("utf-8", "replace")
+        page = page[max(page.find('class="eTiger-fulltext'), 0):]
+        head = re.search(r"<h[12][^>]*>(.*?)</h[12]>", page, re.S | re.I)
+        if head:
+            text = " ".join(strip_html(t) for t in re.findall(r"<(?:h3|p)[^>]*>(.*?)</(?:h3|p)>", page[head.end():], re.S | re.I)[:4])
+            out.append({"title": re.sub(r"\s+", " ", strip_html(head.group(1))).strip(), "summary": re.sub(r"\s+", " ", text).strip(),
+                        "origin": "", "link": url, "date": f"20{m.group(1)}-{m.group(2)}-{m.group(3)}T12:00:00+00:00"})
+    return out
 
 
 def read_source(src: dict) -> list[dict]:
@@ -298,9 +354,12 @@ def read_source(src: dict) -> list[dict]:
         for e in entries[:3]:
             log(f"[{src['id']}] primjer: {e['date'][:10] or 'bez datuma'} | {e['title'][:70]} | {e['link']}")
         return entries
+    if src.get("reader") == "schnecke":
+        return read_schnecke(src)
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
-        entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False))
+        entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False),
+                                  src.get("html_heading", False))
         if not entries:  # pomoć pri popravku: koje poveznice stranica ima
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
