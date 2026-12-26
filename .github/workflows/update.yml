@@ -2,7 +2,7 @@ name: Osvježi vijesti
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # svaka 2 sata (UTC), u 17 minuta
+    - cron: "17 */2 * * *"   # rezerva svaka 2 sata (UTC); portal svaki sat pokreće Cloudflare Worker (push/README.md)
   workflow_dispatch:          # ručno pokretanje: Actions → Osvježi vijesti → Run workflow
     inputs:
       test_push:
