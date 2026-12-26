@@ -114,6 +114,12 @@ li {{ padding:.7rem .9rem; border:1px solid var(--line); border-radius:10px; fon
 li:target {{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }}
 .adr {{ color:var(--muted); }}
 a {{ color:var(--accent); }}
+.igra {{ display:flex; align-items:center; gap:.9rem; margin-top:1rem; padding:.6rem; border:1px solid var(--line); border-radius:10px;
+  background:var(--chip); color:var(--fg); text-decoration:none; font-size:.95rem; line-height:1.4; }}
+.igra:hover {{ border-color:var(--accent); }}
+.igra:focus-visible {{ outline:3px solid var(--accent); outline-offset:2px; }}
+.igra img {{ flex:none; width:clamp(6rem, 22%, 8rem); height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:7px; }}
+.igra b {{ color:var(--accent); }}
 footer {{ margin-top:2rem; color:var(--muted); font-size:.92rem; }}
 </style>
 </head>
@@ -129,6 +135,8 @@ Telefone, e-mail adrese i osobe za kontakt pogledajte na <a href="{e(data["izvor
 <path class="land" d="{path}"/>
 {"".join(marks)}
 </svg>
+<a class="igra" href="/igra-znakova/"><img src="/igra-znakova.jpg" alt="" width="1280" height="640" loading="lazy">
+<span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao animirani 3D uvod u stilu fantastičnih serija. Može i bez zvuka. Nije službeni sadržaj HSGN-a.</span></a>
 </div>
 <ul>
 {"".join(items)}
