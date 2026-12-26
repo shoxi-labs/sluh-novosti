@@ -1,4 +1,16 @@
 {
+ "dgn-koroske": {
+  "error": "not well-formed (invalid token): line 1, column 119",
+  "fail_since": "2026-12-26T22:23+00:00",
+  "name": "Društvo gluhih in naglušnih Koroške (slovenski)",
+  "site": "https://dgn-koroske.si/"
+ },
+ "dgnp-mb": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-26T22:23+00:00",
+  "name": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
+  "site": "https://www.dgnp-mb.si/"
+ },
  "dlan": {
   "error": "HTTP Error 500: Internal Server Error",
   "fail_since": "2026-12-26T01:23+00:00",
@@ -9,12 +21,6 @@
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-26T18:28+00:00",
   "name": "IN portal (pretraga: cestarina)",
-  "site": "https://in-portal.hr/"
- },
- "in-portal-kohlear": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-26T18:28+00:00",
-  "name": "IN portal (pretraga: kohlear)",
   "site": "https://in-portal.hr/"
  },
  "in-portal-pretraga": {
@@ -34,6 +40,24 @@
   "fail_since": "2026-12-26T20:23+00:00",
   "name": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
   "site": "https://mrosp.gov.hr/vijesti/8"
+ },
+ "prevoditelji-hzj": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-26T22:23+00:00",
+  "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+  "site": "https://www.prevoditeljihzj.eu/novosti/"
+ },
+ "sginzg": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-26T22:23+00:00",
+  "name": "Savez gluhih i nagluhih Grada Zagreba",
+  "site": "https://sginzg.hr/"
+ },
+ "uginbpz": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-26T22:23+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
  },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
