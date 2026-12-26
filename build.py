@@ -85,7 +85,8 @@ def _aia_context(host: str):
 
 def fetch(url: str) -> bytes:
     import ssl
-    from urllib.parse import urlparse
+    from urllib.parse import quote, urlparse
+    url = quote(url, safe="%/:=&?~#+!$,;'@()*[]")  # poveznice sa slovima č, ć, đ, š, ž (npr. zagreb.hr)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
                                                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"})
     try:
@@ -304,7 +305,7 @@ def read_source(src: dict) -> list[dict]:
             hrefs = re.findall(r'href=["\']([^"\'#]+)', raw.decode("utf-8", "replace"))
             log(f"[{src['id']}] nijedna poveznica ne odgovara; ima ih {len(hrefs)}, npr.: " + " ".join(list(dict.fromkeys(hrefs))[20:60]))
         if src.get("html_fetch_text"):  # stranica daje samo naslove - za filter pročitaj i tekst vijesti
-            entries = entries[:15]  # samo najnovije - ne otvarati cijelu arhivu svaki put
+            entries = entries[:src.get("html_fetch_max", 15)]  # samo najnovije - ne otvarati cijelu arhivu svaki put
             for e in entries:
                 try:
                     raw_page = fetch(e["link"])
@@ -480,8 +481,9 @@ def main() -> int:
             continue
         # stranica se otvara, ali bez ijedne objave = vjerojatno promijenjena adresa ili izgled stranice
         # (izvori koji su pretraga smiju biti prazni - tada jednostavno nema pogodaka)
-        if not entries and not re.search(r"[?&](s|q|search|query)=|pretraga|search", src.get("site", "") + " " + src.get("feed", ""), re.I) \
-                and "-pretraga" not in src["id"]:
+        is_search = "-pretraga" in src["id"] or bool(
+            re.search(r"[?&](s|q|search|query)=|pretraga|search", src.get("site", "") + " " + src.get("feed", ""), re.I))
+        if not entries and not is_search:
             log(f"[{src['id']}] greška: nijedna objava")
             status.append({"id": src["id"], "ok": False, "new": 0,
                            "error": "Stranica se otvara, ali na njoj nije pronađena nijedna objava (možda je promijenjena adresa ili izgled stranice)."})
@@ -538,10 +540,7 @@ def main() -> int:
                 if src["id"] in known_sources and d > now - timedelta(days=3):
                     fresh.append(items[iid])
         log(f"[{src['id']}] {len(entries)} u feedu, {new} novih")
-        if entries:
-            status.append({"id": src["id"], "ok": True, "new": new})
-        else:  # stranica se otvara, ali u feedu nema ničega - obično je feed pokvaren ili premješten
-            status.append({"id": src["id"], "ok": False, "new": 0, "error": "feed je prazan (nema nijedne objave)"})
+        status.append({"id": src["id"], "ok": True, "new": new})  # prazna pretraga nije kvar, samo nema pogodaka
 
     # isti naslov s više mjesta (npr. udruga i medij) - zadrži prvi
     seen_titles, unique = set(), []

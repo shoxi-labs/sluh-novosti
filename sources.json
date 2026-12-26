@@ -93,7 +93,9 @@
       "feed": "",
       "filter": "strict",
       "enabled": true,
-      "html_links": "socskrb\\.hr/novosti/(?!page/)[^/?#]+/?$"
+      "html_links": "socskrb\\.hr/novosti/(?!page/)[^/?#]+/?$",
+      "html_fetch_text": true,
+      "html_fetch_max": 5
     },
     {
       "id": "zagreb",
