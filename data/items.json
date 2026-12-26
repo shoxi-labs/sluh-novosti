@@ -193,7 +193,7 @@
   "date": "2026-12-23T06:20:00+00:00",
   "excerpt": "Na proslavi su se govori prevodili na znakovni jezik, a dio sudionika u publici sporazumijevao se dodirom Poslušaj članak Udruga …",
   "source": "IN portal - portal osoba s invaliditetom",
-  "source_id": "in-portal-pretraga",
+  "source_id": "in-portal",
   "category": "Mediji",
   "region": "hr",
   "video": false,
@@ -3293,7 +3293,10 @@
   "category": "Europa i svijet",
   "region": "eu",
   "video": false,
-  "first_seen": "2026-12-26T18:35:29.382279+00:00"
+  "first_seen": "2026-12-26T18:35:29.382279+00:00",
+  "tr_title": "Napredak u pravima osoba s invaliditetom: predsjedanja Vijeća EU-a bilježe 20 godina Konvencije UN-a",
+  "tr_excerpt": "Predsjedateljstva Vijeća EU-a Irske, Litve i Grčke organizirala su događaj na visokoj razini kako bi obilježila 20 godina Konvencije UN-a o …",
+  "tr_lang": "EN"
  },
  {
   "id": "cb3c99b39942127f",
@@ -3680,7 +3683,10 @@
   "category": "Europa i svijet",
   "region": "eu",
   "video": false,
-  "first_seen": "2026-12-26T18:35:29.382307+00:00"
+  "first_seen": "2026-12-26T18:35:29.382307+00:00",
+  "tr_title": "Međugrupne rasprave o pravima osoba s invaliditetom razmatraju ključne prioritete",
+  "tr_excerpt": "Članovi Intergrupe za osobe s invaliditetom pozvali su na snažniju provedbu prava osoba s invaliditetom tijekom svog sastanka 8. listopada, usredotočujući se …",
+  "tr_lang": "EN"
  },
  {
   "id": "46b20c1321675234",
@@ -6629,7 +6635,7 @@
   "region": "regija",
   "video": false,
   "first_seen": "2026-12-09T23:05:13.198489+00:00",
-  "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za tumače 1'",
+  "tr_title": "Predstavljanje stručne publikacije 'Vodič za uporabu slovenske znakovne jezike za prevoditelje 1'",
   "tr_excerpt": "POZIV NA PREZENTACIJU STRUČNE PUBLIKACIJE 'VODIČ ZA UPOTREBU SLOVENSKOG ZNAKOVNOG JEZIKA ZA PREVODITELJE 1' ZDGNS, uz pomoć Ljubice …",
   "tr_lang": "SL"
  },
