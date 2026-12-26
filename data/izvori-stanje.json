@@ -11,23 +11,29 @@
   "name": "Gradska organizacija gluvih Beograd (GOGB)",
   "site": "https://gogb.org.rs/novosti/"
  },
- "slava-raskaj": {
-  "error": "HTTP Error 500: Internal Server Error",
-  "fail_since": "2026-12-26T06:02+00:00",
-  "name": "Centar Slava Raškaj Zagreb",
-  "site": "https://centar-sraskaj-zg.skole.hr/"
- },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
  },
+ "yt-dodir": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-26T06:23+00:00",
+  "name": "Savez Dodir (YouTube)",
+  "site": "https://www.youtube.com/user/udrugadodir"
+ },
  "yt-edso": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-26T06:02+00:00",
   "name": "EDSO - Europska sportska organizacija gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@edsodeaf"
+ },
+ "yt-filmaktiv": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-26T06:23+00:00",
+  "name": "Filmaktiv (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/channel/UCSV1TuTVNPAwwJl3TCs5S-Q"
  },
  "yt-gkrijeka": {
   "error": "HTTP Error 503: Service Unavailable",
@@ -40,12 +46,6 @@
   "fail_since": "2026-12-26T06:02+00:00",
   "name": "Gluha televizija (YouTube)",
   "site": "https://www.youtube.com/@GluhaTelevizija"
- },
- "yt-hsgn": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-26T06:02+00:00",
-  "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
-  "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
  },
  "yt-kulturasvima": {
   "error": "HTTP Error 503: Service Unavailable",
