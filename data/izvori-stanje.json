@@ -5,12 +5,6 @@
   "name": "Udruga DLAN - kazalište i kultura Gluhih",
   "site": "https://www.dlan.hr/"
  },
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-26T18:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
- },
  "in-portal-cestarina": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-26T18:28+00:00",
@@ -33,12 +27,6 @@
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-26T18:28+00:00",
   "name": "IN portal (pretraga: kohlear)",
-  "site": "https://in-portal.hr/"
- },
- "in-portal-parkiraliste": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-26T18:28+00:00",
-  "name": "IN portal (pretraga: parkirališna karta)",
   "site": "https://in-portal.hr/"
  },
  "in-portal-pretraga": {
