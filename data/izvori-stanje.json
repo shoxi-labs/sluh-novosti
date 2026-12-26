@@ -17,10 +17,10 @@
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
  },
- "varazdinski-puznica": {
-  "error": "feed je prazan (nema nijedne objave)",
-  "fail_since": "2026-12-26T16:44+00:00",
-  "name": "Varaždinski.hr (pretraga: pužnica)",
-  "site": "https://varazdinski.net.hr/"
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-26T17:00+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
  }
 }
