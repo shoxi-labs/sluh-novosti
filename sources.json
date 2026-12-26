@@ -1170,7 +1170,8 @@
       "feed": "https://ooki.rs/feed/",
       "filter": false,
       "skip_cyrillic": true,
-      "enabled": true
+      "enabled": true,
+      "text_date": true
     },
     {
       "id": "wfd",

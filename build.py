@@ -198,6 +198,25 @@ FR_MONTHS = {m: i + 1 for i, m in enumerate(["janvier", "février", "mars", "avr
 FR_DATE = re.compile(r"\b(\d{1,2})(?:er)?\s+(" + "|".join(FR_MONTHS) + r")\s+(20\d\d)\b", re.I)
 
 
+SR_MONTHS = {m: i + 1 for i, m in enumerate(["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust",
+                                             "septemb", "oktob", "novemb", "decemb"])}
+SR_DATE = re.compile(r"\b(?:(\d{1,2})\.?\s+)?(" + "|".join(SR_MONTHS) + r")[a-z]*\.?\s+(20\d\d)\b", re.I)
+
+
+def date_in_text(e: dict) -> str:
+    """Datum ispisan na početku članka ("4. oktobar 2024", "januar 2025"), za stranice koje su stare vijesti objavile
+    odjednom pa im je datum u RSS-u pogrešan ("text_date" u sources.json). Uzima se samo ako je stariji od onog u RSS-u."""
+    posted = parse_date(e["date"])
+    m = SR_DATE.search(strip_html(e["summary"])[len(e["title"]):][:120])
+    if not m:
+        return e["date"]
+    try:
+        d = datetime(int(m.group(3)), SR_MONTHS[m.group(2).lower()], int(m.group(1) or 1), 12, tzinfo=timezone.utc)
+    except ValueError:
+        return e["date"]
+    return d.isoformat() if not posted or d < posted else e["date"]
+
+
 def find_date(s: str) -> tuple[int, str]:
     """Prvi datum u tekstu (05.12.2026., 5. prosinca 2026., 5 December 2026, December 5, 2026) koji nije u
     budućnosti (to je obično rok, a ne datum objave): (mjesto u tekstu, ISO datum) ili (-1, "")."""
@@ -597,6 +616,9 @@ def main() -> int:
             status.append({"id": src["id"], "ok": False, "new": 0,
                            "error": "Stranica se otvara, ali na njoj nije pronađena nijedna objava (možda je promijenjena adresa ili izgled stranice)."})
             continue
+        if src.get("text_date"):
+            for e in entries:
+                e["date"] = date_in_text(e)
         newest = max((d for d in (parse_date(e["date"]) for e in entries) if d and d <= now + timedelta(days=1)), default=None)
         if newest:  # najnovija objava u feedu (prije filtra) - za mjesečni pregled izvora koji dugo ništa ne objavljuju
             last_post[src["id"]] = max(last_post.get(src["id"], ""), newest.date().isoformat())
