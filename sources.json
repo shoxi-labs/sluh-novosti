@@ -798,6 +798,50 @@
       "display": "DubrovnikNet"
     },
     {
+      "id": "sib-pretraga",
+      "name": "SiB.hr (pretraga)",
+      "site": "https://sib.net.hr/",
+      "feed": "https://sib.net.hr/?s=gluh&feed=rss2",
+      "display": "SiB.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "sib-puznica",
+      "name": "SiB.hr (pretraga: pužnica)",
+      "site": "https://sib.net.hr/",
+      "feed": "https://sib.net.hr/?s=pu%C5%BEnic&feed=rss2",
+      "display": "SiB.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "varazdinski-pretraga",
+      "name": "Varaždinski.hr (pretraga)",
+      "site": "https://varazdinski.net.hr/",
+      "feed": "https://varazdinski.net.hr/?s=gluh&feed=rss2",
+      "display": "Varaždinski.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
+      "id": "varazdinski-puznica",
+      "name": "Varaždinski.hr (pretraga: pužnica)",
+      "site": "https://varazdinski.net.hr/",
+      "feed": "https://varazdinski.net.hr/?s=pu%C5%BEnic&feed=rss2",
+      "display": "Varaždinski.hr",
+      "category": "Mediji",
+      "region": "hr",
+      "filter": "strict",
+      "enabled": true
+    },
+    {
       "id": "in-portal",
       "name": "IN portal - portal osoba s invaliditetom",
       "category": "Mediji",
