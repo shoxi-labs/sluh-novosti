@@ -22,7 +22,7 @@
     "cochlear",
     "sign language",
     "inkluzivn\\w* dodat",
-    "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:iskaznic|parkirališn\\w* kart|cestarin|popust|oslobođ)"
+    "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:(?<!osobne )(?<!osobna )(?<!osobnu )(?<!osobnih )iskaznic|parkirališn\\w* kart|cestarin|popust|oslobođ)"
   ],
   "exclude": [
     "sluh za (glazbu|muziku)",
@@ -56,6 +56,6 @@
     "tinitus",
     "deflimpij",
     "inkluzivn\\w* dodat",
-    "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:iskaznic|parkirališn\\w* kart|cestarin|popust|oslobođ)"
+    "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:(?<!osobne )(?<!osobna )(?<!osobnu )(?<!osobnih )iskaznic|parkirališn\\w* kart|cestarin|popust|oslobođ)"
   ]
 }
