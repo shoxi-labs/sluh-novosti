@@ -136,7 +136,7 @@ Telefone, e-mail adrese i osobe za kontakt pogledajte na <a href="{e(data["izvor
 {"".join(marks)}
 </svg>
 <a class="igra" href="/igra-znakova/"><img src="/igra-znakova.jpg" alt="" width="1280" height="640" loading="lazy">
-<span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao animirani 3D uvod u stilu fantastičnih serija. Može i bez zvuka. Nije službeni sadržaj HSGN-a.</span></a>
+<span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao animirani 3D uvod u stilu fantastičnih serija. Nije službeni sadržaj HSGN-a.</span></a>
 </div>
 <ul>
 {"".join(items)}
