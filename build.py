@@ -42,6 +42,7 @@ PUSH_WORKER_URL = "https://sluh-novosti.shoxilabs-dev.workers.dev"      # npr. "
 KNOWN = ROOT / "data" / "izvori-poznati.json"  # izvori koji su već bar jednom pročitani
 HEALTH = ROOT / "data" / "izvori-stanje.json"  # od kada koji izvor ne radi (za check_sources.py)
 LAST_POST = ROOT / "data" / "izvori-zadnje.json"  # dan najnovije objave svakog izvora (mjesečni pregled, check_sources.py)
+LAST_READ = ROOT / "data" / "izvori-citano.json"  # kad su zadnji put čitani izvori s "every_hours" (ne čitaju se svaki sat)
 NEW_ITEMS = ROOT / ".new-items.json"  # nove vijesti ovog osvježavanja, za push/send.py
 
 MAX_AGE_DAYS = 730      # starije vijesti se ne prikazuju
@@ -472,12 +473,12 @@ def norm_title(t: str) -> str:
     return re.sub(r"\W+", " ", t.lower()).strip()
 
 
-def write_health(status: list[dict], sources: list[dict], now: datetime) -> None:
+def write_health(status: list[dict], sources: list[dict], now: datetime, skipped=()) -> None:
     """Pamti od kada koji izvor ne radi. Mijenja se samo kad se stanje promijeni, da ne nastaje commit svaka 2 sata."""
     old = load_json(HEALTH, {})
     names = {s["id"]: s["name"] for s in sources}
     sites = {s["id"]: s.get("site", "") for s in sources}
-    new = {}
+    new = {sid: old[sid] for sid in skipped if sid in old}  # ovaj put nije čitan - ostaje zadnje poznato stanje
     for st in status:
         if st["ok"]:
             continue
@@ -572,7 +573,15 @@ def main() -> int:
     status = []
     last_post = load_json(LAST_POST, {})
 
+    last_read = load_json(LAST_READ, {})
+    skipped = set()
     for src in sources:
+        if src.get("every_hours"):  # rjeđe čitanje, da se ista stranica ne opterećuje svaki sat
+            prev_read = parse_date(last_read.get(src["id"]))
+            if prev_read and now - prev_read < timedelta(hours=src["every_hours"], minutes=-20):  # 20 min: osvježavanje zna malo uraniti
+                skipped.add(src["id"])
+                continue
+            last_read[src["id"]] = now.isoformat(timespec="minutes")
         try:
             entries = read_source(src)
         except Exception as exc:  # izvor je nedostupan - ostale vijesti ostaju
@@ -677,9 +686,10 @@ def main() -> int:
     fresh = [i for i in fresh if i["id"] in kept]
     fresh.sort(key=lambda i: i["date"], reverse=True)
     NEW_ITEMS.write_text(json.dumps(fresh, ensure_ascii=False), encoding="utf-8")
-    write_health(status, sources, now)
+    write_health(status, sources, now, skipped)
     ids = {s["id"] for s in sources}
     LAST_POST.write_text(json.dumps({k: v for k, v in last_post.items() if k in ids}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    LAST_READ.write_text(json.dumps({k: v for k, v in last_read.items() if k in ids}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     known = sorted(known_sources | {st["id"] for st in status if st["ok"]})
     KNOWN.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"Ukupno vijesti: {len(unique)}, novih za obavijest: {len(fresh)}")

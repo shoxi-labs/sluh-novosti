@@ -862,7 +862,8 @@
       "feed": "https://in-portal.hr/feed/?s=gluh",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "in-portal-puznica",
@@ -873,7 +874,8 @@
       "feed": "https://in-portal.hr/feed/?s=pu%C5%BEnic",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "in-portal-kohlear",
@@ -884,7 +886,8 @@
       "feed": "https://in-portal.hr/feed/?s=kohlear",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "in-portal-dodatak",
@@ -895,7 +898,8 @@
       "feed": "https://in-portal.hr/feed/?s=inkluzivni+dodatak",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "efhoh",
@@ -1401,7 +1405,8 @@
       "feed": "https://in-portal.hr/feed/?s=iskaznica",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "in-portal-parkiraliste",
@@ -1412,7 +1417,8 @@
       "feed": "https://in-portal.hr/feed/?s=parkirali%C5%A1na%20karta",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "in-portal-cestarina",
@@ -1423,7 +1429,8 @@
       "feed": "https://in-portal.hr/feed/?s=cestarina",
       "filter": "strict",
       "enabled": true,
-      "display": "IN portal - portal osoba s invaliditetom"
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
     },
     {
       "id": "halmed",
