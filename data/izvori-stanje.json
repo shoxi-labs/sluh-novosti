@@ -5,6 +5,12 @@
   "name": "Udruga DLAN - kazalište i kultura Gluhih",
   "site": "https://www.dlan.hr/"
  },
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-26T20:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ },
  "in-portal-cestarina": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-26T18:28+00:00",
@@ -15,12 +21,6 @@
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-26T18:28+00:00",
   "name": "IN portal (inkluzivni dodatak)",
-  "site": "https://in-portal.hr/"
- },
- "in-portal-iskaznica": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-26T18:28+00:00",
-  "name": "IN portal (pretraga: iskaznica)",
   "site": "https://in-portal.hr/"
  },
  "in-portal-kohlear": {
@@ -41,10 +41,22 @@
   "name": "IN portal (pretraga: pužnica)",
   "site": "https://in-portal.hr/"
  },
+ "mrosp": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-26T20:23+00:00",
+  "name": "Ministarstvo rada, mirovinskoga sustava, obitelji i socijalne politike",
+  "site": "https://mrosp.gov.hr/vijesti/8"
+ },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
+ },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-26T20:23+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
  }
 }
