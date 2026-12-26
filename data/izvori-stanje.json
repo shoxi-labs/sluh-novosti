@@ -5,6 +5,24 @@
   "name": "Udruga DLAN - kazalište i kultura Gluhih",
   "site": "https://www.dlan.hr/"
  },
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-26T18:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ },
+ "hsgn": {
+  "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+  "fail_since": "2026-12-26T18:23+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih",
+  "site": "https://hsgn.hr/"
+ },
+ "slava-raskaj": {
+  "error": "HTTP Error 500: Internal Server Error",
+  "fail_since": "2026-12-26T18:23+00:00",
+  "name": "Centar Slava Raškaj Zagreb",
+  "site": "https://centar-sraskaj-zg.skole.hr/"
+ },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
