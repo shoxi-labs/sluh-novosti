@@ -1325,23 +1325,6 @@
       ]
     },
     {
-      "id": "bda",
-      "name": "BDA - Britanska udruga gluhih (engleski)",
-      "site": "https://bda.org.uk/",
-      "feed": "https://bda.org.uk/feed/",
-      "category": "Europa i svijet",
-      "region": "eu",
-      "filter": false,
-      "enabled": true,
-      "translate": "EN",
-      "exclude_keywords": [
-        "fundrais",
-        "skydive",
-        "donat",
-        "vacanc"
-      ]
-    },
-    {
       "id": "kultura-svima",
       "name": "Kultura svima (Filmaktiv, Rijeka)",
       "category": "Kultura",
