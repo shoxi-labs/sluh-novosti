@@ -1287,9 +1287,7 @@
         "hearing (?:loss|aid|impair)",
         "sign[- ]language",
         "caption",
-        "subtitl",
-        "accessib",
-        "passenger rights"
+        "subtitl"
       ],
       "include_full": [
         "\\bdeaf",
