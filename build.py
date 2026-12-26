@@ -518,8 +518,10 @@ def main() -> int:
     items: dict[str, dict] = {i["id"]: i for i in load_json(DATA, [])}
     # ime izvora uz vijest: "display" spaja više načina čitanja istog izvora (npr. tražilice) pod jednim imenom
     shown_name = {s["id"]: s.get("display", s["name"]) for s in sources}
+    src_category = {s["id"]: s["category"] for s in sources}
     for it in items.values():
         it["source"] = shown_name.get(it["source_id"], it["source"])
+        it["category"] = src_category.get(it["source_id"], it["category"])  # kategorija je uvijek ona iz sources.json
     # Obavijest se ne šalje za vijesti novododanog izvora (inače bi stiglo puno starih vijesti odjednom).
     # "Poznat" je izvor koji je već bar jednom pročitan - ne samo onaj koji već ima vijest na portalu,
     # jer novinski portali rijetko pišu o sluhu pa bi njihova prva vijest uvijek ostala bez obavijesti.
@@ -559,6 +561,8 @@ def main() -> int:
                 continue  # samo vijesti na latinici
             if any(re.search(p, e["title"], re.I) for p in src.get("exclude_keywords", ())):
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
+            if any(re.search(p, f"{e['title']} {summary[:400]}", re.I) for p in src.get("exclude_text", ())):
+                continue  # npr. zahvale donatorima - vidi se tek iz početka teksta
             if src.get("max_text") and len(e.get("body", "")) > src["max_text"]:
                 continue  # predug članak (npr. sažetak cijele sjednice Vlade) - tema je obično samo usputna
             if src.get("filter") and not relevant(f"{e['title']}\n{summary}\n{e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):
@@ -639,14 +643,13 @@ def main() -> int:
 
 
 # Redoslijed gumbâ iza "Sve"; kategorije kojih nema ovdje idu iza, po abecedi
-CATEGORY_ORDER = ["Udruge", "Prava i institucije", "Obrazovanje", "Kultura", "Sport", "Mediji", "Europa", "Regija"]
+CATEGORY_ORDER = ["Udruge", "Prava i institucije", "Obrazovanje", "Kultura", "Sport", "Mediji", "Europa i svijet", "Regija"]
 # Kategorije koje stoje gore, između "Hrvatska" i "Sve"
-TOP_CATEGORIES = ["Europa", "Regija"]
+TOP_CATEGORIES = ["Europa i svijet", "Regija"]
 # Ikone uz kategorije (na mobitelu mreža kvadratića); nepoznata kategorija dobije 📌
 # Zastave kao mala slika (Windows ne prikazuje emoji zastava)
-FLAG_SVGS = {"Hrvatska": '<svg viewBox="0 0 30 20" class="flag"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#f00"/><path d="M11.5 5h7v5.5a3.5 3.5 0 0 1-7 0z" fill="#fff" stroke="#f00" stroke-width=".4"/><g fill="#f00"><rect x="11.5" y="5.0" width="1.75" height="1.75"/><rect x="15.0" y="5.0" width="1.75" height="1.75"/><rect x="13.25" y="6.75" width="1.75" height="1.75"/><rect x="16.75" y="6.75" width="1.75" height="1.75"/><rect x="11.5" y="8.5" width="1.75" height="1.75"/><rect x="15.0" y="8.5" width="1.75" height="1.75"/><rect x="13.25" y="10.25" width="1.75" height="1.75"/><rect x="16.75" y="10.25" width="1.75" height="1.75"/></g></svg>',
-             "Europa": '<svg viewBox="0 0 30 20" class="flag"><rect width="30" height="20" fill="#039"/><g fill="#fc0"><polygon points="15.00,2.15 15.29,3.00 16.19,3.01 15.48,3.55 15.73,4.41 15.00,3.90 14.27,4.41 14.52,3.55 13.81,3.01 14.71,3.00"/><polygon points="18.30,3.03 18.59,3.88 19.49,3.90 18.78,4.44 19.03,5.30 18.30,4.78 17.57,5.30 17.82,4.44 17.11,3.90 18.01,3.88"/><polygon points="20.72,5.45 21.01,6.30 21.90,6.31 21.19,6.85 21.45,7.71 20.72,7.20 19.98,7.71 20.24,6.85 19.53,6.31 20.42,6.30"/><polygon points="21.60,8.75 21.89,9.60 22.79,9.61 22.08,10.15 22.33,11.01 21.60,10.50 20.87,11.01 21.12,10.15 20.41,9.61 21.31,9.60"/><polygon points="20.72,12.05 21.01,12.90 21.90,12.91 21.19,13.45 21.45,14.31 20.72,13.80 19.98,14.31 20.24,13.45 19.53,12.91 20.42,12.90"/><polygon points="18.30,14.47 18.59,15.31 19.49,15.33 18.78,15.87 19.03,16.73 18.30,16.22 17.57,16.73 17.82,15.87 17.11,15.33 18.01,15.31"/><polygon points="15.00,15.35 15.29,16.20 16.19,16.21 15.48,16.75 15.73,17.61 15.00,17.10 14.27,17.61 14.52,16.75 13.81,16.21 14.71,16.20"/><polygon points="11.70,14.47 11.99,15.31 12.89,15.33 12.18,15.87 12.43,16.73 11.70,16.22 10.97,16.73 11.22,15.87 10.51,15.33 11.41,15.31"/><polygon points="9.28,12.05 9.58,12.90 10.47,12.91 9.76,13.45 10.02,14.31 9.28,13.80 8.55,14.31 8.81,13.45 8.10,12.91 8.99,12.90"/><polygon points="8.40,8.75 8.69,9.60 9.59,9.61 8.88,10.15 9.13,11.01 8.40,10.50 7.67,11.01 7.92,10.15 7.21,9.61 8.11,9.60"/><polygon points="9.28,5.45 9.58,6.30 10.47,6.31 9.76,6.85 10.02,7.71 9.28,7.20 8.55,7.71 8.81,6.85 8.10,6.31 8.99,6.30"/><polygon points="11.70,3.03 11.99,3.88 12.89,3.90 12.18,4.44 12.43,5.30 11.70,4.78 10.97,5.30 11.22,4.44 10.51,3.90 11.41,3.88"/></g></svg>'}
-CATEGORY_ICONS = {"Hrvatska": "🇭🇷", "Europa": "🇪🇺", "Sve": "📋", "Udruge": "🤝", "Prava i institucije": "⚖️",
+FLAG_SVGS = {"Hrvatska": '<svg viewBox="0 0 30 20" class="flag"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#f00"/><path d="M11.5 5h7v5.5a3.5 3.5 0 0 1-7 0z" fill="#fff" stroke="#f00" stroke-width=".4"/><g fill="#f00"><rect x="11.5" y="5.0" width="1.75" height="1.75"/><rect x="15.0" y="5.0" width="1.75" height="1.75"/><rect x="13.25" y="6.75" width="1.75" height="1.75"/><rect x="16.75" y="6.75" width="1.75" height="1.75"/><rect x="11.5" y="8.5" width="1.75" height="1.75"/><rect x="15.0" y="8.5" width="1.75" height="1.75"/><rect x="13.25" y="10.25" width="1.75" height="1.75"/><rect x="16.75" y="10.25" width="1.75" height="1.75"/></g></svg>'}
+CATEGORY_ICONS = {"Hrvatska": "🇭🇷", "Europa i svijet": "🌍", "Sve": "📋", "Udruge": "🤝", "Prava i institucije": "⚖️",
                   "Obrazovanje": "🎓", "Kultura": "🎭", "Sport": "⚽", "Mediji": "📰", "Regija": "🏘️", "Video HR": "▶️"}
 
 AGE_TEXT = {1: "posljednjih godinu dana", 2: "posljednje dvije godine", 3: "posljednje tri godine"}.get(
@@ -674,7 +677,7 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
     chips = chip('data-region="hr" aria-pressed="true"', "Hrvatska", hr_count) if hr_default else ""
     def cat_chip(c: str) -> str:
         return chip(f'data-cat="{e(c)}"', c, sum(1 for i in items if i["category"] == c))
-    # Europa stoji između Hrvatske i Sve, ostale kategorije idu iza Sve
+    # "Europa i svijet" stoji između Hrvatske i Sve, ostale kategorije idu iza Sve
     top = [c for c in TOP_CATEGORIES if c in cats]
     chips += "".join(cat_chip(c) for c in top)
     hr_video = sum(1 for i in items if i.get("video") and i.get("region", "hr") == "hr")

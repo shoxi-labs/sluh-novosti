@@ -152,13 +152,13 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <div class="tile"><b>@T@</b><span>stranih vijesti prevedenih na hrvatski (@TP@ %)</span></div>
 </div>
 <div class="cards">
-<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: @M12@</p><p class="legend"><span><i class="kh"></i>Hrvatska</span><span><i class="ks"></i>Strano (regija i Europa)</span></p><div id="mon"></div>
+<section class="card wide"><h2>Vijesti po mjesecima</h2><p class="sub">Zadnjih 12 mjeseci: @M12@</p><p class="legend"><span><i class="kh"></i>Hrvatska</span><span><i class="ks"></i>Strano (regija, Europa i svijet)</span></p><div id="mon"></div>
 <p class="note">Rast od jeseni 2026. dijelom je zato što je portal tada dobio puno novih izvora, a ne samo zato što se više događalo.</p></section>
-<section class="card wide"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="cat-hr"></div></div><div><h3>Strano (regija i Europa)</h3><div id="cat-st"></div></div></div></section>
-<section class="card wide"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="top-hr"></div></div><div><h3>Strano (regija i Europa)</h3><div id="top-st"></div></div></div></section>
+<section class="card wide"><h2>Po kategorijama</h2><p class="sub">Broj vijesti, @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="cat-hr"></div></div><div><h3>Strano (regija, Europa i svijet)</h3><div id="cat-st"></div></div></div></section>
+<section class="card wide"><h2>Česte teme</h2><p class="sub">Vijesti u kojima se tema spominje (jedna vijest može imati više tema), @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="top-hr"></div></div><div><h3>Strano (regija, Europa i svijet)</h3><div id="top-st"></div></div></div></section>
 <section class="card wide"><h2>Tko daje vijesti po kategorijama</h2><p class="sub">Svi izvori u svakoj kategoriji, od najviše vijesti prema najmanje, @RAZ@</p>
-<h3 class="grp">Hrvatska</h3><div class="pcgrid" id="pc-hr"></div><h3 class="grp">Strano (regija i Europa)</h3><div class="pcgrid" id="pc-st"></div></section>
-<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="src-hr" class="src"></div></div><div><h3>Strano (regija i Europa)</h3><div id="src-st" class="src"></div></div></div></section>
+<h3 class="grp">Hrvatska</h3><div class="pcgrid" id="pc-hr"></div><h3 class="grp">Strano (regija, Europa i svijet)</h3><div class="pcgrid" id="pc-st"></div></section>
+<section class="card wide"><h2>Najviše vijesti daju</h2><p class="sub">10 izvora s najviše vijesti (web i YouTube zajedno), @RAZ@</p><div class="split"><div><h3>Hrvatska</h3><div id="src-hr" class="src"></div></div><div><h3>Strano (regija, Europa i svijet)</h3><div id="src-st" class="src"></div></div></div></section>
 </div>
 <footer><p>Ova stranica ne broji posjetitelje i nema kolačića - brojke su samo o vijestima.</p></footer>
 </div><div id="tip" role="tooltip"></div>

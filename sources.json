@@ -900,7 +900,7 @@
     {
       "id": "efhoh",
       "name": "EFHOH - Europska federacija nagluhih (engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://efhoh.org/",
       "feed": "https://efhoh.org/feed/",
@@ -911,7 +911,7 @@
     {
       "id": "ciica",
       "name": "CIICA - međunarodna zajednica korisnika umjetne pužnice (engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://ciicanet.org/",
       "feed": "https://ciicanet.org/feed/",
@@ -920,9 +920,32 @@
       "translate": "EN"
     },
     {
+      "id": "hhf",
+      "name": "Hearing Health Foundation - američka zaklada za zdravlje sluha (engleski)",
+      "category": "Europa i svijet",
+      "region": "eu",
+      "site": "https://hearinghealthfoundation.org/blogs",
+      "feed": "https://hearinghealthfoundation.org/blogs?format=rss",
+      "filter": false,
+      "enabled": true,
+      "translate": "EN",
+      "exclude_text": [
+        "donat",
+        "donor",
+        "generosity",
+        "charitable",
+        "giving tuesday",
+        "grateful to have you",
+        "thank you tuesday",
+        "board of directors",
+        "board members",
+        "gift (?:guide|idea)"
+      ]
+    },
+    {
       "id": "eurociu",
       "name": "EURO-CIU - Europsko udruženje korisnika umjetne pužnice (engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://eurociu.eu/",
       "feed": "https://eurociu.eu/feed/",
@@ -933,7 +956,7 @@
     {
       "id": "cisic",
       "name": "CISIC - francuska udruga korisnika umjetne pužnice (francuski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://www.cisic.fr/informer/actualites/",
       "feed": "",
@@ -952,7 +975,7 @@
     {
       "id": "schnecke",
       "name": "Schnecke - njemački časopis o umjetnoj pužnici (njemački)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://www.schnecke-online.de/",
       "feed": "",
@@ -964,7 +987,7 @@
     {
       "id": "eud",
       "name": "EUD - Europska unija gluhih (engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://eud.eu/",
       "feed": "",
@@ -1061,7 +1084,7 @@
     {
       "id": "yt-wfd",
       "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://www.youtube.com/@WorldFederationoftheDeaf",
       "youtube": "https://www.youtube.com/@WorldFederationoftheDeaf",
@@ -1148,7 +1171,7 @@
     {
       "id": "wfd",
       "name": "WFD - Svjetska federacija gluhih (engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://wfdeaf.org/",
       "wp_api": "https://wfdeaf.org/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt",
@@ -1240,7 +1263,7 @@
     {
       "id": "eudy",
       "name": "EUDY - Europska unija gluhih mladih (engleski)",
-      "category": "Europa",
+      "category": "Europa i svijet",
       "region": "eu",
       "site": "https://eudy.info/",
       "feed": "https://eudy.info/feed/",
