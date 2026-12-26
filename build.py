@@ -318,6 +318,42 @@ def read_schnecke(src: dict) -> list[dict]:
     return out
 
 
+HALMED_TOPIC = re.compile(r"cochlear|kohlear|slušn|pužnic|med-?el\b|advanced bionics|sonova|phonak|oticon|demant|\bGN hearing|resound|widex|signia"
+                          r"|starkey|bonebridge|vibrant soundbridge|hearing aid|zvučn\w* proceso|gluh|nagluh", re.I)
+
+
+def read_halmed(src: dict, months: int = 2) -> list[dict]:
+    """HALMED: sigurnosne obavijesti o medicinskim proizvodima. Svaki mjesec jedna stranica s tablicom
+    (datum | proizvođač | naziv s poveznicom na PDF), a važnije obavijesti imaju i svoju stranicu.
+    Propušta samo slušne aparate i umjetne pužnice - zato je popis obično prazan."""
+    from urllib.parse import urljoin
+    index = fetch(src["site"]).decode("utf-8", "replace")
+    links = {urljoin(src["site"], html.unescape(u)): re.sub(r"\s+", " ", strip_html(t)).strip() for u, t in reversed(
+        re.findall(r'(?s)<a[^>]*href="([^"]*/20\d\d/Sigurnosn[^"/]+/\d+)"[^>]*>(.*?)</a>', index))}
+    tables = sorted((u for u in links if re.search(r"medicinskim-proizvodima-[^/]+-godine/\d+$", u)),
+                    key=lambda u: int(u.rsplit("/", 1)[1]), reverse=True)
+    out, rows = [], 0
+    for url in tables[:months]:
+        for row in re.findall(r"(?s)<tr.*?</tr>", fetch(url).decode("utf-8", "replace")):
+            cells = re.findall(r"(?s)<td[^>]*>(.*?)</td>", row)
+            if len(cells) < 3:
+                continue
+            rows += 1
+            day, maker, name = (re.sub(r"\s+", " ", strip_html(c)).strip() for c in cells[:3])
+            pdf = re.search(r'href="([^"]+)"', cells[2])
+            if HALMED_TOPIC.search(maker + " " + name):
+                out.append({"title": f"{name} ({maker})", "origin": "", "date": find_date(day)[1],
+                            "link": urljoin(url, html.unescape(pdf.group(1))) if pdf else url,
+                            "summary": f"Proizvođač: {maker}. HALMED je obavijest zaprimio {day} Cijela obavijest je na poveznici (PDF)."})
+    if not rows:  # promijenjen izgled stranice - neka se javi kao kvar
+        raise ValueError("HALMED: tablica sa sigurnosnim obavijestima nije pronađena")
+    for url, title in links.items():
+        if url not in tables and HALMED_TOPIC.search(title):  # zasebna obavijest
+            body = article_text(fetch(url))
+            out.append({"title": title, "link": url, "date": find_date(body)[1], "summary": "", "origin": ""})
+    return out
+
+
 def read_source(src: dict) -> list[dict]:
     """Pročitaj feed izvora; ako ne radi, potraži pravi feed na naslovnoj stranici."""
     if src.get("wp_api"):  # WordPress s pokvarenim RSS-om - objave preko WordPressova sučelja
@@ -356,6 +392,8 @@ def read_source(src: dict) -> list[dict]:
         return entries
     if src.get("reader") == "schnecke":
         return read_schnecke(src)
+    if src.get("reader") == "halmed":
+        return read_halmed(src)
     if src.get("html_links"):  # stranica bez RSS-a
         raw = fetch(src["site"])
         entries = parse_html_list(raw, src["site"], src["html_links"], src.get("html_need_date", False),
@@ -542,7 +580,7 @@ def main() -> int:
             continue
         # stranica se otvara, ali bez ijedne objave = vjerojatno promijenjena adresa ili izgled stranice
         # (izvori koji su pretraga smiju biti prazni - tada jednostavno nema pogodaka)
-        is_search = "-pretraga" in src["id"] or bool(
+        is_search = "-pretraga" in src["id"] or src.get("may_be_empty") or bool(
             re.search(r"[?&](s|q|search|query)=|pretraga|search", src.get("site", "") + " " + src.get("feed", ""), re.I))
         if not entries and not is_search:
             log(f"[{src['id']}] greška: nijedna objava")

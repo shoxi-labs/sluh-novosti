@@ -1371,6 +1371,19 @@
       "filter": "strict",
       "enabled": true,
       "display": "IN portal - portal osoba s invaliditetom"
+    },
+    {
+      "id": "halmed",
+      "name": "HALMED - sigurnosne obavijesti o slušnim aparatima i umjetnim pužnicama",
+      "display": "HALMED",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://www.halmed.hr/Medicinski-proizvodi/Sigurnosne-informacije/",
+      "feed": "",
+      "reader": "halmed",
+      "may_be_empty": true,
+      "filter": false,
+      "enabled": true
     }
   ]
 }
