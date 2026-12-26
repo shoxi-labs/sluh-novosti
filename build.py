@@ -148,6 +148,7 @@ def parse_feed(raw: bytes) -> list[dict]:
                 "link": text_of(it, "link"),
                 "date": text_of(it, "pubDate") or text_of(it, "dc:date"),
                 "summary": text_of(it, "description") or text_of(it, "content:encoded"),
+                "full": text_of(it, "content:encoded"),  # cijeli tekst, samo za filtar "include_full"
                 "origin": source_name,
             })
     else:  # Atom
@@ -601,6 +602,11 @@ def main() -> int:
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
             if any(re.search(p, f"{e['title']} {summary[:400]}", re.I) for p in src.get("exclude_text", ())):
                 continue  # npr. zahvale donatorima - vidi se tek iz početka teksta
+            # izvor o svim invaliditetima: tema se traži u naslovu i uvodu ("include_text") ili u cijelom tekstu ("include_full")
+            if (src.get("include_text") or src.get("include_full")) and not (
+                    any(re.search(p, f"{e['title']} {summary}", re.I) for p in src.get("include_text", ()))
+                    or any(re.search(p, strip_html(e.get("full", "")), re.I) for p in src.get("include_full", ()))):
+                continue
             if src.get("max_text") and len(e.get("body", "")) > src["max_text"]:
                 continue  # predug članak (npr. sažetak cijele sjednice Vlade) - tema je obično samo usputna
             if src.get("filter") and not relevant(f"{e['title']}\n{summary}\n{e.get('body', '')}", src["filter"], src.get("extra_keywords", ())):

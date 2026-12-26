@@ -1272,6 +1272,78 @@
       "translate": "EN"
     },
     {
+      "id": "edf",
+      "name": "EDF - Europski forum osoba s invaliditetom (engleski)",
+      "site": "https://www.edf-feph.org/",
+      "feed": "https://www.edf-feph.org/feed/",
+      "category": "Europa i svijet",
+      "region": "eu",
+      "filter": false,
+      "enabled": true,
+      "translate": "EN",
+      "include_text": [
+        "\\bdeaf",
+        "hard[- ]of[- ]hearing",
+        "hearing (?:loss|aid|impair)",
+        "sign[- ]language",
+        "caption",
+        "subtitl",
+        "accessib",
+        "passenger rights"
+      ],
+      "include_full": [
+        "\\bdeaf",
+        "hard[- ]of[- ]hearing",
+        "hearing (?:loss|aid|impair)",
+        "sign[- ]language",
+        "caption",
+        "subtitl"
+      ],
+      "exclude_keywords": [
+        "^meet our",
+        "mourn",
+        "vacanc",
+        "funding opportunity",
+        "sub-granting"
+      ]
+    },
+    {
+      "id": "nad",
+      "name": "NAD - Nacionalna udruga gluhih SAD-a (engleski)",
+      "site": "https://nad.org/",
+      "feed": "https://nad.org/feed/",
+      "category": "Europa i svijet",
+      "region": "eu",
+      "filter": false,
+      "enabled": true,
+      "translate": "EN",
+      "exclude_keywords": [
+        "\\bCEO\\b",
+        "board (?:president|update|of directors)",
+        "headquarters",
+        "community direction",
+        "fundrais",
+        "donat"
+      ]
+    },
+    {
+      "id": "bda",
+      "name": "BDA - Britanska udruga gluhih (engleski)",
+      "site": "https://bda.org.uk/",
+      "feed": "https://bda.org.uk/feed/",
+      "category": "Europa i svijet",
+      "region": "eu",
+      "filter": false,
+      "enabled": true,
+      "translate": "EN",
+      "exclude_keywords": [
+        "fundrais",
+        "skydive",
+        "donat",
+        "vacanc"
+      ]
+    },
+    {
       "id": "kultura-svima",
       "name": "Kultura svima (Filmaktiv, Rijeka)",
       "category": "Kultura",
