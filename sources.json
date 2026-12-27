@@ -288,6 +288,23 @@
       ]
     },
     {
+      "id": "ossg",
+      "name": "Osječki sportski savez gluhih",
+      "category": "Sport",
+      "region": "hr",
+      "site": "https://www.ossg.hr/",
+      "feed": "https://www.ossg.hr/feed/",
+      "filter": false,
+      "enabled": true,
+      "exclude_keywords": [
+        "skupštin",
+        "sjednic",
+        "izvješće",
+        "javn\\w* nabav",
+        "financijsk"
+      ]
+    },
+    {
       "id": "hpo",
       "name": "Hrvatski paraolimpijski odbor",
       "category": "Sport",
