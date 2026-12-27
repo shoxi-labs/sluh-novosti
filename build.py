@@ -616,6 +616,9 @@ def main() -> int:
             status.append({"id": src["id"], "ok": False, "new": 0,
                            "error": "Stranica se otvara, ali na njoj nije pronađena nijedna objava (možda je promijenjena adresa ili izgled stranice)."})
             continue
+        if src.get("full_summary"):  # u RSS-u je umjesto uvoda samo "Vidi više" - uvod se uzima iz cijelog teksta
+            for e in entries:
+                e["summary"] = e.get("full") or ""
         if src.get("text_date"):
             for e in entries:
                 e["date"] = date_in_text(e)

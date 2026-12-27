@@ -272,6 +272,22 @@
       "enabled": true
     },
     {
+      "id": "zssg",
+      "name": "Zagrebački sportski savez gluhih",
+      "category": "Sport",
+      "region": "hr",
+      "site": "https://zssg.hr/novosti/",
+      "feed": "https://zssg.hr/feed/",
+      "filter": false,
+      "enabled": true,
+      "full_summary": true,
+      "exclude_keywords": [
+        "izvješće",
+        "javn\\w* nabav",
+        "financijsk"
+      ]
+    },
+    {
       "id": "hpo",
       "name": "Hrvatski paraolimpijski odbor",
       "category": "Sport",
