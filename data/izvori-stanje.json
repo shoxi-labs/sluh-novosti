@@ -5,23 +5,17 @@
   "name": "Udruga DLAN - kazalište i kultura Gluhih",
   "site": "https://www.dlan.hr/"
  },
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-27T02:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ },
  "in-portal-puznica": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-26T18:28+00:00",
   "name": "IN portal (pretraga: pužnica)",
   "site": "https://in-portal.hr/"
- },
- "index": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-27T01:23+00:00",
-  "name": "Index.hr",
-  "site": "https://www.index.hr/"
- },
- "index-sport": {
-  "error": "HTTP Error 503: Service Unavailable",
-  "fail_since": "2026-12-27T01:23+00:00",
-  "name": "Index.hr (sport)",
-  "site": "https://www.index.hr/sport"
  },
  "mrosp": {
   "error": "<urlopen error timed out>",
