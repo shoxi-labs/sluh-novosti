@@ -11,6 +11,18 @@
   "name": "IN portal (pretraga: pužnica)",
   "site": "https://in-portal.hr/"
  },
+ "index": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-27T01:23+00:00",
+  "name": "Index.hr",
+  "site": "https://www.index.hr/"
+ },
+ "index-sport": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-27T01:23+00:00",
+  "name": "Index.hr (sport)",
+  "site": "https://www.index.hr/sport"
+ },
  "mrosp": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-26T20:23+00:00",
