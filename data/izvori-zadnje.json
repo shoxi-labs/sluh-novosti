@@ -31,7 +31,7 @@
  "hrt-osijek": "2026-12-27",
  "hrt-pula": "2026-12-24",
  "hrt-rijeka": "2026-12-27",
- "hrt-sljeme": "2026-12-26",
+ "hrt-sljeme": "2026-12-27",
  "hrt-split": "2026-12-18",
  "hrt-sport": "2026-12-26",
  "hrt-sport-sve": "2026-12-27",
@@ -83,7 +83,7 @@
  "telegram-pretraga": "2026-12-20",
  "telegram-puznica": "2024-02-01",
  "tportal": "2026-12-27",
- "tportal-biznis": "2026-12-26",
+ "tportal-biznis": "2026-12-27",
  "tportal-kultura": "2026-12-27",
  "tportal-lifestyle": "2026-12-27",
  "tportal-sport": "2026-12-27",
@@ -116,5 +116,6 @@
  "yt-zveza-gns": "2026-12-24",
  "zagreb": "2026-12-24",
  "zazeli": "2026-12-16",
+ "zssg": "2025-12-11",
  "zveza-gns": "2026-11-10"
 }
