@@ -17,12 +17,6 @@
   "name": "IN portal (pretraga: kohlear)",
   "site": "https://in-portal.hr/"
  },
- "in-portal-parkiraliste": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-27T07:23+00:00",
-  "name": "IN portal (pretraga: parkirališna karta)",
-  "site": "https://in-portal.hr/"
- },
  "mrosp": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-26T20:23+00:00",
