@@ -297,8 +297,6 @@
       "filter": false,
       "enabled": true,
       "exclude_keywords": [
-        "skupštin",
-        "sjednic",
         "izvješće",
         "javn\\w* nabav",
         "financijsk"
