@@ -1259,6 +1259,7 @@ Ako vaša stranica piše i o drugim temama, prenosimo samo vijesti o sluhu i glu
 <section class="contact-box" id="kontakt" aria-labelledby="kontakt-naslov">
 <h2 id="kontakt-naslov">✉️ Javite se</h2>
 <p>Želite li da vaš izvor dodamo ili uklonimo, ili ste uočili grešku? Napišite nam.</p>
+<p>Radije pišete e-mailom? <a href="mailto:shoxilabs.dev@gmail.com?subject=Sluh%20novosti">shoxilabs.dev@gmail.com</a></p>
 <form class="contact" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
 <input type="hidden" name="subject" value="Sluh novosti - poruka s portala">
