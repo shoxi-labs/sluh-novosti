@@ -150,6 +150,7 @@ def parse_feed(raw: bytes) -> list[dict]:
                 "date": text_of(it, "pubDate") or text_of(it, "dc:date"),
                 "summary": text_of(it, "description") or text_of(it, "content:encoded"),
                 "full": text_of(it, "content:encoded"),  # cijeli tekst, samo za filtar "include_full"
+                "cats": [strip_html(c.text or "") for c in it.findall("category")],  # rubrike, samo za "exclude_category"
                 "origin": source_name,
             })
     else:  # Atom
@@ -636,6 +637,8 @@ def main() -> int:
                 continue  # npr. natječaji i obavijesti ustanove koje nisu vijesti
             if any(re.search(p, f"{e['title']} {summary[:400]}", re.I) for p in src.get("exclude_text", ())):
                 continue  # npr. zahvale donatorima - vidi se tek iz početka teksta
+            if any(re.search(p, c, re.I) for p in src.get("exclude_category", ()) for c in e.get("cats", ())):
+                continue  # rubrike koje ne prenosimo (npr. sponzorirani članci)
             # izvor o svim invaliditetima: tema se traži u naslovu i uvodu ("include_text") ili u cijelom tekstu ("include_full")
             if (src.get("include_text") or src.get("include_full")) and not (
                     any(re.search(p, f"{e['title']} {summary}", re.I) for p in src.get("include_text", ()))
@@ -769,7 +772,7 @@ def render_html(items: list[dict], sources: list[dict], now: datetime) -> str:
                   'stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>'
                   '<circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
     translate_ids = {s["id"] for s in sources if s.get("translate")}  # strani jezik (engleski, slovenski)
-    LANG_FROM = {"EN": "s engleskog", "SL": "sa slovenskog", "DE": "s njemačkog", "FR": "s francuskog", "IT": "s talijanskog"}
+    LANG_FROM = {"EN": "s engleskog", "SL": "sa slovenskog", "DE": "s njemačkog", "FR": "s francuskog", "IT": "s talijanskog", "NL": "s nizozemskog"}
     def has_tr(it: dict) -> bool:
         return it.get("source_id") in translate_ids and bool(it.get("tr_title")) and it.get("tr_lang") != "HR"
     def tr_attrs(it: dict) -> str:

@@ -1020,6 +1020,38 @@
       "translate": "DE"
     },
     {
+      "id": "hoorzaken",
+      "name": "Hoorzaken - nizozemski portal o sluhu, vijesti o umjetnoj pužnici (nizozemski)",
+      "category": "Europa i svijet",
+      "region": "eu",
+      "site": "https://www.hoorzaken.nl/nieuws/cochleair-implantaat/",
+      "feed": "https://www.hoorzaken.nl/nieuws/cochleair-implantaat/feed/",
+      "filter": false,
+      "enabled": true,
+      "translate": "NL",
+      "exclude_category": [
+        "sponsor",
+        "markt en branche",
+        "vacature"
+      ],
+      "exclude_keywords": [
+        "informatiebijeenkomst",
+        "afscheid",
+        "vacature",
+        "\\bomzet",
+        "introduceert",
+        "lanceert",
+        "nieuwe .*(?:processor|integro)",
+        "musi-ci.training",
+        "benoemd",
+        "koers",
+        "sonova",
+        "podcast",
+        "\\bzoekt\\b",
+        "theater"
+      ]
+    },
+    {
       "id": "eud",
       "name": "EUD - Europska unija gluhih (engleski)",
       "category": "Europa i svijet",
