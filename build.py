@@ -1189,6 +1189,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <li><b>Podijeli:</b> ikona <svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Podijeli" role="img"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> desno uz datum svake vijesti šalje naslov i poveznicu na članak (WhatsApp, Viber, e-mail…). Na računalu se poveznica kopira.</li>
 <li><b>Prijevod:</b> vijesti na stranom jeziku (engleski, slovenski) odmah su prevedene na hrvatski - naslov i sažetak, uz oznaku <b><span aria-hidden="true">🌐</span> Strojni prijevod</b>. Tipka <b>Prikaži izvornik</b> vraća izvorni tekst, a <b>Prevedi na hrvatski</b> opet prijevod. Iznad popisa možete sve strane vijesti odjednom prebaciti u izvornik (<b>Prikaži sve izvornike</b>) - izbor se pamti. <b>Cijeli članak na hrvatskom</b> otvara cijeli tekst u Google Prevoditelju. Kod YouTube videa prevode se samo naslov i opis, ne i sam video. Traženje nalazi i riječi iz prijevoda.</li>
 <li>Ako želite da vaš izvor dodamo ili uklonimo, <a href="#kontakt">javite se</a>.</li>
+<li><b>Tko izrađuje portal:</b> Sluh novosti izrađuje i održava <a href="https://shoxi-labs.github.io/">Shoxi Labs</a> iz Hrvatske. Portal je neovisan: nije službena stranica nijedne udruge, saveza ni ustanove. Nema oglasa. Vijesti pišu izvori, a portal ih samo skuplja.</li>
 </ul>
 </details>
 </section>
@@ -1274,6 +1275,7 @@ Ako vaša stranica piše i o drugim temama, prenosimo samo vijesti o sluhu i glu
 <p>Zadnje osvježavanje: {updated} · <a href="feed.xml">RSS</a> · Ova stranica nema kolačića i ne prati vas; broji se samo broj posjeta, bez podataka o posjetiteljima.
 Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik (bez imena i e-maila); isključivanjem se briše.
 Prijevodi naslova i sažetaka pripremaju se unaprijed (DeepL), pa vaš preglednik pri prevođenju ništa ne šalje; „Cijeli članak na hrvatskom” otvara Google Prevoditelj, i to samo kad ga sami kliknete.</p>
+<p>Izrađuje <a href="https://shoxi-labs.github.io/">Shoxi Labs</a> · © {datetime.now(timezone.utc).year}</p>
 </footer>
 </div>
 <script>
