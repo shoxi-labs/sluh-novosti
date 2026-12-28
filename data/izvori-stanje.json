@@ -1,14 +1,14 @@
 {
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-28T14:23+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ },
  "in-portal-cestarina": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-28T12:23+00:00",
   "name": "IN portal (pretraga: cestarina)",
-  "site": "https://in-portal.hr/"
- },
- "in-portal-iskaznica": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-28T02:23+00:00",
-  "name": "IN portal (pretraga: iskaznica)",
   "site": "https://in-portal.hr/"
  },
  "in-portal-pretraga": {
