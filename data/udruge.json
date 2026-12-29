@@ -1,7 +1,7 @@
 {
- "_napomena": "Članice Hrvatskog saveza gluhih i nagluhih prema https://hsgn.hr/clanice/ (stanje 1. 10. 2025.). lat/lon su približne koordinate grada; label = strana natpisa na karti (l, r, t, b).",
+ "_napomena": "Članice Hrvatskog saveza gluhih i nagluhih prema https://hsgn.hr/clanice/. lat/lon = približne koordinate grada; label = strana natpisa na karti (l, r, t, b); zupanija = oznaka iz data/zupanije.json; glavni = natpis se vidi i na mobitelu. Zagreb nema email jer adresa na hsgn.hr (domena sgingz.hr) ne postoji; vjerojatno tipfeler.",
  "izvor": "https://hsgn.hr/clanice/",
- "stanje": "1. 10. 2025.",
+ "stanje": "29. 12. 2026.",
  "udruge": [
   {
    "id": "bjelovar",
@@ -11,7 +11,12 @@
    "lat": 45.898,
    "lon": 16.842,
    "label": "t",
-   "web": "https://www.uoosbbz.hr/"
+   "web": "http://uoosbbz.hr/",
+   "zupanija": "BB",
+   "email": "uoosbbz@gmail.com",
+   "tel": "043/245 906",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "cakovec",
@@ -21,7 +26,12 @@
    "lat": 46.384,
    "lon": 16.434,
    "label": "r",
-   "web": ""
+   "web": "",
+   "zupanija": "ME",
+   "email": "gluhi.cakovec@gmail.com",
+   "tel": "040/310 095",
+   "mob": "098/636 760",
+   "glavni": false
   },
   {
    "id": "daruvar",
@@ -30,8 +40,13 @@
    "adresa": "Petra Preradovića 26, 43500 Daruvar",
    "lat": 45.594,
    "lon": 17.224,
-   "label": "r",
-   "web": ""
+   "label": "l",
+   "web": "",
+   "zupanija": "BB",
+   "email": "uid@bj.t-com.hr",
+   "tel": "043/331 022",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "dubrovnik",
@@ -41,7 +56,12 @@
    "lat": 42.65,
    "lon": 18.094,
    "label": "l",
-   "web": ""
+   "web": "https://www.udrugagluhihdubrovnik.com/",
+   "zupanija": "DN",
+   "email": "udruga-gluhih@net.hr",
+   "tel": "020/332 690",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "ilok",
@@ -51,7 +71,12 @@
    "lat": 45.222,
    "lon": 19.376,
    "label": "t",
-   "web": ""
+   "web": "",
+   "zupanija": "VS",
+   "email": "apetrik3@gmail.com",
+   "tel": "",
+   "mob": "098/821 535",
+   "glavni": false
   },
   {
    "id": "karlovac",
@@ -60,8 +85,13 @@
    "adresa": "Šebetićeva 3, 47000 Karlovac",
    "lat": 45.487,
    "lon": 15.548,
-   "label": "l",
-   "web": ""
+   "label": "b",
+   "web": "",
+   "zupanija": "KA",
+   "email": "udruga.gluhihka@gmail.com",
+   "tel": "047/615 408",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "krapina",
@@ -71,7 +101,12 @@
    "lat": 46.159,
    "lon": 15.874,
    "label": "l",
-   "web": ""
+   "web": "",
+   "zupanija": "KZ",
+   "email": "doos@email.htnet.hr",
+   "tel": "049/373 763",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "nasice",
@@ -80,8 +115,13 @@
    "adresa": "Josipa Jurja Strossmayera 5, 31500 Našice",
    "lat": 45.488,
    "lon": 18.088,
-   "label": "b",
-   "web": ""
+   "label": "t",
+   "web": "",
+   "zupanija": "OB",
+   "email": "ugnon613351@net.hr",
+   "tel": "031/613 351",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "nova-gradiska",
@@ -91,7 +131,12 @@
    "lat": 45.255,
    "lon": 17.383,
    "label": "l",
-   "web": ""
+   "web": "https://ugng.hr/",
+   "zupanija": "BP",
+   "email": "udruga.gluhih.ng@gmail.com",
+   "tel": "035/333 115",
+   "mob": "091/390 5654",
+   "glavni": false
   },
   {
    "id": "osijek",
@@ -100,8 +145,13 @@
    "adresa": "Pavla Pejačevića 3, 31000 Osijek",
    "lat": 45.554,
    "lon": 18.696,
-   "label": "r",
-   "web": ""
+   "label": "t",
+   "web": "",
+   "zupanija": "OB",
+   "email": "gluhi.osijek@gmail.com",
+   "tel": "031/369 588",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "pozega",
@@ -111,7 +161,12 @@
    "lat": 45.34,
    "lon": 17.685,
    "label": "t",
-   "web": ""
+   "web": "https://ugno-pozega.hr/",
+   "zupanija": "PS",
+   "email": "ugno.pozega@gmail.com",
+   "tel": "034/276 048",
+   "mob": "099/707 6987",
+   "glavni": false
   },
   {
    "id": "pula",
@@ -121,7 +176,12 @@
    "lat": 44.869,
    "lon": 13.848,
    "label": "l",
-   "web": ""
+   "web": "https://ugniz.hr/",
+   "zupanija": "IS",
+   "email": "info@ugniz.hr",
+   "tel": "052/210 752",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "rijeka",
@@ -131,7 +191,12 @@
    "lat": 45.327,
    "lon": 14.442,
    "label": "t",
-   "web": ""
+   "web": "",
+   "zupanija": "PG",
+   "email": "uginpgz.ri@gmail.com",
+   "tel": "051/213 929",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "sisak",
@@ -140,8 +205,13 @@
    "adresa": "Trg 22. lipnja 4/b, 44000 Sisak",
    "lat": 45.466,
    "lon": 16.378,
-   "label": "r",
-   "web": ""
+   "label": "t",
+   "web": "",
+   "zupanija": "SM",
+   "email": "ugnosk@gmail.com",
+   "tel": "044/548 003",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "slavonski-brod",
@@ -151,7 +221,12 @@
    "lat": 45.16,
    "lon": 18.016,
    "label": "b",
-   "web": ""
+   "web": "https://uginbpz.hr/",
+   "zupanija": "BP",
+   "email": "uginbpz@gmail.com",
+   "tel": "035/444 915",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "split",
@@ -160,8 +235,13 @@
    "adresa": "Bana Jelačića 6, 21000 Split",
    "lat": 43.508,
    "lon": 16.44,
-   "label": "r",
-   "web": ""
+   "label": "l",
+   "web": "",
+   "zupanija": "SD",
+   "email": "ugnost@gmail.com",
+   "tel": "021/348 787",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "sibenik",
@@ -171,7 +251,12 @@
    "lat": 43.735,
    "lon": 15.89,
    "label": "l",
-   "web": ""
+   "web": "",
+   "zupanija": "SB",
+   "email": "ugnskz@gmail.com",
+   "tel": "022/335 248",
+   "mob": "",
+   "glavni": false
   },
   {
    "id": "varazdin",
@@ -181,7 +266,12 @@
    "lat": 46.305,
    "lon": 16.336,
    "label": "l",
-   "web": ""
+   "web": "",
+   "zupanija": "VA",
+   "email": "ugnvz1@gmail.com",
+   "tel": "042/320 314",
+   "mob": "091/9264 306",
+   "glavni": true
   },
   {
    "id": "vinkovci",
@@ -191,7 +281,12 @@
    "lat": 45.288,
    "lon": 18.805,
    "label": "b",
-   "web": ""
+   "web": "https://uoos-vsz.hr/",
+   "zupanija": "VS",
+   "email": "uoosvsz@gmail.com",
+   "tel": "",
+   "mob": "099/787 3219",
+   "glavni": false
   },
   {
    "id": "virovitica",
@@ -201,7 +296,12 @@
    "lat": 45.832,
    "lon": 17.384,
    "label": "r",
-   "web": ""
+   "web": "",
+   "zupanija": "VP",
+   "email": "organizacija.slijepih@vt.t-com.hr",
+   "tel": "033/721 190",
+   "mob": "091/572 1682",
+   "glavni": false
   },
   {
    "id": "zadar",
@@ -211,7 +311,12 @@
    "lat": 44.119,
    "lon": 15.231,
    "label": "l",
-   "web": ""
+   "web": "",
+   "zupanija": "ZD",
+   "email": "udruga.osoba.ostecenog.sluha@zd.t-com.hr",
+   "tel": "023/213 442",
+   "mob": "",
+   "glavni": true
   },
   {
    "id": "zagreb",
@@ -220,8 +325,13 @@
    "adresa": "Kneza Mislava 7, 10000 Zagreb",
    "lat": 45.813,
    "lon": 15.977,
-   "label": "r",
-   "web": ""
+   "label": "t",
+   "web": "https://sginzg.hr/",
+   "zupanija": "GZ",
+   "email": "",
+   "tel": "01/4619 116",
+   "mob": "",
+   "glavni": true
   }
  ]
 }
