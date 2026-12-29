@@ -1,5 +1,4 @@
 """Karta udruga: docs/karta.html iz karta_predlozak.html, data/udruge.json i data/zupanije.json
-(zadnje vijesti po gradu iz data/items.json, preko karta_vijesti.points).
 
 Karta je obični SVG u stranici (bez vanjskih karata, kolačića i praćenja).
 Pokreće je build.py; može i sama:  python3 karta.py
@@ -15,7 +14,6 @@ ROOT = Path(__file__).resolve().parent
 UDRUGE = ROOT / "data" / "udruge.json"
 OBRIS = ROOT / "data" / "hrvatska-obris.json"   # koristi ga karta_vijesti.py
 ZUPANIJE = ROOT / "data" / "zupanije.json"
-ITEMS = ROOT / "data" / "items.json"
 PREDLOZAK = ROOT / "karta_predlozak.html"
 OUT = ROOT / "docs" / "karta.html"
 
@@ -43,17 +41,11 @@ def hr_key(text: str) -> list[int]:
     return out
 
 
-def render(items: list[dict], site_title: str = "Sluh novosti") -> str:
-    import karta_vijesti   # ovdje, jer i karta_vijesti uvozi ovaj modul
-
+def render(site_title: str = "Sluh novosti") -> str:
     e = html.escape
     data = json.loads(UDRUGE.read_text(encoding="utf-8"))
     zupanije = json.loads(ZUPANIJE.read_text(encoding="utf-8"))["zupanije"]
     udruge = sorted(data["udruge"], key=lambda u: hr_key(u["grad"]))
-
-    vijesti: dict[str, list[dict]] = {}
-    for p in sorted(karta_vijesti.points(items), key=lambda p: p["d"], reverse=True):
-        vijesti.setdefault(p["c"], []).append({k: p[k] for k in "tld"})
 
     ima = {u["zupanija"] for u in udruge}
     zup = "".join(
@@ -71,7 +63,7 @@ def render(items: list[dict], site_title: str = "Sluh novosti") -> str:
                     f'<text x="{tx}" y="{ty}" text-anchor="{anchor}">{e(u["grad"])}</text></g>')
         js.append({"id": u["id"], "g": u["grad"], "n": u["naziv"], "a": u["adresa"], "lat": u["lat"], "lon": u["lon"],
                    "z": u["zupanija"], "m": u.get("email", ""), "t": u.get("tel", ""), "mob": u.get("mob", ""),
-                   "w": u.get("web", ""), "v": vijesti.get(u["grad"], [])[:2]})
+                   "w": u.get("web", "")})
 
     def j(v) -> str:
         return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
@@ -84,10 +76,8 @@ def render(items: list[dict], site_title: str = "Sluh novosti") -> str:
     return out
 
 
-def write(items: list[dict] | None = None) -> None:
-    if items is None:
-        items = json.loads(ITEMS.read_text(encoding="utf-8"))
-    OUT.write_text(render(items), encoding="utf-8")
+def write() -> None:
+    OUT.write_text(render(), encoding="utf-8")
 
 
 if __name__ == "__main__":
