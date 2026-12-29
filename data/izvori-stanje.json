@@ -1,27 +1,9 @@
 {
- "cisic": {
-  "error": "HTTP Error 500: Internal Server Error",
-  "fail_since": "2026-12-29T05:23+00:00",
-  "name": "CISIC - francuska udruga korisnika umjetne pužnice (francuski)",
-  "site": "https://www.cisic.fr/informer/actualites/"
- },
  "gogb": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-29T03:54+00:00",
   "name": "Gradska organizacija gluvih Beograd (GOGB)",
   "site": "https://gogb.org.rs/novosti/"
- },
- "in-portal-cestarina": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-29T00:23+00:00",
-  "name": "IN portal (pretraga: cestarina)",
-  "site": "https://in-portal.hr/"
- },
- "in-portal-pretraga": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-29T00:23+00:00",
-  "name": "IN portal (pretraga)",
-  "site": "https://in-portal.hr/"
  },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
@@ -41,11 +23,23 @@
   "name": "EDSO - Europska sportska organizacija gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@edsodeaf"
  },
+ "yt-filmaktiv": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-29T06:23+00:00",
+  "name": "Filmaktiv (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/channel/UCSV1TuTVNPAwwJl3TCs5S-Q"
+ },
  "yt-gkrijeka": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-29T03:54+00:00",
   "name": "Gradska knjižnica Rijeka (YouTube, samo videi o gluhima i na znakovnom jeziku)",
   "site": "https://www.youtube.com/@GKRijeka"
+ },
+ "yt-gluhatv": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-29T06:23+00:00",
+  "name": "Gluha televizija (YouTube)",
+  "site": "https://www.youtube.com/@GluhaTelevizija"
  },
  "yt-hsgn": {
   "error": "HTTP Error 503: Service Unavailable",
@@ -53,10 +47,22 @@
   "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
   "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
  },
+ "yt-kulturasvima": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-29T06:23+00:00",
+  "name": "Kultura svima (YouTube, samo videi o gluhima i na znakovnom jeziku)",
+  "site": "https://www.youtube.com/@Kulturasvima"
+ },
  "yt-wfd": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-29T03:54+00:00",
   "name": "WFD - Svjetska federacija gluhih (YouTube, engleski)",
   "site": "https://www.youtube.com/@WorldFederationoftheDeaf"
+ },
+ "yt-zveza-gns": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-29T06:23+00:00",
+  "name": "Zveza gluhih in naglušnih Slovenije (YouTube)",
+  "site": "https://www.youtube.com/user/ZDGNSspletnaTV"
  }
 }
