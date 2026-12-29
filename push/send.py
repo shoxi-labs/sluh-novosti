@@ -34,9 +34,9 @@ def message(items: list[dict]) -> dict:
     return {"title": f"Sluh novosti: {n} {word}", "body": " · ".join(i["title"] for i in items[:3]), "url": SITE_URL}
 
 
-def notify(worker: str, token: str, msg: dict, list_name: str = "") -> dict:
+def notify(worker: str, token: str, msg: dict) -> dict:
     req = urllib.request.Request(
-        f"{worker}/notify" + (f"?list={list_name}" if list_name else ""), data=json.dumps(msg).encode(), method="POST",
+        f"{worker}/notify", data=json.dumps(msg).encode(), method="POST",
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}", "User-Agent": "SluhNovosti/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
