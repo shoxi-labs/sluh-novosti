@@ -1,4 +1,16 @@
 {
+ "dgnp-mb": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Društvo gluhih in naglušnih Podravja Maribor (slovenski)",
+  "site": "https://www.dgnp-mb.si/"
+ },
+ "dlan": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Udruga DLAN - kazalište i kultura Gluhih",
+  "site": "https://www.dlan.hr/"
+ },
  "gogb": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-29T12:41+00:00",
@@ -17,16 +29,40 @@
   "name": "IN portal (pretraga: kohlear)",
   "site": "https://in-portal.hr/"
  },
- "in-portal-parkiraliste": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-29T07:23+00:00",
-  "name": "IN portal (pretraga: parkirališna karta)",
-  "site": "https://in-portal.hr/"
+ "prevoditelji-hzj": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+  "site": "https://www.prevoditeljihzj.eu/novosti/"
+ },
+ "sginzg": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Savez gluhih i nagluhih Grada Zagreba",
+  "site": "https://sginzg.hr/"
+ },
+ "uginbpz": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Udruga gluhih i nagluhih Brodsko-posavske županije",
+  "site": "https://uginbpz.hr/novosti/"
  },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
+ },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
+ },
+ "zssg": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-29T13:23+00:00",
+  "name": "Zagrebački sportski savez gluhih",
+  "site": "https://zssg.hr/novosti/"
  }
 }
