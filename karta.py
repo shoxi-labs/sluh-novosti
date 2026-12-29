@@ -8,6 +8,7 @@ from __future__ import annotations
 import html
 import json
 import math
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -69,7 +70,8 @@ def render(site_title: str = "Sluh novosti") -> str:
         return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
 
     out = PREDLOZAK.read_text(encoding="utf-8")
-    for k, v in {"@SITE@": e(site_title), "@N@": str(len(udruge)), "@STANJE@": e(data["stanje"]), "@IZVOR@": e(data["izvor"]),
+    for k, v in {"@SITE@": e(site_title), "@GODINA@": str(datetime.now(timezone.utc).year),
+                 "@N@": str(len(udruge)), "@STANJE@": e(data["stanje"]), "@IZVOR@": e(data["izvor"]),
                  "@ZUP@": zup, "@DOTS@": "".join(dots), "@NAZ@": j({z["id"]: z["naziv"] for z in zupanije}),
                  "@U@": j(js)}.items():
         out = out.replace(k, v)
