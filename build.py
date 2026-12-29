@@ -701,7 +701,7 @@ def main() -> int:
     DATA.write_text(json.dumps(unique, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(render_html(unique, sources, now), encoding="utf-8")
-    karta.write(unique)
+    karta.write()
     karta_vijesti.write(unique, now.date().isoformat())
     brojke.write(unique, sources, now)
     (DOCS / "feed.xml").write_text(render_feed(unique[:50], now), encoding="utf-8")
