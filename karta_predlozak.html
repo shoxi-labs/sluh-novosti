@@ -51,8 +51,6 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .pop .t { flex:1; min-width:0; line-height:1.3; } .pop small { display:block; color:var(--muted); font-size:.86rem; } .pop .km { color:var(--muted); font-size:.9rem; white-space:nowrap; } .pop .st { color:var(--accent); }
 .igra { display:flex; align-items:center; gap:.9rem; margin-top:1.2rem; padding:.6rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); color:var(--fg); text-decoration:none; font-size:.92rem; line-height:1.4; }
 .igra img { flex:none; width:7rem; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:8px; } .igra b { color:var(--accent); }
-.autor { margin-bottom:1.2rem; padding:.9rem 1.1rem; border-left:4px solid var(--accent); border-radius:0 10px 10px 0; background:var(--chip); color:var(--fg); }
-.autor h2 { margin:0; font-size:1.1rem; } .autor p { margin:.3rem 0 0; }
 footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 @media (max-width:699px) { .d text { font-size:16px; stroke-width:4px; } .d:not(.gl):not(.sel) text { display:none; } .d .c { r:6px; } .d.sel .c { r:9px; } .alat .gumb { flex:1 1 100%; } .map .igra { display:none; } }
 @media (min-width:700px) { .dno { display:none; } }
@@ -76,11 +74,9 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <ul class="pop" id="pop" style="margin-top:.8rem"></ul>
 </div></div>
 <div class="dno"><a class="igra" href="/igra-znakova/"><img src="/igra-znakova.jpg" alt="" width="1280" height="640" loading="lazy"><span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao 3D uvod u stilu fantastičnih serija. Nije službeni sadržaj HSGN-a.</span></a></div>
-<footer><section class="autor"><h2>O autoru</h2>
-<p>Kartu izrađuje i održava <a href="https://shoxi-labs.github.io/">Shoxi Labs</a> iz Hrvatske. Radim alate koji gluhim i nagluhim osobama olakšavaju svakodnevicu. <a href="https://shoxi-labs.github.io/#zasto-ovo-radim">Zašto ovo radim</a></p>
-<p>Karta je neovisna i nije službena stranica HSGN-a.</p></section>
-<p>Popis i kontakti prema <a href="@IZVOR@" rel="noopener">hsgn.hr/clanice</a> (pregledano @STANJE@). Točke su u središtu grada, ne na točnoj adresi. Granice županija: Natural Earth. Ako se nešto promijenilo ili vaša udruga nedostaje, <a href="./#kontakt">javite se</a>.</p>
-<p>Ova stranica nema kolačića ni praćenja. „Najbliža meni” računa udaljenost u vašem pregledniku, a lokacija se nikamo ne šalje.</p></footer>
+<footer><p>Popis i kontakti prema <a href="@IZVOR@" rel="noopener">hsgn.hr/clanice</a> (pregledano @STANJE@). Točke su u središtu grada, ne na točnoj adresi. Granice županija: Natural Earth. Ako se nešto promijenilo ili vaša udruga nedostaje, <a href="./#kontakt">javite se</a>.</p>
+<p>Ova stranica nema kolačića ni praćenja. „Najbliža meni” računa udaljenost u vašem pregledniku, a lokacija se nikamo ne šalje.</p>
+<p>Izrađuje <a href="https://shoxi-labs.github.io/">Shoxi Labs</a> · © @GODINA@</p></footer>
 </div>
 <script>
 var U=@U@, NAZ=@NAZ@, sel=null, zsel=null, ja=null;
