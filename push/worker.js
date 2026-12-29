@@ -12,8 +12,21 @@
 //
 // Javno:      GET /key   POST /subscribe {endpoint}   POST /unsubscribe {endpoint}   GET /latest
 // S lozinkom: POST /notify {title, body, url, offset}  - šalje do 45 obavijesti po pozivu, vraća next_offset
+//
+// Zasebni popis: ?list=soniox uz bilo koji poziv (stranica „Novo u Sonioxu”). Popisi se ne miješaju:
+// tko prati jedno, ne dobiva obavijesti drugoga. Bez ?list sve radi kao i prije (Sluh novosti).
 
 const SITE = "https://shoxi-labs.github.io/sluh-novosti/";
+const LISTS = {
+  "": { prefix: "s:", latest: "latest", ttl: 86400, fallback: { title: "Sluh novosti", body: "Stigle su nove vijesti.", url: SITE } },
+  soniox: {
+    prefix: "l:soniox:", latest: "latest:soniox", ttl: 28 * 86400, // novosti su rijetke, pa obavijest čeka do 4 tjedna
+    fallback: {
+      title: "Novo u Sonioxu", body: "Izašla je nova objava.", url: "https://shoxi-labs.github.io/soniox-novosti/",
+      en: { title: "New in Soniox", body: "There is a new update.", url: "https://shoxi-labs.github.io/en/soniox-news/" },
+    },
+  },
+};
 const BATCH = 45; // besplatni Workers: najviše 50 vanjskih poziva po zahtjevu
 
 const PUSH_HOSTS = [
@@ -37,26 +50,29 @@ export default {
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
+    const listName = url.searchParams.get("list") || "";
+    if (!Object.hasOwn(LISTS, listName)) return json({ error: "nepoznat popis" }, 400);
+    const list = LISTS[listName];
+
     try {
       if (url.pathname === "/key" && request.method === "GET") {
-        return json({ key: (await vapidKeys(env)).publicKey });
+        return json({ key: (await vapidKeys(env)).publicKey, list: listName });
       }
 
       if (url.pathname === "/latest" && request.method === "GET") {
-        const latest = await env.SUBS.get("latest", "json");
-        return json(latest || { title: "Sluh novosti", body: "Stigle su nove vijesti.", url: SITE });
+        return json((await env.SUBS.get(list.latest, "json")) || list.fallback);
       }
 
       if (url.pathname === "/subscribe" && request.method === "POST") {
         const endpoint = validEndpoint(await readEndpoint(request));
         if (!endpoint) return json({ error: "neispravna adresa" }, 400);
-        await env.SUBS.put("s:" + (await hash(endpoint)), "", { metadata: { e: endpoint } });
+        await env.SUBS.put(list.prefix + (await hash(endpoint)), "", { metadata: { e: endpoint } });
         return json({ ok: true });
       }
 
       if (url.pathname === "/unsubscribe" && request.method === "POST") {
         const endpoint = await readEndpoint(request);
-        if (endpoint) await env.SUBS.delete("s:" + (await hash(endpoint)));
+        if (endpoint) await env.SUBS.delete(list.prefix + (await hash(endpoint)));
         return json({ ok: true });
       }
 
@@ -65,13 +81,11 @@ export default {
         const msg = await request.json();
         const offset = Math.max(0, Number(msg.offset) || 0);
         if (offset === 0) {
-          await env.SUBS.put("latest", JSON.stringify({
-            title: String(msg.title || "Sluh novosti").slice(0, 120),
-            body: String(msg.body || "").slice(0, 300),
-            url: String(msg.url || SITE).slice(0, 500),
-          }));
+          const latest = clean(msg, list.fallback);
+          if (msg.en && list.fallback.en) latest.en = clean(msg.en, list.fallback.en);
+          await env.SUBS.put(list.latest, JSON.stringify(latest));
         }
-        const all = await listEndpoints(env);
+        const all = await listEndpoints(env, list.prefix);
         const batch = all.slice(offset, offset + BATCH);
         const keys = await vapidKeys(env);
         let sent = 0, removed = 0;
@@ -81,12 +95,12 @@ export default {
           jwtCache[aud] = jwtCache[aud] || (await vapidJwt(keys, aud));
           const r = await fetch(ep, {
             method: "POST",
-            headers: { Authorization: `vapid t=${jwtCache[aud]}, k=${keys.publicKey}`, TTL: "86400", Urgency: "normal" },
+            headers: { Authorization: `vapid t=${jwtCache[aud]}, k=${keys.publicKey}`, TTL: String(list.ttl), Urgency: "normal" },
             body: "",
           });
           if (r.ok) sent++;
           else if (r.status === 404 || r.status === 410) { // obavijesti isključene ili preglednik obrisan
-            await env.SUBS.delete("s:" + (await hash(ep)));
+            await env.SUBS.delete(list.prefix + (await hash(ep)));
             removed++;
           }
         }
@@ -118,11 +132,19 @@ export default {
   },
 };
 
-async function listEndpoints(env) {
+function clean(msg, fallback) {
+  return {
+    title: String(msg.title || fallback.title).slice(0, 120),
+    body: String(msg.body || "").slice(0, 300),
+    url: String(msg.url || fallback.url).slice(0, 500),
+  };
+}
+
+async function listEndpoints(env, prefix) {
   const out = [];
   let cursor;
   do {
-    const page = await env.SUBS.list({ prefix: "s:", cursor });
+    const page = await env.SUBS.list({ prefix, cursor });
     for (const k of page.keys) if (k.metadata && k.metadata.e) out.push(k.metadata.e);
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
