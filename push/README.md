@@ -14,7 +14,6 @@ Kad GitHub Actions skupi nove vijesti, mobitel ili računalo pokaže obavijest, 
 | `push/send.py` | GitHub Actions nakon osvježavanja javi Workeru „pošalji” (s lozinkom) |
 | `docs/sw.js` | Na mobitelu primi obavijest i pokaže zadnju vijest |
 | `build.py` → `PUSH_WORKER_URL` | Adresa Workera; dok je prazna, gumb se ne prikazuje |
-| `push/send_soniox.py` | Obavijest za stranicu [Novo u Sonioxu](https://shoxi-labs.github.io/soniox-novosti/): isti Worker, zaseban popis (`?list=soniox`), workflow `soniox-obavijest.yml`, samo ručno |
 
 ## Postavljanje (jednom, oko 15 minuta)
 
