@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karta udruga HSGN-a - @SITE@</title>
+<meta name="description" content="Karta udruga gluhih i nagluhih u Hrvatskoj (članice Hrvatskog saveza gluhih i nagluhih): e-mail, adresa, web i zadnje vijesti.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b5c8a">
+<script>(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root { --bg:#fbfaf7; --card:#fff; --fg:#1d1d1f; --muted:#5b5b63; --line:#e3e0d8; --accent:#0b5c8a; --on:#fff; --chip:#eef3f6; --z:#c3dcea; --zh:#9cc6de; --z0:#e9e8e3; --sel:#0b5c8a; color-scheme:light; }
+:root[data-theme="dark"] { --bg:#16181b; --card:#1d2024; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --on:#10212c; --chip:#22282e; --z:#27475a; --zh:#336079; --z0:#24272b; --sel:#7cc1ea; color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16181b; --card:#1d2024; --fg:#ececec; --muted:#a6a6ad; --line:#2c2f34; --accent:#7cc1ea; --on:#10212c; --chip:#22282e; --z:#27475a; --zh:#336079; --z0:#24272b; --sel:#7cc1ea; color-scheme:dark; } }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.wrap { max-width:80rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+a { color:var(--accent); } :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.back { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .9rem; border:1px solid var(--line); border-radius:10px; background:var(--chip); color:var(--accent); text-decoration:none; font-size:.95rem; }
+h1 { margin:.8rem 0 .2rem; font-size:1.8rem; line-height:1.2; }
+.lead { margin:0 0 1.1rem; color:var(--muted); }
+.alat { display:flex; gap:.6rem; flex-wrap:wrap; }
+.alat input { flex:1 1 13rem; min-width:0; font:inherit; min-height:48px; padding:.4rem 1rem; border:1px solid var(--muted); border-radius:10px; background:var(--card); color:var(--fg); }
+button { font:inherit; color:inherit; cursor:pointer; }
+.gumb { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; min-height:48px; padding:.4rem 1rem; border:1px solid var(--accent); border-radius:10px; background:transparent; color:var(--accent); font-weight:600; font-size:1rem; text-decoration:none; }
+.gumb svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.gumb.pun { background:var(--accent); color:var(--on); }
+.poruka { margin:.6rem 0 0; color:var(--muted); font-size:.95rem; }
+.grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1.2rem 2.5rem; }
+.map svg { width:100%; height:auto; display:block; }
+.z { fill:var(--z0); stroke:var(--bg); stroke-width:1.1; stroke-linejoin:round; cursor:pointer; transition:fill .15s; }
+.z.ima { fill:var(--z); } .z:hover { fill:var(--zh); } .z.sel { fill:var(--sel); }
+.d { cursor:pointer; } .hit { fill:transparent; }
+.c { fill:var(--accent); stroke:var(--card); stroke-width:1.6; }
+.d text { fill:var(--fg); font-size:10.5px; font-weight:600; paint-order:stroke; stroke:var(--bg); stroke-width:3px; stroke-linejoin:round; pointer-events:none; }
+.d.sel .c { fill:#e08a00; r:7px; } .d.sel text { font-weight:800; }
+.d.van { opacity:.25; }
+.leg { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem; margin:.5rem 0 0; font-size:.88rem; color:var(--muted); }
+.leg i { display:inline-block; width:14px; height:14px; border-radius:4px; margin-right:.4rem; vertical-align:-2px; background:var(--z); } .leg i.n { background:var(--z0); box-shadow:inset 0 0 0 1px var(--muted); }
+.kart { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem; scroll-margin-top:1rem; }
+.kart h2 { margin:0; font-size:1.4rem; line-height:1.25; } .kart .zz { color:var(--muted); font-size:.92rem; } .kart p { margin:.5rem 0; }
+.gl-r { display:flex; justify-content:space-between; gap:.5rem; align-items:start; }
+.x { border:0; background:none; min-width:44px; min-height:44px; font-size:1.2rem; margin:-.5rem -.6rem 0 0; color:var(--muted); }
+.gumbi { display:flex; flex-wrap:wrap; gap:.6rem; margin:.9rem 0; }
+.kon { margin:0; font-size:.95rem; display:grid; grid-template-columns:auto 1fr; gap:.15rem .9rem; } .kon dt { color:var(--muted); } .kon dd { margin:0; overflow-wrap:anywhere; }
+.vij { margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--line); font-size:.95rem; } .vij b { display:block; margin-bottom:.2rem; } .vij a { display:block; padding:.3rem 0; } .vij span { white-space:nowrap; color:var(--muted); font-size:.85rem; }
+.pop { list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.pop li + li { border-top:1px solid var(--line); }
+.pop button { width:100%; display:flex; align-items:center; gap:.8rem; text-align:left; border:0; background:none; padding:.6rem 1rem; min-height:56px; }
+.pop button:hover { background:var(--chip); } .pop button[aria-pressed="true"] { background:var(--chip); box-shadow:inset 4px 0 0 var(--accent); }
+.pop button:focus-visible { outline-offset:-3px; }
+.pop .t { flex:1; min-width:0; line-height:1.3; } .pop small { display:block; color:var(--muted); font-size:.86rem; } .pop .km { color:var(--muted); font-size:.9rem; white-space:nowrap; } .pop .st { color:var(--accent); }
+.igra { display:flex; align-items:center; gap:.9rem; margin-top:1.2rem; padding:.6rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); color:var(--fg); text-decoration:none; font-size:.92rem; line-height:1.4; }
+.igra img { flex:none; width:7rem; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:8px; } .igra b { color:var(--accent); }
+footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
+@media (max-width:699px) { .d text { font-size:16px; stroke-width:4px; } .d:not(.gl):not(.sel) text { display:none; } .d .c { r:6px; } .d.sel .c { r:9px; } .alat .gumb { flex:1 1 100%; } .map .igra { display:none; } }
+@media (min-width:700px) { .dno { display:none; } }
+@media (min-width:1000px) { .grid { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; } .map { position:sticky; top:1rem; } }
+@media (prefers-reduced-motion:reduce) { .z { transition:none; } }
+</style></head><body><div class="wrap">
+<a class="back" href="./">← Vijesti</a>
+<h1>Karta udruga HSGN-a</h1>
+<p class="lead">@N@ udruge članice Hrvatskog saveza gluhih i nagluhih. Dodirnite svoju županiju ili upišite grad.</p>
+<div class="grid">
+<div class="map">
+<svg viewBox="-24 -4 482 430" role="img" aria-label="Karta Hrvatske po županijama s udrugama. Isti popis je ispod ili pokraj karte."><g>@ZUP@</g><g id="dots">@DOTS@</g></svg>
+<div class="leg"><span><i></i>županija s udrugom</span><span><i class="n"></i>bez udruge članice</span></div>
+<a class="igra" href="/igra-znakova/"><img src="/igra-znakova.jpg" alt="" width="1280" height="640" loading="lazy"><span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao animirani 3D uvod u stilu fantastičnih serija. Nije službeni sadržaj HSGN-a.</span></a>
+</div>
+<div>
+<section id="kart" class="kart" aria-live="polite" tabindex="-1" hidden></section>
+<div class="alat"><input id="q" type="search" placeholder="Grad ili županija" aria-label="Traži grad ili županiju" autocomplete="off">
+<button class="gumb" id="geo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Najbliža meni</button></div>
+<p class="poruka" id="por" role="status" hidden></p>
+<ul class="pop" id="pop" style="margin-top:.8rem"></ul>
+</div></div>
+<div class="dno"><a class="igra" href="/igra-znakova/"><img src="/igra-znakova.jpg" alt="" width="1280" height="640" loading="lazy"><span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao 3D uvod u stilu fantastičnih serija. Nije službeni sadržaj HSGN-a.</span></a></div>
+<footer><p>Popis i kontakti prema <a href="@IZVOR@" rel="noopener">hsgn.hr/clanice</a> (pregledano @STANJE@). Točke su u središtu grada, ne na točnoj adresi. Granice županija: Natural Earth. Ako se nešto promijenilo ili vaša udruga nedostaje, javite se.</p>
+<p>Ova stranica nema kolačića ni praćenja. „Najbliža meni” računa udaljenost u vašem pregledniku, a lokacija se nikamo ne šalje.</p></footer>
+</div>
+<script>
+var U=@U@, NAZ=@NAZ@, sel=null, zsel=null, ja=null;
+var $=function(i){return document.getElementById(i)}, K=$('kart'), Q=$('q'), L=$('pop'), P=$('por');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fold(s){return s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function zn(z){return z==='GZ'?'Grad Zagreb':NAZ[z]+' županija'}
+function km(a,u){var r=Math.PI/180,x=(u.lon-a.lon)*r*Math.cos((u.lat+a.lat)/2*r),y=(u.lat-a.lat)*r;return 6371*Math.sqrt(x*x+y*y)}
+function dat(d){var p=d.split('-');return +p[2]+'. '+ +p[1]+'. '+p[0]+'.'}
+var I={mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',put:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'};
+function tel(t){return '<a href="tel:+385'+t.replace(/\D/g,'').slice(1)+'">'+esc(t)+'</a>'}
+function lista(){
+  var f=fold(Q.value.trim()), v=U.filter(function(u){return (!f||fold(u.g+' '+zn(u.z)+' '+u.n).indexOf(f)>=0)&&(!zsel||u.z===zsel)});
+  if(ja)v.sort(function(a,b){return km(ja,a)-km(ja,b)});
+  L.innerHTML=v.map(function(u){return '<li><button type="button" data-u="'+u.id+'" aria-pressed="'+(u===sel)+'"><span class="t"><b>'+esc(u.g)+'</b><small>'+esc(zn(u.z))+'</small></span>'+(ja?'<span class="km">oko '+Math.round(km(ja,u))+' km</span>':'')+'<span class="st" aria-hidden="true">›</span></button></li>'}).join('');
+  L.hidden=!v.length;
+  document.querySelectorAll('.d').forEach(function(d){var u=byId(d.dataset.u);d.classList.toggle('sel',u===sel);d.classList.toggle('van',v.indexOf(u)<0&&u!==sel)});
+  document.querySelectorAll('.z').forEach(function(z){z.classList.toggle('sel',z.dataset.z===(sel?sel.z:zsel))});
+  if(f&&!v.length)rec('Nema udruge za „'+Q.value.trim()+'”. Pokušajte s većim gradom ili županijom.');
+  else if(zsel&&v.length>1)rec(zn(zsel)+': '+v.length+' udruge.',true); else if(!geoP)rec('');
+}
+var geoP='';
+function rec(t,sve){P.hidden=!t;P.textContent=t;if(sve){var b=document.createElement('button');b.type='button';b.textContent='Prikaži sve';b.style.cssText='margin-left:.5rem;border:0;background:none;color:var(--accent);text-decoration:underline;min-height:44px';b.onclick=zatvori;P.appendChild(b)}}
+function byId(i){return U.filter(function(u){return u.id===i})[0]}
+function dodj(){var r=K.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)K.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<1000?'nearest':'start'})}
+function zatvori(){sel=null;zsel=null;K.hidden=true;lista()}
+function glava(n,z){return '<div class="gl-r"><div><h2>'+esc(n)+'</h2><span class="zz">'+esc(z)+'</span></div><button class="x" type="button" aria-label="Zatvori" onclick="zatvori()">✕</button></div>'}
+function odaberi(u,ost){sel=u;zsel=ost?zsel:null;
+  K.innerHTML=glava(u.g,zn(u.z))+'<p><b>'+esc(u.n)+'</b><br>'+esc(u.a)+'</p><div class="gumbi">'+(u.m?'<a class="gumb pun" href="mailto:'+esc(u.m)+'">'+I.mail+'Pošalji e-mail</a>':'')+'<a class="gumb" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(u.a)+'">'+I.put+'Kako doći</a>'+(u.w?'<a class="gumb" target="_blank" rel="noopener" href="'+esc(u.w)+'">'+I.web+'Web</a>':'')+'</div><dl class="kon">'+(u.m?'<dt>E-mail</dt><dd>'+esc(u.m)+'</dd>':'')+(u.mob?'<dt>Mobitel</dt><dd>'+tel(u.mob)+'</dd>':'')+(u.t?'<dt>Telefon</dt><dd>'+tel(u.t)+'</dd>':'')+'</dl>'+(u.v.length?'<div class="vij"><b>Zadnje vijesti: '+esc(u.g)+'</b>'+u.v.map(function(v){return '<a href="'+esc(v.l)+'" target="_blank" rel="noopener">'+esc(v.t)+' <span>'+dat(v.d)+'</span></a>'}).join('')+'</div>':'');
+  K.hidden=false;lista();try{history.replaceState(null,'','#u-'+u.id)}catch(e){}dodj()}
+function zup(z){var v=U.filter(function(u){return u.z===z});Q.value='';if(v.length===1)return odaberi(v[0]);
+  sel=null;zsel=v.length?z:null;
+  if(v.length){K.innerHTML=glava(zn(z),v.length+' udruge')+'<div class="gumbi">'+v.map(function(u){return '<button class="gumb" type="button" data-u="'+u.id+'">'+esc(u.g)+'</button>'}).join('')+'</div>'}
+  else{var c=SRED[z],n=U.slice().sort(function(a,b){return km(c,a)-km(c,b)}).slice(0,2);
+    K.innerHTML=glava(zn(z),'Nema udruge članice HSGN-a')+'<p>Najbliže udruge:</p><div class="gumbi">'+n.map(function(u){return '<button class="gumb" type="button" data-u="'+u.id+'">'+esc(u.g)+'</button>'}).join('')+'</div>'}
+  zsel=z;K.hidden=false;var t=zsel;if(!v.length){zsel=null}lista();if(!v.length)document.querySelector('[data-z="'+t+'"]').classList.add('sel');dodj()}
+var SRED={'LS':{lat:44.55,lon:15.37},'KK':{lat:46.16,lon:16.83},'ZG':{lat:45.71,lon:16.07}};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-u]');if(a)return odaberi(byId(a.dataset.u));var z=e.target.closest('[data-z]');if(z)zup(z.dataset.z)});
+Q.addEventListener('input',function(){geoP='';zsel=null;lista()});
+$('geo').addEventListener('click',function(){geoP='1';if(!navigator.geolocation)return rec('Ovaj preglednik ne može odrediti lokaciju.');rec('Tražim lokaciju…');
+  navigator.geolocation.getCurrentPosition(function(p){ja={lat:p.coords.latitude,lon:p.coords.longitude};Q.value='';zsel=null;var n=U.slice().sort(function(a,b){return km(ja,a)-km(ja,b)})[0];odaberi(n);rec('Najbliža vam je udruga u gradu '+n.g+'. Popis je složen po udaljenosti (zračnom linijom).')},
+  function(){rec('Lokacija nije dopuštena ili dostupna. Upišite grad ili dodirnite županiju.')},{timeout:10000,maximumAge:600000})});
+lista();var h=location.hash.match(/^#u-(.+)/);if(h&&byId(h[1]))odaberi(byId(h[1]));
+</script></body></html>

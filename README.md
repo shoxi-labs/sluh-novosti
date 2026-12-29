@@ -71,7 +71,8 @@ Gumb **🔔 Obavijesti** (bez e-maila, samo „Dopusti obavijesti”). Postavlja
 
 ## Karta udruga
 
-`docs/karta.html` (gumb **Karta udruga HSGN-a** u bočnoj traci) složi `karta.py` iz `data/udruge.json`
-(članice HSGN-a prema https://hsgn.hr/clanice/) i `data/hrvatska-obris.json` (obris iz Natural Earth).
-Karta je obični SVG bez vanjskih karata i praćenja. Za novu udrugu dodajte zapis u `data/udruge.json`
-(`lat`/`lon` grada, `label` = strana natpisa: `l`, `r`, `t` ili `b`) i pokrenite `python3 build.py` ili `python3 karta.py`.
+`docs/karta.html` (gumb **Karta udruga HSGN-a** u bočnoj traci) složi `karta.py` iz `karta_predlozak.html`, `data/udruge.json`
+(članice HSGN-a i njihovi kontakti prema https://hsgn.hr/clanice/) i `data/zupanije.json` (granice županija, Natural Earth).
+Na kartici udruge su i dvije zadnje vijesti iz tog grada. Karta je obični SVG bez vanjskih karata i praćenja;
+„Najbliža meni” računa udaljenost u pregledniku i lokaciju nikamo ne šalje. Za novu udrugu dodajte zapis u `data/udruge.json`
+(značenje polja piše u `_napomena`) i pokrenite `python3 build.py` ili `python3 karta.py`.
