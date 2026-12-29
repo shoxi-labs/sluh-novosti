@@ -1,4 +1,10 @@
 {
+ "gogb": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2026-12-29T12:41+00:00",
+  "name": "Gradska organizacija gluvih Beograd (GOGB)",
+  "site": "https://gogb.org.rs/novosti/"
+ },
  "in-portal-dodatak": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-29T10:23+00:00",
