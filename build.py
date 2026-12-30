@@ -3,7 +3,7 @@
 
 Pokretanje:  python3 build.py
 Ulaz:   sources.json, keywords.json, data/items.json (dosad skupljene vijesti)
-Izlaz:  data/items.json, docs/index.html, docs/feed.xml, docs/karta.html (karta.py)
+Izlaz:  data/items.json, docs/index.html, docs/feed.xml
 
 Bez vanjskih knjižnica (samo standardni Python 3.9+).
 """
@@ -22,7 +22,6 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import karta
 import karta_vijesti
 import brojke
 
@@ -701,7 +700,6 @@ def main() -> int:
     DATA.write_text(json.dumps(unique, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(render_html(unique, sources, now), encoding="utf-8")
-    karta.write()
     karta_vijesti.write(unique, now.date().isoformat())
     brojke.write(unique, sources, now)
     (DOCS / "feed.xml").write_text(render_feed(unique[:50], now), encoding="utf-8")
@@ -1220,7 +1218,7 @@ i <a href="#kontakt">javite nam adresu</a>, pa ćemo je dodati. <a href="#rss-up
 <a class="to-sources" href="#izvori">Izvori <span aria-hidden="true">↓</span></a>
 <a class="to-sources" href="karta-vijesti.html">Karta vijesti <span class="ar" aria-hidden="true">→</span></a>
 <a class="to-sources" href="brojke.html">Brojke <span class="ar" aria-hidden="true">→</span></a>
-<a class="to-sources" href="karta.html" aria-label="Karta udruga HSGN-a"><span class="lg">Karta udruga HSGN-a</span><span class="sm" aria-hidden="true">Udruge HSGN</span> <span class="ar" aria-hidden="true">→</span></a>
+<a class="to-sources" href="/karta-udruga-hsgn/" aria-label="Karta udruga HSGN-a"><span class="lg">Karta udruga HSGN-a</span><span class="sm" aria-hidden="true">Udruge HSGN</span> <span class="ar" aria-hidden="true">→</span></a>
 </div></aside>
 <main>
 <div class="topbar">
