@@ -17,6 +17,10 @@ on:
         description: "Pošalji mjesečni pregled izvora odmah (e-mail)"
         type: boolean
         default: false
+      check_udruge:
+        description: "Provjeri kontakte na karti udruga odmah"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -73,6 +77,13 @@ jobs:
           TEST_ALERT: ${{ inputs.test_alert && '1' || '' }}
           MONTHLY_REPORT: ${{ inputs.monthly_report && '1' || '' }}
         run: python check_sources.py || echo "Provjera izvora nije uspjela - vijesti su svejedno osvježene."
+
+      - name: Provjeri kontakte na karti udruga (ponedjeljkom)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_ASSIGNEE: Ksorn
+          CHECK_UDRUGE: ${{ inputs.check_udruge && '1' || '' }}
+        run: python check_udruge.py || echo "Provjera kontakata nije uspjela - vijesti su svejedno osvježene."
 
       - name: Pošalji obavijesti
         env:
