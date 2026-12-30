@@ -1,7 +1,7 @@
 // Sluh novosti - service worker: stranica radi i bez interneta (zadnje učitane vijesti).
 // Uvijek prvo pokuša mrežu (svježe vijesti), a spremljenu kopiju koristi samo kad mreže nema.
-const CACHE = 'sluh-novosti-v4';
-const CORE = ['./', 'index.html', 'feed.xml', 'karta.html', 'manifest.webmanifest',
+const CACHE = 'sluh-novosti-v5';
+const CORE = ['./', 'index.html', 'feed.xml', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/icon.svg'];
 
 self.addEventListener('install', (e) => {

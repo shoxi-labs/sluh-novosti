@@ -1,337 +1,115 @@
 {
- "_napomena": "Članice Hrvatskog saveza gluhih i nagluhih prema https://hsgn.hr/clanice/. lat/lon = približne koordinate grada; label = strana natpisa na karti (l, r, t, b); zupanija = oznaka iz data/zupanije.json; glavni = natpis se vidi i na mobitelu. Zagreb nema email jer adresa na hsgn.hr (domena sgingz.hr) ne postoji; vjerojatno tipfeler.",
- "izvor": "https://hsgn.hr/clanice/",
- "stanje": "29. 12. 2026.",
+ "_napomena": "Gradovi s udrugama HSGN-a, približne koordinate za kartu vijesti. Kontakti udruga su na https://shoxi-labs.github.io/karta-udruga-hsgn/.",
  "udruge": [
   {
-   "id": "bjelovar",
-   "naziv": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
    "grad": "Bjelovar",
-   "adresa": "Tomaša G. Masaryka 8, 43000 Bjelovar",
    "lat": 45.898,
-   "lon": 16.842,
-   "label": "t",
-   "web": "http://uoosbbz.hr/",
-   "zupanija": "BB",
-   "email": "uoosbbz@gmail.com",
-   "tel": "043/245 906",
-   "mob": "",
-   "glavni": false
+   "lon": 16.842
   },
   {
-   "id": "cakovec",
-   "naziv": "Udruga gluhih i nagluhih Međimurske županije - Čakovec",
    "grad": "Čakovec",
-   "adresa": "Ljudevita Gaja 6, 40000 Čakovec",
    "lat": 46.384,
-   "lon": 16.434,
-   "label": "r",
-   "web": "",
-   "zupanija": "ME",
-   "email": "gluhi.cakovec@gmail.com",
-   "tel": "040/310 095",
-   "mob": "098/636 760",
-   "glavni": false
+   "lon": 16.434
   },
   {
-   "id": "daruvar",
-   "naziv": "Udruga gluhih i nagluhih Daruvar",
    "grad": "Daruvar",
-   "adresa": "Petra Preradovića 26, 43500 Daruvar",
    "lat": 45.594,
-   "lon": 17.224,
-   "label": "l",
-   "web": "",
-   "zupanija": "BB",
-   "email": "uid@bj.t-com.hr",
-   "tel": "043/331 022",
-   "mob": "",
-   "glavni": false
+   "lon": 17.224
   },
   {
-   "id": "dubrovnik",
-   "naziv": "Udruga gluhih i nagluhih Dubrovačko-neretvanske županije",
    "grad": "Dubrovnik",
-   "adresa": "J. Kosora 30, 20000 Dubrovnik",
    "lat": 42.65,
-   "lon": 18.094,
-   "label": "l",
-   "web": "https://www.udrugagluhihdubrovnik.com/",
-   "zupanija": "DN",
-   "email": "udruga-gluhih@net.hr",
-   "tel": "020/332 690",
-   "mob": "",
-   "glavni": true
+   "lon": 18.094
   },
   {
-   "id": "ilok",
-   "naziv": "Udruga gluhih i nagluhih Grada Iloka",
    "grad": "Ilok",
-   "adresa": "Trg Ivana Kapistrana 5, 32236 Ilok",
    "lat": 45.222,
-   "lon": 19.376,
-   "label": "t",
-   "web": "",
-   "zupanija": "VS",
-   "email": "apetrik3@gmail.com",
-   "tel": "",
-   "mob": "098/821 535",
-   "glavni": false
+   "lon": 19.376
   },
   {
-   "id": "karlovac",
-   "naziv": "Udruga gluhih i nagluhih Karlovačke županije",
    "grad": "Karlovac",
-   "adresa": "Šebetićeva 3, 47000 Karlovac",
    "lat": 45.487,
-   "lon": 15.548,
-   "label": "b",
-   "web": "",
-   "zupanija": "KA",
-   "email": "udruga.gluhihka@gmail.com",
-   "tel": "047/615 408",
-   "mob": "",
-   "glavni": false
+   "lon": 15.548
   },
   {
-   "id": "krapina",
-   "naziv": "Društvo osoba oštećena sluha Krapina",
    "grad": "Krapina",
-   "adresa": "Magistratska 12/1, 49000 Krapina",
    "lat": 46.159,
-   "lon": 15.874,
-   "label": "l",
-   "web": "",
-   "zupanija": "KZ",
-   "email": "doos@email.htnet.hr",
-   "tel": "049/373 763",
-   "mob": "",
-   "glavni": false
+   "lon": 15.874
   },
   {
-   "id": "nasice",
-   "naziv": "Udruga gluhih i nagluhih osoba Našice",
    "grad": "Našice",
-   "adresa": "Josipa Jurja Strossmayera 5, 31500 Našice",
    "lat": 45.488,
-   "lon": 18.088,
-   "label": "t",
-   "web": "",
-   "zupanija": "OB",
-   "email": "ugnon613351@net.hr",
-   "tel": "031/613 351",
-   "mob": "",
-   "glavni": false
+   "lon": 18.088
   },
   {
-   "id": "nova-gradiska",
-   "naziv": "Udruga gluhih i nagluhih Nova Gradiška",
    "grad": "Nova Gradiška",
-   "adresa": "Ljudevita Gaja 9, 35000 Nova Gradiška",
    "lat": 45.255,
-   "lon": 17.383,
-   "label": "l",
-   "web": "https://ugng.hr/",
-   "zupanija": "BP",
-   "email": "udruga.gluhih.ng@gmail.com",
-   "tel": "035/333 115",
-   "mob": "091/390 5654",
-   "glavni": false
+   "lon": 17.383
   },
   {
-   "id": "osijek",
-   "naziv": "Udruga gluhih i nagluhih Osječko-baranjske županije",
    "grad": "Osijek",
-   "adresa": "Pavla Pejačevića 3, 31000 Osijek",
    "lat": 45.554,
-   "lon": 18.696,
-   "label": "t",
-   "web": "",
-   "zupanija": "OB",
-   "email": "gluhi.osijek@gmail.com",
-   "tel": "031/369 588",
-   "mob": "",
-   "glavni": true
+   "lon": 18.696
   },
   {
-   "id": "pozega",
-   "naziv": "Udruga gluhih i nagluhih osoba grada Požege i Požeško-slavonske županije",
    "grad": "Požega",
-   "adresa": "Matije Gupca 6, 34000 Požega",
    "lat": 45.34,
-   "lon": 17.685,
-   "label": "t",
-   "web": "https://ugno-pozega.hr/",
-   "zupanija": "PS",
-   "email": "ugno.pozega@gmail.com",
-   "tel": "034/276 048",
-   "mob": "099/707 6987",
-   "glavni": false
+   "lon": 17.685
   },
   {
-   "id": "pula",
-   "naziv": "Udruga gluhih i nagluhih Istarske županije - Pula",
    "grad": "Pula",
-   "adresa": "Anticova 5, 52100 Pula",
    "lat": 44.869,
-   "lon": 13.848,
-   "label": "l",
-   "web": "https://ugniz.hr/",
-   "zupanija": "IS",
-   "email": "info@ugniz.hr",
-   "tel": "052/210 752",
-   "mob": "",
-   "glavni": true
+   "lon": 13.848
   },
   {
-   "id": "rijeka",
-   "naziv": "Udruga gluhih i nagluhih Primorsko-goranske županije",
    "grad": "Rijeka",
-   "adresa": "Viktora Cara Emina 9, 51000 Rijeka",
    "lat": 45.327,
-   "lon": 14.442,
-   "label": "t",
-   "web": "",
-   "zupanija": "PG",
-   "email": "uginpgz.ri@gmail.com",
-   "tel": "051/213 929",
-   "mob": "",
-   "glavni": true
+   "lon": 14.442
   },
   {
-   "id": "sisak",
-   "naziv": "Udruga gluhih i nagluhih osoba grada Siska",
    "grad": "Sisak",
-   "adresa": "Trg 22. lipnja 4/b, 44000 Sisak",
    "lat": 45.466,
-   "lon": 16.378,
-   "label": "t",
-   "web": "",
-   "zupanija": "SM",
-   "email": "ugnosk@gmail.com",
-   "tel": "044/548 003",
-   "mob": "",
-   "glavni": false
+   "lon": 16.378
   },
   {
-   "id": "slavonski-brod",
-   "naziv": "Udruga gluhih i nagluhih Brodsko-posavske županije",
    "grad": "Slavonski Brod",
-   "adresa": "Horvatova 2, 35000 Slavonski Brod",
    "lat": 45.16,
-   "lon": 18.016,
-   "label": "b",
-   "web": "https://uginbpz.hr/",
-   "zupanija": "BP",
-   "email": "uginbpz@gmail.com",
-   "tel": "035/444 915",
-   "mob": "",
-   "glavni": true
+   "lon": 18.016
   },
   {
-   "id": "split",
-   "naziv": "Udruga gluhih i nagluhih osoba grada Splita i Splitsko-dalmatinske županije",
    "grad": "Split",
-   "adresa": "Bana Jelačića 6, 21000 Split",
    "lat": 43.508,
-   "lon": 16.44,
-   "label": "l",
-   "web": "",
-   "zupanija": "SD",
-   "email": "ugnost@gmail.com",
-   "tel": "021/348 787",
-   "mob": "",
-   "glavni": true
+   "lon": 16.44
   },
   {
-   "id": "sibenik",
-   "naziv": "Udruga gluhih i nagluhih Šibensko-kninske županije",
    "grad": "Šibenik",
-   "adresa": "Stjepana Radića 46, 22000 Šibenik",
    "lat": 43.735,
-   "lon": 15.89,
-   "label": "l",
-   "web": "",
-   "zupanija": "SB",
-   "email": "ugnskz@gmail.com",
-   "tel": "022/335 248",
-   "mob": "",
-   "glavni": false
+   "lon": 15.89
   },
   {
-   "id": "varazdin",
-   "naziv": "Udruga gluhih i nagluhih grada Varaždina i Varaždinske županije",
    "grad": "Varaždin",
-   "adresa": "Slavenska 22, 42000 Varaždin",
    "lat": 46.305,
-   "lon": 16.336,
-   "label": "l",
-   "web": "",
-   "zupanija": "VA",
-   "email": "ugnvz1@gmail.com",
-   "tel": "042/320 314",
-   "mob": "091/9264 306",
-   "glavni": true
+   "lon": 16.336
   },
   {
-   "id": "vinkovci",
-   "naziv": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i grada Vinkovaca",
    "grad": "Vinkovci",
-   "adresa": "Jurja Dalmatinca 6, 32100 Vinkovci",
    "lat": 45.288,
-   "lon": 18.805,
-   "label": "b",
-   "web": "https://uoos-vsz.hr/",
-   "zupanija": "VS",
-   "email": "uoosvsz@gmail.com",
-   "tel": "",
-   "mob": "099/787 3219",
-   "glavni": false
+   "lon": 18.805
   },
   {
-   "id": "virovitica",
-   "naziv": "Udruga gluhih i nagluhih",
    "grad": "Virovitica",
-   "adresa": "Trg bana Josipa Jelačića 9, 33000 Virovitica",
    "lat": 45.832,
-   "lon": 17.384,
-   "label": "r",
-   "web": "",
-   "zupanija": "VP",
-   "email": "organizacija.slijepih@vt.t-com.hr",
-   "tel": "033/721 190",
-   "mob": "091/572 1682",
-   "glavni": false
+   "lon": 17.384
   },
   {
-   "id": "zadar",
-   "naziv": "Udruga osoba oštećena sluha Zadar",
    "grad": "Zadar",
-   "adresa": "Ruđera Boškovića 6, 23000 Zadar",
    "lat": 44.119,
-   "lon": 15.231,
-   "label": "l",
-   "web": "",
-   "zupanija": "ZD",
-   "email": "udruga.osoba.ostecenog.sluha@zd.t-com.hr",
-   "tel": "023/213 442",
-   "mob": "",
-   "glavni": true
+   "lon": 15.231
   },
   {
-   "id": "zagreb",
-   "naziv": "Savez gluhih i nagluhih grada Zagreba",
    "grad": "Zagreb",
-   "adresa": "Kneza Mislava 7, 10000 Zagreb",
    "lat": 45.813,
-   "lon": 15.977,
-   "label": "t",
-   "web": "https://sginzg.hr/",
-   "zupanija": "GZ",
-   "email": "",
-   "tel": "01/4619 116",
-   "mob": "",
-   "glavni": true
+   "lon": 15.977
   }
  ]
 }
