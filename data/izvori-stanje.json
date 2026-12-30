@@ -41,6 +41,12 @@
   "name": "Gradska organizacija gluvih Beograd (GOGB)",
   "site": "https://gogb.org.rs/novosti/"
  },
+ "hoorzaken": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-30T19:23+00:00",
+  "name": "Hoorzaken - nizozemski portal o sluhu, vijesti o umjetnoj pužnici (nizozemski)",
+  "site": "https://www.hoorzaken.nl/nieuws/cochleair-implantaat/"
+ },
  "hsgn": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-30T18:23+00:00",
@@ -63,6 +69,12 @@
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-30T18:23+00:00",
   "name": "IN portal (pretraga: cestarina)",
+  "site": "https://in-portal.hr/"
+ },
+ "in-portal-parkiraliste": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2026-12-30T19:23+00:00",
+  "name": "IN portal (pretraga: parkirališna karta)",
   "site": "https://in-portal.hr/"
  },
  "in-portal-pretraga": {
