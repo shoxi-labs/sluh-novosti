@@ -73,3 +73,5 @@ Gumb **🔔 Obavijesti** (bez e-maila, samo „Dopusti obavijesti”). Postavlja
 
 Zasebna stranica: https://shoxi-labs.github.io/karta-udruga-hsgn/ (repozitorij `shoxi-labs.github.io`, mapa `karta-udruga-hsgn`).
 Ovdje su samo koordinate gradova (`data/udruge.json`) i obris (`data/hrvatska-obris.json`) za kartu vijesti.
+
+`check_udruge.py` ponedjeljkom ujutro uspoređuje kontakte na karti s popisom na https://hsgn.hr/clanice/ i otvori GitHub zapis (e-mail vlasniku) samo kad nađe razliku. Kartu ne mijenja. Odmah: Actions → Osvježi vijesti → Run workflow → „Provjeri kontakte na karti udruga odmah”.
