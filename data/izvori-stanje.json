@@ -1,9 +1,9 @@
 {
- "gogb": {
-  "error": "<urlopen error timed out>",
-  "fail_since": "2026-12-30T12:23+00:00",
-  "name": "Gradska organizacija gluvih Beograd (GOGB)",
-  "site": "https://gogb.org.rs/novosti/"
+ "hoorzaken": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-30T13:23+00:00",
+  "name": "Hoorzaken - nizozemski portal o sluhu, vijesti o umjetnoj pužnici (nizozemski)",
+  "site": "https://www.hoorzaken.nl/nieuws/cochleair-implantaat/"
  },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
