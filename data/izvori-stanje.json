@@ -1,9 +1,15 @@
 {
- "in-portal-cestarina": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-30T18:23+00:00",
-  "name": "IN portal (pretraga: cestarina)",
-  "site": "https://in-portal.hr/"
+ "dgn-koroske": {
+  "error": "not well-formed (invalid token): line 1, column 119",
+  "fail_since": "2026-12-31T00:23+00:00",
+  "name": "Društvo gluhih in naglušnih Koroške (slovenski)",
+  "site": "https://dgn-koroske.si/"
+ },
+ "hoorzaken": {
+  "error": "<urlopen error [Errno 101] Network is unreachable>",
+  "fail_since": "2026-12-31T00:23+00:00",
+  "name": "Hoorzaken - nizozemski portal o sluhu, vijesti o umjetnoj pužnici (nizozemski)",
+  "site": "https://www.hoorzaken.nl/nieuws/cochleair-implantaat/"
  },
  "in-portal-dodatak": {
   "error": "HTTP Error 415: Unsupported Media Type",
@@ -21,12 +27,6 @@
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2026-12-30T19:23+00:00",
   "name": "IN portal (pretraga: parkirališna karta)",
-  "site": "https://in-portal.hr/"
- },
- "in-portal-pretraga": {
-  "error": "HTTP Error 415: Unsupported Media Type",
-  "fail_since": "2026-12-30T18:23+00:00",
-  "name": "IN portal (pretraga)",
   "site": "https://in-portal.hr/"
  },
  "ugng": {
