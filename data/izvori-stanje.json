@@ -41,6 +41,12 @@
   "name": "Gluha televizija (YouTube)",
   "site": "https://www.youtube.com/@GluhaTelevizija"
  },
+ "yt-hsgn": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2026-12-31T07:23+00:00",
+  "name": "Hrvatski savez gluhih i nagluhih (YouTube)",
+  "site": "https://www.youtube.com/channel/UCKSUqxPbGUYlBP68Dca-hqA"
+ },
  "yt-kulturasvima": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2026-12-31T03:23+00:00",
