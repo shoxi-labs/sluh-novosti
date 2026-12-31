@@ -1497,6 +1497,24 @@
       "every_hours": 6
     },
     {
+      "id": "in-portal-vlak",
+      "name": "IN portal (pretraga: besplatan vlak)",
+      "category": "Prava i institucije",
+      "region": "hr",
+      "site": "https://in-portal.hr/",
+      "feed": "https://in-portal.hr/feed/?s=besplatn+vlak",
+      "filter": "strict",
+      "extra_keywords": [
+        "^(?=[\\s\\S]*invalid)[\\s\\S]*?(?:besplat[^.]{0,60}(?:\\bvlak|željezni)|(?:\\bvlak|željezni)[^.]{0,60}besplat)"
+      ],
+      "exclude_keywords": [
+        "u 2026\\. godini"
+      ],
+      "enabled": true,
+      "display": "IN portal - portal osoba s invaliditetom",
+      "every_hours": 6
+    },
+    {
       "id": "halmed",
       "name": "HALMED - sigurnosne obavijesti o slušnim aparatima i umjetnim pužnicama",
       "display": "HALMED",
