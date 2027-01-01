@@ -5,6 +5,12 @@
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
  },
+ "yt-dodir": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "fail_since": "2027-01-01T07:04+00:00",
+  "name": "Savez Dodir (YouTube)",
+  "site": "https://www.youtube.com/user/udrugadodir"
+ },
  "yt-edso": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2027-01-01T04:23+00:00",
