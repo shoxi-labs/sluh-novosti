@@ -5356,7 +5356,7 @@
   "date": "2026-09-02T06:00:54+00:00",
   "excerpt": "Napominjemo da osoba s invaliditetom i sada, radi ostvarivanja povlastice, za svaku pojedinu vožnju na izlazu s autoceste mora predočiti …",
   "source": "IN portal - portal osoba s invaliditetom",
-  "source_id": "in-portal-iskaznica",
+  "source_id": "in-portal-cestarina",
   "category": "Prava i institucije",
   "region": "hr",
   "video": false,
@@ -8763,18 +8763,5 @@
   "region": "hr",
   "video": true,
   "first_seen": "2026-12-21T09:10:42.682405+00:00"
- },
- {
-  "id": "31f4b9f0ccf8b0fe",
-  "title": "Nastavljamo tradiciju – podela paketića deci sa oštećenjem sluha",
-  "link": "https://ooki.rs/projekti-udruzenja/nastavljamo-tradiciju-podela-paketica-deci-sa-ostecenjem-sluha/",
-  "date": "2025-01-01T12:00:00+00:00",
-  "excerpt": "Nastavljamo tradiciju – podela paketića deci sa oštećenjem sluha januar 2025. Nastavili tradiciju I ove godine smo nastavili tradiciju …",
-  "source": "OOKI - Organizacija osoba s umjetnom pužnicom (Srbija)",
-  "source_id": "ooki",
-  "category": "Regija",
-  "region": "regija",
-  "video": false,
-  "first_seen": "2026-12-26T18:11:43.239217+00:00"
  }
 ]
