@@ -11,6 +11,12 @@
   "name": "Udruga gluhih i nagluhih Nova Gradiška",
   "site": "https://ugng.hr/category/vijesti/"
  },
+ "uoos-bjelovar": {
+  "error": "HTTP Error 403: Forbidden",
+  "fail_since": "2027-01-01T05:23+00:00",
+  "name": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije",
+  "site": "http://uoosbbz.hr/novosti-udruge/"
+ },
  "yt-dodir": {
   "error": "HTTP Error 503: Service Unavailable",
   "fail_since": "2027-01-01T04:23+00:00",
