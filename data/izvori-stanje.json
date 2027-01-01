@@ -1,4 +1,10 @@
 {
+ "dgn-koroske": {
+  "error": "not well-formed (invalid token): line 1, column 119",
+  "fail_since": "2027-01-01T00:23+00:00",
+  "name": "Društvo gluhih in naglušnih Koroške (slovenski)",
+  "site": "https://dgn-koroske.si/"
+ },
  "gogb": {
   "error": "<urlopen error timed out>",
   "fail_since": "2026-12-31T20:23+00:00",
