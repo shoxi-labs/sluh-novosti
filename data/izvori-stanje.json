@@ -23,11 +23,29 @@
   "name": "Savez Dodir",
   "site": "https://dodir.hr/"
  },
+ "dubrovniknet-pretraga": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2027-01-02T15:23+00:00",
+  "name": "DubrovnikNet (pretraga)",
+  "site": "https://www.dubrovniknet.hr/"
+ },
+ "dubrovniknet-puznica": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2027-01-02T15:23+00:00",
+  "name": "DubrovnikNet (pretraga: pužnica)",
+  "site": "https://www.dubrovniknet.hr/"
+ },
  "eurociu": {
   "error": "HTTP Error 415: Unsupported Media Type",
   "fail_since": "2027-01-02T14:23+00:00",
   "name": "EURO-CIU - Europsko udruženje korisnika umjetne pužnice (engleski)",
   "site": "https://eurociu.eu/"
+ },
+ "generacija": {
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "fail_since": "2027-01-02T15:23+00:00",
+  "name": "Generacija.hr",
+  "site": "https://generacija.hr/"
  },
  "gogb": {
   "error": "HTTP Error 415: Unsupported Media Type",
@@ -88,6 +106,12 @@
   "fail_since": "2027-01-02T14:23+00:00",
   "name": "Pravobraniteljica za osobe s invaliditetom (inkluzivni dodatak)",
   "site": "https://posi.hr/"
+ },
+ "prevoditelji-hzj": {
+  "error": "<urlopen error timed out>",
+  "fail_since": "2027-01-02T15:23+00:00",
+  "name": "Hrvatsko društvo prevoditelja znakovnog jezika",
+  "site": "https://www.prevoditeljihzj.eu/novosti/"
  },
  "sginzg": {
   "error": "HTTP Error 415: Unsupported Media Type",
