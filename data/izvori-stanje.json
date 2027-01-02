@@ -5,6 +5,12 @@
   "name": "IN portal (pretraga: iskaznica)",
   "site": "https://in-portal.hr/"
  },
+ "novilist": {
+  "error": "not well-formed (invalid token): line 129, column 40",
+  "fail_since": "2027-01-02T06:23+00:00",
+  "name": "Novi list",
+  "site": "https://www.novilist.hr/"
+ },
  "ugng": {
   "error": "HTTP Error 404: Not Found",
   "fail_since": "2026-12-21T14:23+00:00",
